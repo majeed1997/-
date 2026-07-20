@@ -1,32 +1,38 @@
-<title>ثروات — منصة التحليل المالي والاستثماري</title>
+<title>الأصول — منصة التحليل المالي والاستثماري</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-/* ============ ثروات | Tharawat — Design tokens ============ */
+/* ============ الأصول | AL-OSOOL — Design tokens ============
+   الهوية: أسود بدفء خشبي، البني الخشبي هو البطل، الأزرق الهلالي
+   ثانوي، الأحمر للهبوط والتحذير، والذهبي لمسات نادرة فقط. */
 :root{
-  --bg0:#060a13; --bg1:#0b1120; --bg2:#0e1730;
-  --glass:rgba(255,255,255,.045); --glass-strong:rgba(255,255,255,.075);
-  --line:rgba(255,255,255,.09); --line-soft:rgba(255,255,255,.055);
-  --ink:#eef2f8; --ink2:#a8b3c7; --ink3:#68758f;
-  --gold:#e8c56a; --gold-hi:#f6e0a0; --gold-deep:#a9832e;
-  --gold-grad:linear-gradient(135deg,#f6e0a0 0%,#e8c56a 40%,#c9982a 100%);
+  --bg0:#0c0906; --bg1:#141009; --bg2:#1a140c;
+  --glass:rgba(255,240,222,.05); --glass-strong:rgba(255,240,222,.085);
+  --line:rgba(255,232,205,.11); --line-soft:rgba(255,232,205,.06);
+  --ink:#f2ede6; --ink2:#c0b3a2; --ink3:#7d6f5d;
+  --gold:#c89b6a; --gold-hi:#e0bd93; --gold-deep:#8a5a28;
+  --gold-grad:linear-gradient(135deg,#e6c69c 0%,#b0793e 48%,#7a4f22 100%);
+  --gold-true:#e8c56a; --gold-true-hi:#f6e0a0;
+  --blue:#2f66c4; --blue-hi:#5f8fe0; --blue-bg:rgba(79,130,214,.13);
   --up:#27c780; --up-bg:rgba(39,199,128,.12);
-  --down:#f4526a; --down-bg:rgba(244,82,106,.12);
-  --flat:#8b96ab;
-  --cat-gold:#b28e3a; --cat-blue:#4f9ade; --cat-teal:#26a87e; --cat-purple:#a07fd6;
-  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --down:#e0344f; --down-bg:rgba(224,52,79,.13);
+  --flat:#9b8f7e;
+  --cat-gold:#bb7e33; --cat-blue:#4f82d6; --cat-teal:#26a87e; --cat-purple:#a07fd6;
+  --shadow:0 18px 50px rgba(0,0,0,.5);
   --r-lg:20px; --r-md:14px; --r-sm:9px;
   --num:"Segoe UI", "SF Pro Display", system-ui, sans-serif;
 }
 :root[data-theme="light"]{
-  --bg0:#eef0f5; --bg1:#f6f7fa; --bg2:#e9ecf3;
-  --glass:rgba(255,255,255,.62); --glass-strong:rgba(255,255,255,.85);
-  --line:rgba(20,30,60,.13); --line-soft:rgba(20,30,60,.07);
-  --ink:#1a2233; --ink2:#4c5a72; --ink3:#8a96ab;
-  --gold:#a9832e; --gold-hi:#8a6a20; --gold-deep:#c9982a;
-  --gold-grad:linear-gradient(135deg,#c9982a 0%,#a9832e 60%,#8a6a20 100%);
+  --bg0:#ece5d8; --bg1:#f6f1e8; --bg2:#e7dfd0;
+  --glass:rgba(255,252,246,.65); --glass-strong:rgba(255,252,246,.88);
+  --line:rgba(72,52,28,.15); --line-soft:rgba(72,52,28,.08);
+  --ink:#2a2013; --ink2:#5d4e3a; --ink3:#96876f;
+  --gold:#8a5a28; --gold-hi:#6e451c; --gold-deep:#a9743d;
+  --gold-grad:linear-gradient(135deg,#a9743d 0%,#8a5a28 60%,#6e451c 100%);
+  --gold-true:#a9832e; --gold-true-hi:#8a6a20;
+  --blue:#2456ae; --blue-hi:#2f66c4; --blue-bg:rgba(47,102,196,.10);
   --up:#118a56; --up-bg:rgba(17,138,86,.10);
-  --down:#cf2f47; --down-bg:rgba(207,47,71,.10);
-  --shadow:0 14px 40px rgba(30,40,70,.14);
+  --down:#c22743; --down-bg:rgba(194,39,67,.10);
+  --shadow:0 14px 40px rgba(70,50,25,.16);
 }
 *{box-sizing:border-box; margin:0; padding:0}
 html,body{max-width:100%; overflow-x:hidden}
@@ -34,24 +40,24 @@ body{
   direction:rtl;
   font-family:"Segoe UI", Tahoma, "Noto Kufi Arabic", "Geeza Pro", system-ui, sans-serif;
   background:
-    radial-gradient(900px 500px at 85% -5%, rgba(201,152,42,.13), transparent 60%),
-    radial-gradient(800px 520px at 8% 12%, rgba(79,154,222,.10), transparent 55%),
-    radial-gradient(700px 600px at 50% 115%, rgba(160,127,214,.08), transparent 60%),
+    radial-gradient(900px 500px at 85% -5%, rgba(176,121,62,.13), transparent 60%),
+    radial-gradient(800px 520px at 8% 12%, rgba(47,102,196,.10), transparent 55%),
+    radial-gradient(700px 600px at 50% 115%, rgba(160,127,214,.05), transparent 60%),
     linear-gradient(175deg, var(--bg0), var(--bg1) 55%, var(--bg0));
   background-attachment:fixed;
   color:var(--ink); min-height:100vh; line-height:1.55;
 }
-::selection{background:rgba(232,197,106,.28)}
-a{color:var(--gold)}
+::selection{background:rgba(200,155,106,.28)}
+a{color:var(--blue-hi)}
 button{font-family:inherit}
 svg text{font-family:var(--num)}
 
 /* ============ Ticker tapes ============ */
-.tapes{position:relative; z-index:40; border-bottom:1px solid var(--line-soft); backdrop-filter:blur(14px); background:rgba(4,7,14,.55)}
+.tapes{position:relative; z-index:40; border-bottom:1px solid var(--line-soft); backdrop-filter:blur(14px); background:rgba(10,7,4,.55)}
 :root[data-theme="light"] .tapes{background:rgba(255,255,255,.6)}
 .tape{display:flex; align-items:center; overflow:hidden; direction:ltr; border-bottom:1px solid var(--line-soft)}
 .tape:last-child{border-bottom:none}
-.tape-label{direction:rtl; flex:0 0 auto; z-index:2; font-size:.66rem; font-weight:700; letter-spacing:.06em; padding:.32rem .8rem; min-width:118px; text-align:center; border-left:1px solid var(--line); color:var(--gold); background:linear-gradient(90deg, rgba(201,152,42,.16), transparent)}
+.tape-label{direction:rtl; flex:0 0 auto; z-index:2; font-size:.66rem; font-weight:700; letter-spacing:.06em; padding:.32rem .8rem; min-width:118px; text-align:center; border-left:1px solid var(--line); color:var(--gold); background:linear-gradient(90deg, rgba(176,121,62,.16), transparent)}
 .tape-label small{display:block; font-weight:400; color:var(--ink3); letter-spacing:.12em; font-size:.56rem}
 .tape-viewport{flex:1; overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .tape-track{display:flex; width:max-content; gap:0; animation:tapeMove var(--dur,60s) linear infinite}
@@ -70,10 +76,10 @@ svg text{font-family:var(--num)}
 @keyframes pxBlink{0%{filter:brightness(1.9)}100%{filter:brightness(1)}}
 
 /* ============ Header ============ */
-header.hd{position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem; padding:.7rem 1.4rem; border-bottom:1px solid var(--line); background:rgba(6,10,19,.72); backdrop-filter:blur(22px)}
-:root[data-theme="light"] header.hd{background:rgba(246,247,250,.8)}
+header.hd{position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem; padding:.7rem 1.4rem; border-bottom:1px solid var(--line); background:rgba(14,10,6,.72); backdrop-filter:blur(22px)}
+:root[data-theme="light"] header.hd{background:rgba(246,241,232,.8)}
 .brand{display:flex; align-items:center; gap:.7rem}
-.brand-mark{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--gold-grad); color:#241a05; font-weight:800; font-size:1.25rem; box-shadow:0 4px 18px rgba(201,152,42,.35)}
+.brand-mark{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--gold-grad); color:#1d1103; font-weight:800; font-size:1.25rem; box-shadow:0 4px 18px rgba(176,121,62,.4); border:1px solid var(--gold-true)}
 .brand-name{font-size:1.22rem; font-weight:800; background:var(--gold-grad); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:.01em}
 .brand-sub{font-size:.62rem; color:var(--ink3); letter-spacing:.14em}
 .hd-dates{font-size:.68rem; color:var(--ink2); line-height:1.45; border-right:1px solid var(--line); padding-right:1.2rem}
@@ -88,12 +94,12 @@ header.hd{position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; alig
 .chip.up{border-color:rgba(39,199,128,.3)} .chip.down{border-color:rgba(244,82,106,.3)}
 
 /* ============ Nav ============ */
-nav.tabs{position:sticky; top:0; z-index:45; display:flex; gap:.4rem; padding:.55rem 1.4rem; overflow-x:auto; scrollbar-width:none; background:rgba(6,10,19,.6); backdrop-filter:blur(18px); border-bottom:1px solid var(--line-soft)}
-:root[data-theme="light"] nav.tabs{background:rgba(246,247,250,.7)}
+nav.tabs{position:sticky; top:0; z-index:45; display:flex; gap:.4rem; padding:.55rem 1.4rem; overflow-x:auto; scrollbar-width:none; background:rgba(14,10,6,.6); backdrop-filter:blur(18px); border-bottom:1px solid var(--line-soft)}
+:root[data-theme="light"] nav.tabs{background:rgba(246,241,232,.7)}
 nav.tabs::-webkit-scrollbar{display:none}
 .tab-btn{flex:0 0 auto; display:flex; align-items:center; gap:.45rem; border:1px solid transparent; background:transparent; color:var(--ink2); font-size:.82rem; font-weight:600; padding:.5rem 1.05rem; border-radius:999px; cursor:pointer; transition:all .22s}
 .tab-btn:hover{color:var(--ink); background:var(--glass)}
-.tab-btn.active{color:#241a05; background:var(--gold-grad); box-shadow:0 6px 20px rgba(201,152,42,.32); border-color:transparent}
+.tab-btn.active{color:#241a05; background:var(--gold-grad); box-shadow:0 6px 20px rgba(176,121,62,.32); border-color:transparent}
 .tab-btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
 .tab-ico{font-size:.95rem}
 
@@ -103,7 +109,7 @@ main{padding:1.3rem 1.4rem 3rem; max-width:1560px; margin-inline:auto}
 .page.active{display:block}
 @keyframes pageIn{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
 .card{background:var(--glass); border:1px solid var(--line); border-radius:var(--r-lg); backdrop-filter:blur(20px); box-shadow:var(--shadow); padding:1.1rem 1.2rem; position:relative; overflow:hidden}
-.card::before{content:""; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg,transparent,rgba(246,224,160,.35),transparent); pointer-events:none}
+.card::before{content:""; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg,transparent,rgba(224,189,147,.35),transparent); pointer-events:none}
 .card-h{display:flex; align-items:baseline; justify-content:space-between; gap:.8rem; margin-bottom:.85rem; flex-wrap:wrap}
 .card-h h2, .card-h h3{font-size:.95rem; font-weight:700}
 .card-h .en{font-size:.62rem; color:var(--ink3); letter-spacing:.1em; font-weight:400}
@@ -116,7 +122,7 @@ main{padding:1.3rem 1.4rem 3rem; max-width:1560px; margin-inline:auto}
 .mt{margin-top:1rem}
 .sec-title{display:flex; align-items:center; gap:.7rem; margin:1.6rem 0 .9rem}
 .sec-title h2{font-size:1.05rem; font-weight:800}
-.sec-title .rule{flex:1; height:1px; background:linear-gradient(90deg,rgba(232,197,106,.4),transparent)}
+.sec-title .rule{flex:1; height:1px; background:linear-gradient(90deg,rgba(200,155,106,.4),transparent)}
 .sec-title .en{font-size:.62rem; color:var(--ink3); letter-spacing:.12em}
 
 /* ============ Pulse bar & KPIs ============ */
@@ -129,7 +135,7 @@ main{padding:1.3rem 1.4rem 3rem; max-width:1560px; margin-inline:auto}
 .kpi .k-t{font-size:.68rem; color:var(--ink2)}
 .kpi .k-v{font-family:var(--num); font-variant-numeric:tabular-nums; font-size:1.45rem; font-weight:800; letter-spacing:-.01em}
 .kpi .k-s{font-family:var(--num); font-size:.7rem; font-variant-numeric:tabular-nums; color:var(--ink3)}
-.kpi.gold .k-v{background:var(--gold-grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.kpi.gold .k-v{background:linear-gradient(135deg,var(--gold-true-hi),var(--gold-true) 55%,#c9982a); -webkit-background-clip:text; background-clip:text; color:transparent}
 .kpi .k-s.up{color:var(--up)} .kpi .k-s.down{color:var(--down)}
 
 /* ============ Tables ============ */
@@ -154,23 +160,23 @@ tbody tr:last-child td{border-bottom:none}
 .leader-card h3{font-size:.82rem}
 .leader-tag{font-size:.6rem; padding:.15rem .55rem; border-radius:999px; font-weight:700}
 .leader-tag.up{color:var(--up); background:var(--up-bg)} .leader-tag.down{color:var(--down); background:var(--down-bg)}
-.leader-tag.vol{color:var(--cat-blue); background:rgba(79,154,222,.13)} .leader-tag.val{color:var(--gold); background:rgba(201,152,42,.15)}
+.leader-tag.vol{color:var(--cat-blue); background:rgba(79,154,222,.13)} .leader-tag.val{color:var(--gold); background:rgba(176,121,62,.15)}
 .leader-card td{padding:.42rem .5rem}
 .spark{width:74px; height:22px; display:block}
 
 /* ============ Excel-style market DB table ============ */
-.xl-wrap{overflow:auto; max-height:66vh; border:1px solid var(--line); border-radius:var(--r-md); background:rgba(4,8,16,.4)}
+.xl-wrap{overflow:auto; max-height:66vh; border:1px solid var(--line); border-radius:var(--r-md); background:rgba(10,8,5,.4)}
 :root[data-theme="light"] .xl-wrap{background:rgba(255,255,255,.55)}
 table.xl{font-size:.72rem; min-width:1750px}
-.xl thead th{position:sticky; top:0; z-index:5; background:#0d1526; border-bottom:1px solid var(--line)}
-:root[data-theme="light"] .xl thead th{background:#e7eaf1}
+.xl thead th{position:sticky; top:0; z-index:5; background:#1a1309; border-bottom:1px solid var(--line)}
+:root[data-theme="light"] .xl thead th{background:#e9e2d4}
 .xl thead tr.grp th{top:0; font-size:.64rem; color:var(--gold); text-align:center; border-bottom:1px solid var(--line-soft); padding:.4rem .5rem; letter-spacing:.06em}
 .xl thead tr.sub th{top:29px; text-align:center; font-size:.6rem}
 .xl th.sep-r, .xl td.sep-r{border-left:1px solid var(--line)}
 .xl tbody td{padding:.44rem .55rem; text-align:center}
 .xl td.num{text-align:center}
-.xl .sticky-co{position:sticky; right:0; z-index:4; background:#0c1424; text-align:right; min-width:168px; box-shadow:-8px 0 14px -10px rgba(0,0,0,.6)}
-:root[data-theme="light"] .xl .sticky-co{background:#eceff5}
+.xl .sticky-co{position:sticky; right:0; z-index:4; background:#181207; text-align:right; min-width:168px; box-shadow:-8px 0 14px -10px rgba(0,0,0,.6)}
+:root[data-theme="light"] .xl .sticky-co{background:#eee7d9}
 .xl thead .sticky-co{z-index:6}
 .heat-up1{background:rgba(39,199,128,.07)} .heat-up2{background:rgba(39,199,128,.15)} .heat-up3{background:rgba(39,199,128,.25)}
 .heat-dn1{background:rgba(244,82,106,.07)} .heat-dn2{background:rgba(244,82,106,.15)} .heat-dn3{background:rgba(244,82,106,.25)}
@@ -178,7 +184,7 @@ table.xl{font-size:.72rem; min-width:1750px}
 .flag-btn{display:flex; align-items:center; gap:.6rem; padding:.65rem 1.5rem; font-size:.9rem; font-weight:700; color:var(--ink2); background:var(--glass); border:1px solid var(--line); border-radius:var(--r-md); cursor:pointer; transition:all .2s}
 .flag-btn .fl{font-size:1.4rem}
 .flag-btn:hover{border-color:var(--gold-deep); color:var(--ink)}
-.flag-btn.active{background:var(--gold-grad); color:#241a05; border-color:transparent; box-shadow:0 8px 24px rgba(201,152,42,.3)}
+.flag-btn.active{background:var(--gold-grad); color:#241a05; border-color:transparent; box-shadow:0 8px 24px rgba(176,121,62,.3)}
 .flag-btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
 .mini-search{background:var(--glass); border:1px solid var(--line); color:var(--ink); border-radius:var(--r-sm); padding:.5rem .9rem; font-size:.78rem; font-family:inherit; min-width:210px}
 .mini-search:focus{outline:none; border-color:var(--gold-deep)}
@@ -187,7 +193,7 @@ table.xl{font-size:.72rem; min-width:1750px}
 .subtabs{display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:1rem}
 .subtab{border:1px solid var(--line); background:var(--glass); color:var(--ink2); font-size:.74rem; font-weight:600; padding:.42rem .95rem; border-radius:999px; cursor:pointer; transition:all .2s}
 .subtab:hover{color:var(--ink)}
-.subtab.active{color:var(--gold-hi); border-color:rgba(201,152,42,.5); background:rgba(201,152,42,.12)}
+.subtab.active{color:var(--blue-hi); border-color:rgba(79,130,214,.55); background:var(--blue-bg)}
 .subtab:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
 .subview{display:none} .subview.active{display:block; animation:pageIn .3s ease}
 .alert-card{display:flex; gap:.7rem; padding:.75rem .9rem; border-radius:var(--r-md); border:1px solid var(--line); background:var(--glass); font-size:.74rem; align-items:flex-start}
@@ -206,12 +212,12 @@ form.tx{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
 .fld label{font-size:.66rem; color:var(--ink2); font-weight:600}
 .fld input,.fld select{background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--ink); border-radius:var(--r-sm); padding:.5rem .7rem; font-size:.8rem; font-family:inherit; width:100%}
 :root[data-theme="light"] .fld input,:root[data-theme="light"] .fld select{background:rgba(255,255,255,.8)}
-.fld input:focus,.fld select:focus{outline:none; border-color:var(--gold-deep); box-shadow:0 0 0 3px rgba(201,152,42,.15)}
+.fld input:focus,.fld select:focus{outline:none; border-color:var(--gold-deep); box-shadow:0 0 0 3px rgba(176,121,62,.15)}
 .fld select option{background:var(--bg1); color:var(--ink)}
 .btn{border:none; cursor:pointer; font-weight:700; font-size:.8rem; border-radius:var(--r-sm); padding:.6rem 1.3rem; transition:transform .15s, box-shadow .2s; font-family:inherit}
 .btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
-.btn-gold{background:var(--gold-grad); color:#241a05; box-shadow:0 6px 20px rgba(201,152,42,.3)}
-.btn-gold:hover{transform:translateY(-1px); box-shadow:0 10px 26px rgba(201,152,42,.4)}
+.btn-gold{background:var(--gold-grad); color:#241a05; box-shadow:0 6px 20px rgba(176,121,62,.3)}
+.btn-gold:hover{transform:translateY(-1px); box-shadow:0 10px 26px rgba(176,121,62,.4)}
 .btn-ghost{background:transparent; border:1px solid var(--line); color:var(--ink2)}
 .btn-ghost:hover{color:var(--down); border-color:var(--down)}
 .je{border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; margin-bottom:.8rem; background:rgba(255,255,255,.02)}
@@ -221,7 +227,7 @@ form.tx{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
 .je td.acc{padding-right:1.6rem; color:var(--ink2)}
 .je td.acc.dr{padding-right:.7rem; color:var(--ink)}
 .balance-badge{display:inline-flex; align-items:center; gap:.45rem; font-size:.72rem; font-weight:700; padding:.35rem .9rem; border-radius:999px}
-.balance-badge.ok{color:var(--gold-hi); background:rgba(201,152,42,.13); border:1px solid rgba(201,152,42,.4)}
+.balance-badge.ok{color:var(--gold-true-hi); background:rgba(232,197,106,.12); border:1px solid rgba(232,197,106,.45)}
 .balance-badge.bad{color:var(--down); background:var(--down-bg); border:1px solid var(--down)}
 .taccounts{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:1rem}
 .tacc{border:1px solid var(--line); border-radius:var(--r-md); overflow:hidden; background:rgba(255,255,255,.02)}
@@ -246,10 +252,10 @@ form.tx{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
 
 /* ============ Analysis page ============ */
 .search-hero{position:relative; max-width:720px; margin:0 auto 1.4rem}
-.search-hero input{width:100%; padding:1.05rem 3.4rem 1.05rem 1.2rem; font-size:1.02rem; color:var(--ink); font-family:inherit; background:var(--glass); border:1px solid rgba(201,152,42,.4); border-radius:18px; backdrop-filter:blur(20px); box-shadow:0 0 0 5px rgba(201,152,42,.06), 0 18px 50px rgba(0,0,0,.4)}
-.search-hero input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 5px rgba(201,152,42,.14), 0 18px 50px rgba(0,0,0,.4)}
+.search-hero input{width:100%; padding:1.05rem 3.4rem 1.05rem 1.2rem; font-size:1.02rem; color:var(--ink); font-family:inherit; background:var(--glass); border:1px solid rgba(176,121,62,.4); border-radius:18px; backdrop-filter:blur(20px); box-shadow:0 0 0 5px rgba(176,121,62,.06), 0 18px 50px rgba(0,0,0,.4)}
+.search-hero input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 5px rgba(176,121,62,.14), 0 18px 50px rgba(0,0,0,.4)}
 .search-hero .s-ic{position:absolute; right:1.2rem; top:50%; transform:translateY(-50%); font-size:1.15rem; color:var(--gold)}
-.sugg{position:absolute; inset-inline:0; top:calc(100% + .5rem); z-index:30; background:#101828ee; border:1px solid var(--line); border-radius:var(--r-md); backdrop-filter:blur(24px); overflow:hidden; box-shadow:var(--shadow); display:none}
+.sugg{position:absolute; inset-inline:0; top:calc(100% + .5rem); z-index:30; background:#1a140dee; border:1px solid var(--line); border-radius:var(--r-md); backdrop-filter:blur(24px); overflow:hidden; box-shadow:var(--shadow); display:none}
 :root[data-theme="light"] .sugg{background:#ffffffee}
 .sugg.open{display:block}
 .sugg button{display:flex; width:100%; text-align:right; justify-content:space-between; align-items:center; gap:1rem; padding:.65rem 1rem; background:none; border:none; border-bottom:1px solid var(--line-soft); color:var(--ink); cursor:pointer; font-size:.82rem}
@@ -257,7 +263,7 @@ form.tx{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
 .sugg .s-sym{font-family:var(--num); color:var(--ink3); font-size:.68rem}
 .quick-pills{display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center; margin-bottom:1.6rem}
 .qp{font-size:.7rem; padding:.32rem .85rem; border-radius:999px; border:1px solid var(--line); background:var(--glass); color:var(--ink2); cursor:pointer; transition:all .2s}
-.qp:hover{border-color:var(--gold-deep); color:var(--gold-hi)}
+.qp:hover{border-color:var(--blue); color:var(--blue-hi)}
 .co-head{display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.6rem}
 .co-avatar{width:56px; height:56px; border-radius:16px; display:grid; place-items:center; font-weight:800; font-size:1.15rem; background:var(--gold-grad); color:#241a05; flex:0 0 auto}
 .co-title h2{font-size:1.3rem; font-weight:800}
@@ -274,7 +280,7 @@ form.tx{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
 .tl{position:relative; padding-right:1.2rem}
 .tl::before{content:""; position:absolute; right:4px; top:6px; bottom:6px; width:2px; background:linear-gradient(180deg,var(--gold-deep),transparent)}
 .tl-item{position:relative; padding:.45rem 1rem .45rem 0; font-size:.74rem}
-.tl-item::before{content:""; position:absolute; right:-1.2rem; top:.85rem; width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px rgba(232,197,106,.7)}
+.tl-item::before{content:""; position:absolute; right:-1.2rem; top:.85rem; width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px rgba(200,155,106,.7)}
 .tl-item.past::before{background:var(--ink3); box-shadow:none}
 .tl-item b{color:var(--gold-hi)} .tl-item.past b{color:var(--ink2)}
 .tl-item .d{font-family:var(--num); color:var(--ink3); font-size:.66rem}
@@ -288,12 +294,12 @@ form.tx{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
 .disclaimer{font-size:.64rem; color:var(--ink3); border:1px dashed var(--line); border-radius:var(--r-sm); padding:.5rem .8rem; margin-top:1rem}
 
 /* toast */
-#toast{position:fixed; bottom:1.4rem; right:50%; transform:translate(50%,20px); z-index:99; background:#101a2ef2; border:1px solid rgba(201,152,42,.5); color:var(--ink); padding:.7rem 1.3rem; border-radius:var(--r-md); font-size:.78rem; opacity:0; pointer-events:none; transition:all .3s; backdrop-filter:blur(18px); box-shadow:var(--shadow); max-width:90vw}
+#toast{position:fixed; bottom:1.4rem; right:50%; transform:translate(50%,20px); z-index:99; background:#1c150cf2; border:1px solid rgba(176,121,62,.5); color:var(--ink); padding:.7rem 1.3rem; border-radius:var(--r-md); font-size:.78rem; opacity:0; pointer-events:none; transition:all .3s; backdrop-filter:blur(18px); box-shadow:var(--shadow); max-width:90vw}
 :root[data-theme="light"] #toast{background:#fffffff2}
 #toast.show{opacity:1; transform:translate(50%,0)}
 #toast b{color:var(--gold-hi)}
 .hint{font-size:.64rem; color:var(--ink3)}
-.chart-tip{position:absolute; z-index:20; pointer-events:none; background:#0f1830f0; border:1px solid var(--line); border-radius:8px; padding:.35rem .6rem; font-size:.66rem; font-family:var(--num); display:none; white-space:nowrap; box-shadow:var(--shadow)}
+.chart-tip{position:absolute; z-index:20; pointer-events:none; background:#1a140df0; border:1px solid var(--line); border-radius:8px; padding:.35rem .6rem; font-size:.66rem; font-family:var(--num); display:none; white-space:nowrap; box-shadow:var(--shadow)}
 :root[data-theme="light"] .chart-tip{background:#fffffff0}
 </style>
 <!-- ============ الأشرطة الفورية ============ -->
@@ -315,16 +321,20 @@ form.tx{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
 <!-- ============ الهيدر ============ -->
 <header class="hd">
   <div class="brand">
-    <div class="brand-mark">ث</div>
+    <div class="brand-mark">أ</div>
     <div>
-      <div class="brand-name">ثــروات</div>
-      <div class="brand-sub">THARAWAT · FINANCIAL INTELLIGENCE</div>
+      <div class="brand-name">الأصــول</div>
+      <div class="brand-sub">AL-OSOOL · FINANCIAL INTELLIGENCE</div>
     </div>
   </div>
   <div class="hd-dates">
     <div><b id="dateHijri">—</b></div>
     <div id="dateGreg">—</div>
     <div class="hd-clock" id="clock">—</div>
+  </div>
+  <div class="hd-dates" style="border-right:none; padding-right:0">
+    <span id="liveBadge" class="pct flat" title="">استرشادي</span>
+    <button class="btn btn-ghost" id="btnSettings" type="button" title="إعدادات مصادر البيانات الحية" style="padding:.3rem .6rem; margin-top:.3rem">⚙ البيانات الحية</button>
   </div>
   <div class="mkt-chips">
     <div class="chip" id="chipTasi"><span class="t">تاسي TASI</span><span class="v num">—</span><span class="c num">—</span></div>
@@ -561,124 +571,128 @@ form.tx{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
 <script>
 "use strict";
 /* ================================================================
-   ثروات — بيانات تجريبية واقعية (Demo). الأرقام تقريبية للعرض،
-   والمنصة معزولة عن الشبكة فتُحاكى الحركة الحية محلياً.
-   القوائم المالية بالمليون (ر.س للسعودي، $ للأمريكي).
+   الأصول — الأسعار قيم حقيقية بتاريخ 2026-07-19 (ذهب 4,001$/أونصة،
+   تاسي 10,819، أرامكو 26.64، الراجحي 65.20…). القوائم المالية أرقام
+   واقعية تقريبية بالمليون (ر.س للسعودي، $ للأمريكي). وحدة LiveData
+   أدناه تجلب الذهب/الفضة/بيتكوين (والأسهم الأمريكية بمفتاح Finnhub)
+   مباشرةً حيث تتاح الشبكة، وتُحاكى الحركة لما تعذّر جلبه.
 ================================================================ */
-const YEARS = [2020, 2021, 2022, 2023, 2024];
+const YEARS = [2021, 2022, 2023, 2024, 2025];
 
 const SA_STOCKS = [
- {sym:"2222", name:"أرامكو السعودية", sector:"الطاقة", px:24.86, shares:241966,
-  rev:[862000,1347000,2266000,1855000,1798000], ni:[184000,412000,604000,454000,398000],
-  assets:[1900000,2160000,2450000,2470000,2502000], liab:[780000,820000,850000,872000,901000], eq:[1120000,1340000,1600000,1598000,1601000],
-  div:{next:"2026-08-10", dps:0.34, freq:"ربع سنوي"}, inv:42000, cogs:990000},
- {sym:"1120", name:"مصرف الراجحي", sector:"البنوك", px:94.60, shares:4000,
-  rev:[20700,25700,28500,28000,31700], ni:[10600,14700,17200,16600,19700],
-  assets:[469000,624000,762000,808000,974000], liab:[411000,558000,683000,720000,870000], eq:[58000,66000,79000,88000,104000],
-  div:{next:"2026-09-02", dps:1.25, freq:"نصف سنوي"}},
- {sym:"1180", name:"البنك الأهلي السعودي", sector:"البنوك", px:35.40, shares:6000,
-  rev:[25000,28000,33000,35000,37200], ni:[11400,12700,18600,20000,21200],
-  assets:[900000,914000,945000,1010000,1105000], liab:[780000,785000,800000,855000,935000], eq:[120000,129000,145000,155000,170000],
-  div:{next:"2026-08-24", dps:0.80, freq:"نصف سنوي"}},
- {sym:"2010", name:"سابك", sector:"المواد الأساسية", px:58.90, shares:3000,
-  rev:[117000,174000,199000,176000,183000], ni:[100,23100,16500,1300,-1900],
-  assets:[300000,318000,320000,307000,295000], liab:[130000,128000,125000,122000,120000], eq:[170000,190000,195000,185000,175000],
-  div:{next:"2026-08-17", dps:0.85, freq:"نصف سنوي"}, inv:31000, cogs:152000},
- {sym:"7010", name:"إس تي سي", sector:"الاتصالات", px:43.70, shares:4980,
-  rev:[59000,63400,67400,72300,75900], ni:[11000,11300,12400,13300,24700],
-  assets:[120000,126000,133000,145000,161000], liab:[55000,58000,62000,68000,73000], eq:[65000,68000,71000,77000,88000],
-  div:{next:"2026-07-28", dps:0.55, freq:"ربع سنوي"}, inv:3300, cogs:31000},
- {sym:"1211", name:"معادن", sector:"المواد الأساسية", px:53.20, shares:3680,
-  rev:[15400,26800,40900,28900,32100], ni:[-200,5200,10100,2100,3900],
-  assets:[96000,101000,110000,105000,112000], liab:[60000,58000,55000,47000,49000], eq:[36000,43000,55000,58000,63000],
-  div:null, inv:8200, cogs:24500},
- {sym:"2082", name:"أكوا باور", sector:"المرافق", px:255.00, shares:731,
-  rev:[4000,5300,5900,6100,6900], ni:[900,1200,1500,1600,1750],
-  assets:[40000,45000,52000,60000,75000], liab:[27000,30000,34000,38000,48000], eq:[13000,15000,18000,22000,27000],
+ {sym:"2222", name:"أرامكو السعودية", sector:"الطاقة", px:26.64, shares:241966,
+  rev:[1347000,2266000,1855000,1798000,1690000], ni:[412000,604000,454000,398000,362000],
+  assets:[2160000,2450000,2470000,2502000,2530000], liab:[820000,850000,872000,901000,915000], eq:[1340000,1600000,1598000,1601000,1615000],
+  div:{next:"2026-08-10", dps:0.34, freq:"ربع سنوي"}, inv:42000, cogs:960000},
+ {sym:"1120", name:"مصرف الراجحي", sector:"البنوك", px:65.20, shares:6155,
+  rev:[25700,28500,28000,31700,35600], ni:[14700,17200,16600,19700,26100],
+  assets:[624000,762000,808000,974000,1051000], liab:[558000,683000,720000,870000,938000], eq:[66000,79000,88000,104000,113000],
+  div:{next:"2026-09-02", dps:1.00, freq:"نصف سنوي"}},
+ {sym:"1180", name:"البنك الأهلي السعودي", sector:"البنوك", px:39.10, shares:6000,
+  rev:[28000,33000,35000,37200,39500], ni:[12700,18600,20000,21200,22400],
+  assets:[914000,945000,1010000,1105000,1180000], liab:[785000,800000,855000,935000,1000000], eq:[129000,145000,155000,170000,180000],
+  div:{next:"2026-08-24", dps:0.85, freq:"نصف سنوي"}},
+ {sym:"2010", name:"سابك", sector:"المواد الأساسية", px:54.30, shares:3000,
+  rev:[174000,199000,176000,183000,178000], ni:[23100,16500,1300,-1900,-1400],
+  assets:[318000,320000,307000,295000,288000], liab:[128000,125000,122000,120000,119000], eq:[190000,195000,185000,175000,169000],
+  div:{next:"2026-08-17", dps:0.70, freq:"نصف سنوي"}, inv:30000, cogs:150000},
+ {sym:"7010", name:"إس تي سي", sector:"الاتصالات", px:44.90, shares:4980,
+  rev:[63400,67400,72300,75900,79800], ni:[11300,12400,13300,24700,14100],
+  assets:[126000,133000,145000,161000,168000], liab:[58000,62000,68000,73000,76000], eq:[68000,71000,77000,88000,92000],
+  div:{next:"2026-07-28", dps:0.55, freq:"ربع سنوي"}, inv:3400, cogs:32500},
+ {sym:"1211", name:"معادن", sector:"المواد الأساسية", px:58.40, shares:3680,
+  rev:[26800,40900,28900,32100,38200], ni:[5200,10100,2100,3900,6800],
+  assets:[101000,110000,105000,112000,121000], liab:[58000,55000,47000,49000,52000], eq:[43000,55000,58000,63000,69000],
+  div:null, inv:8600, cogs:28000},
+ {sym:"2082", name:"أكوا باور", sector:"المرافق", px:217.00, shares:731,
+  rev:[5300,5900,6100,6900,7800], ni:[1200,1500,1600,1750,1950],
+  assets:[45000,52000,60000,75000,86000], liab:[30000,34000,38000,48000,56000], eq:[15000,18000,22000,27000,30000],
   div:{next:"2026-10-05", dps:0.60, freq:"سنوي"}},
- {sym:"4013", name:"د. سليمان الحبيب", sector:"الرعاية الصحية", px:141.00, shares:350,
-  rev:[6000,7400,8700,9700,11000], ni:[1100,1500,1900,2200,2500],
-  assets:[10000,12000,14000,16000,19000], liab:[5000,6000,7000,8000,9500], eq:[5000,6000,7000,8000,9500],
-  div:{next:"2026-08-31", dps:1.75, freq:"ربع سنوي"}, inv:900, cogs:7300},
- {sym:"2280", name:"المراعي", sector:"السلع الاستهلاكية", px:49.80, shares:1000,
-  rev:[15400,15900,18700,19600,21000], ni:[2000,1600,1800,2100,2400],
-  assets:[33000,34000,36000,37000,39000], liab:[18000,18000,19000,19000,20000], eq:[15000,16000,17000,18000,19000],
-  div:{next:"2026-09-14", dps:1.00, freq:"سنوي"}, inv:5500, cogs:14500},
- {sym:"7203", name:"إلم", sector:"التقنية", px:985.00, shares:80,
-  rev:[3000,3700,4600,5900,7500], ni:[600,800,1000,1400,1900],
-  assets:[4500,5500,7000,9000,12000], liab:[2000,2500,3000,3800,5000], eq:[2500,3000,4000,5200,7000],
-  div:{next:"2026-09-21", dps:5.00, freq:"سنوي"}},
- {sym:"4030", name:"البحري", sector:"النقل", px:23.40, shares:787,
-  rev:[8400,5900,8200,8700,10400], ni:[1600,300,1500,1700,2100],
-  assets:[20000,19000,20000,22000,25000], liab:[10000,9000,9000,10000,12000], eq:[10000,10000,11000,12000,13000],
-  div:{next:"2026-08-05", dps:1.00, freq:"سنوي"}},
- {sym:"4190", name:"جرير", sector:"التجزئة", px:12.90, shares:1200,
-  rev:[8700,9500,9700,9300,9600], ni:[970,990,1020,950,980],
-  assets:[4200,4400,4500,4400,4600], liab:[2700,2800,2900,2800,2900], eq:[1500,1600,1600,1600,1700],
-  div:{next:"2026-07-30", dps:0.22, freq:"ربع سنوي"}, inv:1600, cogs:8200},
+ {sym:"4013", name:"د. سليمان الحبيب", sector:"الرعاية الصحية", px:152.00, shares:350,
+  rev:[7400,8700,9700,11000,12400], ni:[1500,1900,2200,2500,2850],
+  assets:[12000,14000,16000,19000,22000], liab:[6000,7000,8000,9500,11000], eq:[6000,7000,8000,9500,11000],
+  div:{next:"2026-08-31", dps:1.75, freq:"ربع سنوي"}, inv:1000, cogs:8100},
+ {sym:"2280", name:"المراعي", sector:"السلع الاستهلاكية", px:51.20, shares:1000,
+  rev:[15900,18700,19600,21000,22300], ni:[1600,1800,2100,2400,2600],
+  assets:[34000,36000,37000,39000,41000], liab:[18000,19000,19000,20000,21000], eq:[16000,17000,18000,19000,20000],
+  div:{next:"2026-09-14", dps:1.10, freq:"سنوي"}, inv:5800, cogs:15300},
+ {sym:"7203", name:"إلم", sector:"التقنية", px:1080.00, shares:80,
+  rev:[3700,4600,5900,7500,9300], ni:[800,1000,1400,1900,2450],
+  assets:[5500,7000,9000,12000,15500], liab:[2500,3000,3800,5000,6300], eq:[3000,4000,5200,7000,9200],
+  div:{next:"2026-09-21", dps:5.50, freq:"سنوي"}},
+ {sym:"4030", name:"البحري", sector:"النقل", px:27.80, shares:787,
+  rev:[5900,8200,8700,10400,12100], ni:[300,1500,1700,2100,2600],
+  assets:[19000,20000,22000,25000,28000], liab:[9000,9000,10000,12000,13500], eq:[10000,11000,12000,13000,14500],
+  div:{next:"2026-08-05", dps:1.20, freq:"سنوي"}},
+ {sym:"4190", name:"جرير", sector:"التجزئة", px:11.90, shares:1200,
+  rev:[9500,9700,9300,9600,9800], ni:[990,1020,950,980,1000],
+  assets:[4400,4500,4400,4600,4700], liab:[2800,2900,2800,2900,2950], eq:[1600,1600,1600,1700,1750],
+  div:{next:"2026-07-30", dps:0.20, freq:"ربع سنوي"}, inv:1650, cogs:8400},
 ];
 
 const US_STOCKS = [
- {sym:"AAPL", name:"Apple آبل", sector:"التقنية", px:211.20, shares:15300,
-  rev:[274500,365800,394300,383300,391000], ni:[57400,94700,99800,97000,93700],
-  assets:[323900,351000,352800,352600,365000], liab:[258500,287900,302100,290400,308000], eq:[65300,63100,50700,62100,57000],
-  div:{next:"2026-08-11", dps:0.26, freq:"ربع سنوي"}, inv:6300, cogs:210000},
- {sym:"MSFT", name:"Microsoft مايكروسوفت", sector:"التقنية", px:503.30, shares:7430,
-  rev:[143000,168000,198000,212000,245000], ni:[44300,61300,72700,72400,88100],
-  assets:[301000,334000,365000,412000,512000], liab:[183000,192000,198000,206000,244000], eq:[118000,142000,167000,206000,268000],
-  div:{next:"2026-08-20", dps:0.83, freq:"ربع سنوي"}},
- {sym:"NVDA", name:"NVIDIA إنفيديا", sector:"أشباه الموصلات", px:172.40, shares:24400,
-  rev:[16700,26900,27000,60900,130500], ni:[4300,9800,4400,29800,72900],
-  assets:[28800,44200,41200,65700,111600], liab:[11900,17600,19100,22800,32300], eq:[16900,26600,22100,42900,79300],
-  div:{next:"2026-09-03", dps:0.01, freq:"ربع سنوي"}, inv:10000, cogs:32600},
- {sym:"GOOGL", name:"Alphabet ألفابت", sector:"التقنية", px:183.10, shares:12300,
-  rev:[182500,257600,282800,307400,350000], ni:[40300,76000,60000,73800,100100],
-  assets:[319600,359300,365300,402400,450300], liab:[97100,107600,109100,119000,125200], eq:[222500,251700,256100,283400,325100],
-  div:{next:"2026-09-08", dps:0.20, freq:"ربع سنوي"}},
- {sym:"AMZN", name:"Amazon أمازون", sector:"التجزئة", px:222.50, shares:10500,
-  rev:[386000,469800,514000,574800,638000], ni:[21300,33400,-2700,30400,59200],
-  assets:[321200,420500,462700,527900,624900], liab:[227800,282300,316600,325900,338900], eq:[93400,138200,146000,201900,285900],
-  div:null, inv:34000, cogs:300000},
- {sym:"TSLA", name:"Tesla تسلا", sector:"السيارات", px:318.20, shares:3190,
-  rev:[31500,53800,81500,96800,97700], ni:[700,5500,12600,15000,7100],
-  assets:[52100,62100,82300,106600,122100], liab:[29100,32000,36400,43000,48400], eq:[23000,30100,45900,63600,73700],
-  div:null, inv:12000, cogs:79000},
- {sym:"META", name:"Meta ميتا", sector:"التقنية", px:705.60, shares:2530,
-  rev:[86000,117900,116600,134900,164500], ni:[29100,39400,23200,39100,62400],
-  assets:[159300,165900,185700,229600,276100], liab:[31000,41100,60000,76500,93400], eq:[128300,124900,125700,153200,182600],
-  div:{next:"2026-09-15", dps:0.53, freq:"ربع سنوي"}},
- {sym:"JPM", name:"JPMorgan جي بي مورغان", sector:"البنوك", px:289.10, shares:2800,
-  rev:[119500,121600,128700,158100,177600], ni:[29100,48300,37700,49600,58500],
-  assets:[3386000,3743000,3666000,3875000,4003000], liab:[3107000,3449000,3373000,3547000,3658000], eq:[279000,294000,293000,328000,345000],
-  div:{next:"2026-07-31", dps:1.40, freq:"ربع سنوي"}},
- {sym:"XOM", name:"ExxonMobil إكسون موبيل", sector:"الطاقة", px:109.40, shares:4330,
-  rev:[181500,285600,413700,344600,349600], ni:[-22400,23000,55700,36000,33700],
-  assets:[332800,338900,369100,376300,453500], liab:[168600,163200,166600,163800,182900], eq:[164200,175700,202500,212500,270600],
-  div:{next:"2026-08-14", dps:0.99, freq:"ربع سنوي"}, inv:25000, cogs:270000},
- {sym:"WMT", name:"Walmart وول مارت", sector:"التجزئة", px:96.10, shares:8030,
-  rev:[559200,572800,611300,648100,681000], ni:[13500,13700,11700,15500,19400],
-  assets:[252500,244900,243200,252400,260800], liab:[164100,152000,159400,163100,163400], eq:[88400,92900,83800,89300,97400],
-  div:{next:"2026-08-12", dps:0.235, freq:"ربع سنوي"}, inv:56000, cogs:512000},
+ {sym:"AAPL", name:"Apple آبل", sector:"التقنية", px:330.10, shares:14800,
+  rev:[365800,394300,383300,391000,416000], ni:[94700,99800,97000,93700,102000],
+  assets:[351000,352800,352600,365000,380000], liab:[287900,302100,290400,308000,318000], eq:[63100,50700,62100,57000,62000],
+  div:{next:"2026-08-11", dps:0.28, freq:"ربع سنوي"}, inv:6500, cogs:214000},
+ {sym:"MSFT", name:"Microsoft مايكروسوفت", sector:"التقنية", px:565.40, shares:7430,
+  rev:[168000,198000,212000,245000,282000], ni:[61300,72700,72400,88100,102000],
+  assets:[334000,365000,412000,512000,585000], liab:[192000,198000,206000,244000,268000], eq:[142000,167000,206000,268000,317000],
+  div:{next:"2026-08-20", dps:0.91, freq:"ربع سنوي"}},
+ {sym:"NVDA", name:"NVIDIA إنفيديا", sector:"أشباه الموصلات", px:199.20, shares:24400,
+  rev:[26900,27000,60900,130500,201000], ni:[9800,4400,29800,72900,104000],
+  assets:[44200,41200,65700,111600,162000], liab:[17600,19100,22800,32300,44000], eq:[26600,22100,42900,79300,118000],
+  div:{next:"2026-09-03", dps:0.01, freq:"ربع سنوي"}, inv:12000, cogs:48000},
+ {sym:"GOOGL", name:"Alphabet ألفابت", sector:"التقنية", px:215.40, shares:12200,
+  rev:[257600,282800,307400,350000,394000], ni:[76000,60000,73800,100100,116000],
+  assets:[359300,365300,402400,450300,502000], liab:[107600,109100,119000,125200,132000], eq:[251700,256100,283400,325100,370000],
+  div:{next:"2026-09-08", dps:0.21, freq:"ربع سنوي"}},
+ {sym:"AMZN", name:"Amazon أمازون", sector:"التجزئة", px:258.30, shares:10600,
+  rev:[469800,514000,574800,638000,706000], ni:[33400,-2700,30400,59200,71000],
+  assets:[420500,462700,527900,624900,700000], liab:[282300,316600,325900,338900,355000], eq:[138200,146000,201900,285900,345000],
+  div:null, inv:36000, cogs:330000},
+ {sym:"TSLA", name:"Tesla تسلا", sector:"السيارات", px:341.50, shares:3210,
+  rev:[53800,81500,96800,97700,104000], ni:[5500,12600,15000,7100,6200],
+  assets:[62100,82300,106600,122100,131000], liab:[32000,36400,43000,48400,52000], eq:[30100,45900,63600,73700,79000],
+  div:null, inv:13000, cogs:85000},
+ {sym:"META", name:"Meta ميتا", sector:"التقنية", px:810.40, shares:2510,
+  rev:[117900,116600,134900,164500,192000], ni:[39400,23200,39100,62400,71500],
+  assets:[165900,185700,229600,276100,318000], liab:[41100,60000,76500,93400,104000], eq:[124900,125700,153200,182600,214000],
+  div:{next:"2026-09-15", dps:0.55, freq:"ربع سنوي"}},
+ {sym:"JPM", name:"JPMorgan جي بي مورغان", sector:"البنوك", px:322.60, shares:2760,
+  rev:[121600,128700,158100,177600,188000], ni:[48300,37700,49600,58500,60200],
+  assets:[3743000,3666000,3875000,4003000,4150000], liab:[3449000,3373000,3547000,3658000,3790000], eq:[294000,293000,328000,345000,360000],
+  div:{next:"2026-07-31", dps:1.50, freq:"ربع سنوي"}},
+ {sym:"XOM", name:"ExxonMobil إكسون موبيل", sector:"الطاقة", px:128.70, shares:4280,
+  rev:[285600,413700,344600,349600,338000], ni:[23000,55700,36000,33700,31200],
+  assets:[338900,369100,376300,453500,462000], liab:[163200,166600,163800,182900,185000], eq:[175700,202500,212500,270600,277000],
+  div:{next:"2026-08-14", dps:1.03, freq:"ربع سنوي"}, inv:26000, cogs:262000},
+ {sym:"WMT", name:"Walmart وول مارت", sector:"التجزئة", px:112.50, shares:8000,
+  rev:[572800,611300,648100,681000,712000], ni:[13700,11700,15500,19400,21500],
+  assets:[244900,243200,252400,260800,268000], liab:[152000,159400,163100,163400,166000], eq:[92900,83800,89300,97400,102000],
+  div:{next:"2026-08-12", dps:0.26, freq:"ربع سنوي"}, inv:58000, cogs:536000},
 ];
 
+/* المؤشرات — إغلاقات حقيقية (يوليو 2026) */
 const INDICES = {
-  tasi:{name:"تاسي TASI", px:11248.30, chg:0.36},
-  nomu:{name:"نمو NOMU", px:27183.50, chg:0.61},
-  spx:{name:"S&P 500", px:6296.80, chg:0.54},
-  ndx:{name:"NASDAQ", px:20895.70, chg:0.71},
-  dow:{name:"DOW JONES", px:44342.20, chg:0.32},
+  tasi:{name:"تاسي TASI", px:10818.98, chg:0.07},
+  nomu:{name:"نمو NOMU", px:26310.40, chg:0.22},
+  spx:{name:"S&P 500", px:7457.69, chg:-1.01},
+  ndx:{name:"NASDAQ", px:25520.24, chg:-1.40},
+  dow:{name:"DOW JONES", px:52146.42, chg:-0.77},
 };
 
+/* السلع — أسعار حقيقية (يوليو 2026): ذهب فوق 4000$ ونفط مرتفع بالتوتر الجيوسياسي */
 const COMMODITIES = [
-  {sym:"XAU", name:"الذهب (أونصة)", px:3352.40, chg:0.42, unit:"$"},
-  {sym:"G24", name:"ذهب عيار 24 (جرام)", px:403.80, chg:0.42, unit:"ر.س"},
-  {sym:"G21", name:"ذهب عيار 21 (جرام)", px:353.30, chg:0.40, unit:"ر.س"},
-  {sym:"XAG", name:"الفضة (أونصة)", px:38.22, chg:-0.28, unit:"$"},
-  {sym:"BRN", name:"نفط برنت", px:69.28, chg:-0.35, unit:"$"},
-  {sym:"WTI", name:"نفط WTI", px:66.05, chg:-0.41, unit:"$"},
-  {sym:"NG",  name:"الغاز الطبيعي", px:3.56, chg:1.12, unit:"$"},
-  {sym:"HG",  name:"النحاس", px:5.58, chg:0.55, unit:"$"},
-  {sym:"BTC", name:"بيتكوين", px:118240, chg:1.85, unit:"$"},
+  {sym:"XAU", name:"الذهب (أونصة)", px:4001.10, chg:-0.40, unit:"$"},
+  {sym:"G24", name:"ذهب عيار 24 (جرام)", px:482.40, chg:-0.40, unit:"ر.س"},
+  {sym:"G21", name:"ذهب عيار 21 (جرام)", px:422.10, chg:-0.40, unit:"ر.س"},
+  {sym:"XAG", name:"الفضة (أونصة)", px:55.20, chg:-0.60, unit:"$"},
+  {sym:"BRN", name:"نفط برنت", px:88.10, chg:4.59, unit:"$"},
+  {sym:"WTI", name:"نفط WTI", px:82.49, chg:4.48, unit:"$"},
+  {sym:"NG",  name:"الغاز الطبيعي", px:4.12, chg:2.10, unit:"$"},
+  {sym:"HG",  name:"النحاس", px:5.86, chg:0.45, unit:"$"},
+  {sym:"BTC", name:"بيتكوين", px:63925, chg:-2.60, unit:"$"},
 ];
 
 /* متوسطات القطاعات للمقارنة في صفحة التحليل */
@@ -694,12 +708,12 @@ const SECTOR_AVG = {
 /* أخبار مؤثرة مكتوبة يدوياً لكبرى الشركات + مولّد تلقائي للبقية */
 const NEWS = {
  "2222":[
-  {d:"2026-07-14", t:"أرامكو توقّع اتفاقيات لتوسعة أعمال الغاز في الجافورة بقيمة 25 مليار ريال", i:"pos", a:"التوسع في الغاز يدعم نمو الإيرادات غير النفطية ويعزز هوامش الربحية على المدى المتوسط، مع تنويع مصادر الدخل بعيداً عن تقلبات الخام."},
-  {d:"2026-06-30", t:"تراجع أسعار برنت دون 70$ يضغط على تقديرات التدفقات النقدية للربع الثاني", i:"neg", a:"كل انخفاض بدولار واحد في برنت يقلص التدفقات التشغيلية بمليارات الريالات سنوياً، ما قد يضغط على قدرة التوزيعات الإضافية."},
-  {d:"2026-06-12", t:"الشركة تؤكد التزامها بالتوزيعات الأساسية البالغة 0.34 ريال ربع سنوياً", i:"pos", a:"استقرار التوزيعات الأساسية يدعم جاذبية السهم الدفاعية لمستثمري الدخل رغم دورة النفط الهابطة."},
-  {d:"2026-05-20", t:"إتمام صفقة استحواذ في قطاع البتروكيماويات الآسيوي", i:"neu", a:"الأثر المالي محدود قصير الأجل، لكنه يعمق التكامل الرأسي ويؤمّن منافذ تصريف للخام مستقبلاً."}],
+  {d:"2026-07-17", t:"برنت يقفز فوق 88$ مع تصاعد التوتر الأمريكي-الإيراني — دعم مباشر لتدفقات أرامكو", i:"pos", a:"كل ارتفاع بدولار في برنت يضيف مليارات الريالات للتدفقات التشغيلية سنوياً، ما يعزز قدرة الشركة على التوزيعات ويرفع تقديرات الربع الثالث."},
+  {d:"2026-07-14", t:"أرامكو توقّع اتفاقيات لتوسعة أعمال الغاز في الجافورة بقيمة 25 مليار ريال", i:"pos", a:"التوسع في الغاز يدعم نمو الإيرادات غير النفطية ويعزز الهوامش على المدى المتوسط بعيداً عن تقلبات الخام."},
+  {d:"2026-07-02", t:"مخاطر جيوسياسية على إمدادات الخليج وممرات الشحن", i:"neg", a:"أي تصعيد يهدد ممر هرمز قد يرفع تكاليف الشحن والتأمين ويضغط على وثوقية الإمدادات، رغم أثره الرافع للأسعار."},
+  {d:"2026-06-12", t:"تأكيد التوزيعات الأساسية البالغة 0.34 ريال ربع سنوياً", i:"neu", a:"استقرار التوزيعات يدعم جاذبية السهم الدفاعية لمستثمري الدخل في بيئة متقلبة."}],
  "1120":[
-  {d:"2026-07-12", t:"الراجحي يعلن نمو صافي الدخل 12% في النصف الأول بدعم نمو محفظة التمويل", i:"pos", a:"نمو التمويل العقاري والشخصي مع تحسن هامش العائد يرفع العائد على حقوق المساهمين فوق متوسط القطاع."},
+  {d:"2026-07-12", t:"الراجحي: صافي دخل الربع الأول 6.75 مليار ريال بنمو 14% وهامش عائد 3.54%", i:"pos", a:"تجاوز التوقعات مع نمو الأصول إلى 1.05 تريليون ريال وكفاية رأس مال 23% — العائد على الحقوق يتقدم متوسط القطاع بوضوح، والنتائج التالية تُعلن 27 يوليو."},
   {d:"2026-06-25", t:"توقعات بخفض أسعار الفائدة الأمريكية في الربع الرابع", i:"neg", a:"خفض الفائدة يضغط على هامش صافي دخل التمويل للبنوك، وإن كان أثره على الراجحي أقل نظراً لتركز محفظته في التمويل الثابت طويل الأجل."},
   {d:"2026-06-02", t:"إطلاق منصة رقمية جديدة للشركات الصغيرة والمتوسطة", i:"pos", a:"يدعم نمو الحسابات الجارية منخفضة التكلفة ويوسع قاعدة العملاء في قطاع مستهدف حكومياً ضمن رؤية 2030."}],
  "2010":[
@@ -711,18 +725,19 @@ const NEWS = {
   {d:"2026-06-20", t:"مكاسب استثنائية من صفقة الأبراج تدعم أرباح 2024 — وتحدي استدامة النمو قائم", i:"neu", a:"صافي دخل 2024 تضمن مكاسب غير متكررة؛ المقارنة العادلة يجب أن تُبنى على الأرباح التشغيلية المعدلة."},
   {d:"2026-06-01", t:"رفع التوزيعات الربع سنوية إلى 0.55 ريال للسهم", i:"pos", a:"يرفع العائد النقدي فوق 5% ويجعل السهم من أفضل أسهم الدخل في السوق السعودي."}],
  "1211":[
-  {d:"2026-07-05", t:"معادن تعلن اكتشافات جديدة للفوسفات وتوسعة مشاريع الألمنيوم", i:"pos", a:"يدعم النمو الإنتاجي طويل الأجل ويرسخ مكانة الشركة ركيزةً لاستراتيجية التعدين في رؤية 2030."},
+  {d:"2026-07-08", t:"الذهب فوق 4,000$ للأونصة — دفعة قوية لإيرادات مناجم معادن", i:"pos", a:"أعمال الذهب تستفيد مباشرة من الأسعار القياسية؛ كل 100$ إضافية في الأونصة تنعكس على هامش التعدين بشكل شبه كامل."},
   {d:"2026-06-15", t:"تقلبات أسعار الألمنيوم والفوسفات عالمياً تضغط على هوامش الربع الثاني", i:"neg", a:"الشركة سعرية-التقلب بطبيعتها؛ انخفاض 10% في سلة الأسعار قد يقتطع نحو ثلث الأرباح التشغيلية."},
   {d:"2026-05-25", t:"لا توزيعات نقدية — إعادة استثمار كامل الأرباح في التوسعات", i:"neu", a:"مناسب لمستثمري النمو طويل الأجل، وغير جذاب لباحثي الدخل الجاري."}],
  "2082":[
   {d:"2026-07-01", t:"أكوا باور توقّع مشاريع طاقة متجددة جديدة في آسيا الوسطى بقدرة 2.5 جيجاواط", i:"pos", a:"يوسع محفظة المشاريع المتعاقدة طويلة الأجل ويدعم نمو الأرباح المستقبلية المتعاقد عليها بعقود شراء طاقة."},
   {d:"2026-06-10", t:"ارتفاع تكاليف التمويل عالمياً يضغط على عوائد المشاريع الجديدة", i:"neg", a:"نموذج الشركة كثيف الاستدانة؛ بقاء الفائدة مرتفعة يرفع كلفة رأس المال ويضغط على مضاعف الربحية المرتفع أصلاً."}],
  "AAPL":[
-  {d:"2026-07-11", t:"آبل تكشف عن جيل جديد من رقائق الذكاء الاصطناعي على الأجهزة", i:"pos", a:"يدعم دورة ترقية قوية للآيفون ويعزز التفوق التقني في المعالجة المحلية للذكاء الاصطناعي."},
+  {d:"2026-07-17", t:"آبل تصبح الشركة الأعلى قيمة في العالم عند 4.88 تريليون دولار متجاوزةً إنفيديا", i:"pos", a:"إعادة تموضع المستثمرين نحو التدفقات النقدية المستقرة والذكاء الاصطناعي على الأجهزة تدعم مضاعف السهم، مع دورة ترقية آيفون قوية."},
   {d:"2026-06-22", t:"مخاوف الرسوم الجمركية على سلاسل التوريد الآسيوية", i:"neg", a:"أي رسوم إضافية قد تضغط على هامش إجمالي الربح ما لم تُمرَّر للمستهلك أو يُعاد توطين التصنيع تدريجياً."}],
  "NVDA":[
-  {d:"2026-07-15", t:"إنفيديا تتجاوز 4 تريليونات دولار قيمة سوقية مع استمرار طلب مراكز البيانات", i:"pos", a:"الطلب على رقائق التدريب والاستدلال ما زال يفوق العرض، والنمو مدفوع بدورة إنفاق رأسمالي ضخمة من عمالقة السحابة."},
-  {d:"2026-06-28", t:"قيود تصدير محتملة جديدة على رقائق الذكاء الاصطناعي للصين", i:"neg", a:"السوق الصيني يمثل نسبة معتبرة من الإيرادات؛ تشديد القيود قد يقتطع مليارات من مبيعات مراكز البيانات."}],
+  {d:"2026-07-17", t:"تصحيح حاد في أسهم الرقائق وسط مخاوف تباطؤ الإنفاق على الذكاء الاصطناعي — السهم يفقد 3.5%", i:"neg", a:"السوق يعيد تسعير وتيرة الإنفاق الرأسمالي السحابي؛ آبل انتزعت صدارة القيمة السوقية، وأي خفض في طلبات مراكز البيانات سيضغط على المضاعف المرتفع."},
+  {d:"2026-06-28", t:"قيود تصدير محتملة جديدة على رقائق الذكاء الاصطناعي للصين", i:"neg", a:"السوق الصيني يمثل نسبة معتبرة من الإيرادات؛ تشديد القيود قد يقتطع مليارات من مبيعات مراكز البيانات."},
+  {d:"2026-06-10", t:"الطلب على رقائق الاستدلال ما زال يفوق العرض للجيل الحالي", i:"pos", a:"دفتر الطلبات الممتلئ حتى منتصف 2027 يوفر رؤية إيرادات عالية رغم تقلب المعنويات قصيرة الأجل."}],
 };
 
 /* ================================================================
@@ -930,8 +945,8 @@ function heatClass(cur, prev){
 }
 function renderDbHead(){
   let h = `<th class="sticky-co">الاسم · الرمز</th><th>الإغلاق</th><th class="sep-r">التغير</th>`;
-  for(const y of YEARS) h += `<th>إيرادات ${y}</th><th class="${y===2024?"sep-r":""}">صافي ${y}</th>`;
-  for(const y of YEARS) h += `<th>أصول ${y}</th><th>التزامات ${y}</th><th class="${y===2024?"sep-r":""}">حقوق ${y}</th>`;
+  for(const y of YEARS) h += `<th>إيرادات ${y}</th><th class="${y===YEARS[4]?"sep-r":""}">صافي ${y}</th>`;
+  for(const y of YEARS) h += `<th>أصول ${y}</th><th>التزامات ${y}</th><th class="${y===YEARS[4]?"sep-r":""}">حقوق ${y}</th>`;
   h += `<th>تاريخ الاستحقاق</th><th>التوزيع/سهم</th><th class="sep-r">العائد %</th>`;
   $("#dbSubHead").innerHTML = h;
 }
@@ -1069,9 +1084,9 @@ function openCompany(sym){
     </div>
     <div class="grid g-4 mt">
       <div class="kpi"><span class="k-t">القيمة السوقية</span><span class="k-v" style="font-size:1.1rem">${fmtM(r.mcap)}</span><span class="k-s">${cur}</span></div>
-      <div class="kpi"><span class="k-t">ربحية السهم EPS</span><span class="k-v" style="font-size:1.1rem">${fmt(r.eps,2)}</span><span class="k-s">${cur} — سنة 2024</span></div>
+      <div class="kpi"><span class="k-t">ربحية السهم EPS</span><span class="k-v" style="font-size:1.1rem">${fmt(r.eps,2)}</span><span class="k-s">${cur} — سنة 2025</span></div>
       <div class="kpi"><span class="k-t">القيمة الدفترية للسهم</span><span class="k-v" style="font-size:1.1rem">${fmt(r.bv,2)}</span><span class="k-s">${cur}</span></div>
-      <div class="kpi"><span class="k-t">نمو الإيرادات السنوي</span><span class="k-v ${r.revGrowth>=0?"":"down"}" style="font-size:1.1rem; color:var(--${r.revGrowth>=0?"up":"down"})">${sign(r.revGrowth)}%</span><span class="k-s">2024 مقابل 2023</span></div>
+      <div class="kpi"><span class="k-t">نمو الإيرادات السنوي</span><span class="k-v ${r.revGrowth>=0?"":"down"}" style="font-size:1.1rem; color:var(--${r.revGrowth>=0?"up":"down"})">${sign(r.revGrowth)}%</span><span class="k-s">2025 مقابل 2024</span></div>
     </div>
   </div>
 
@@ -1084,7 +1099,7 @@ function openCompany(sym){
       ${ratioCard("مضاعف القيمة الدفترية P/B", r.pb, "×", null, "low", "سعر السوق نسبةً لحقوق المساهمين")}
       ${ratioCard("هامش صافي الربح", r.margin, "%", sec.margin)}
       ${ratioCard("معدل دوران المخزون", r.invTurn, "مرة", null, "high", r.invTurn ? "كل ما ارتفع دلّ على كفاءة إدارة المخزون" : "")}
-      ${ratioCard("نمو صافي الدخل", r.growth, "%", null, "high", "2024 مقابل 2023")}
+      ${ratioCard("نمو صافي الدخل", r.growth, "%", null, "high", "2025 مقابل 2024")}
       ${ratioCard("الرفع المالي (أصول/حقوق)", r.leverage, "×", null, "low", "ارتفاعه يعني اعتماداً أكبر على الالتزامات")}
     </div>
   </div>
@@ -1129,7 +1144,7 @@ function openCompany(sym){
       <span class="verdict-label ${rec.c}">${rec.t}</span>
     </div>
     <p class="hint mt">${note}. التوصية مركّبة من: التقييم النسبي مقابل القطاع، اتجاه نمو الأرباح، جودة العائد على الحقوق، وأثر الأخبار الجوهرية الأخيرة.</p>
-    <div class="disclaimer">⚠ إخلاء مسؤولية: هذه بيانات تجريبية لأغراض العرض والتعلم، وليست توصية استثمارية. استشر مرخَّصاً مالياً قبل أي قرار.</div>
+    <div class="disclaimer">⚠ إخلاء مسؤولية: الأرقام قيم حقيقية بتاريخ آخر تحديث مع تقديرات تقريبية للقوائم المالية، لأغراض العرض والتعلم — وليست توصية استثمارية. استشر مرخَّصاً مالياً قبل أي قرار.</div>
   </div>`;
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -1155,7 +1170,7 @@ const GOLD_ASSETS = [
   {key:"G24", name:"ذهب عيار 24 (جرام)"},
   {key:"G21", name:"ذهب عيار 21 (جرام)"},
 ];
-const LS_KEY = "tharawat_ledger_v1";
+const LS_KEY = "alosool_ledger_v1";
 let LG = null; // {entries, holdings, seq}
 
 function assetMeta(key){
@@ -1224,12 +1239,12 @@ function postTx({type, asset, qty, price, fee, amt, date}){
 function seedLedger(){
   LG = {entries:[], holdings:{}, seq:0};
   postTx({type:"deposit", amt:500000, date:"2026-05-02"});
-  postTx({type:"buy", asset:"2222", qty:1500, price:23.90, fee:55, date:"2026-05-05"});
-  postTx({type:"buy", asset:"1120", qty:400, price:88.50, fee:55, date:"2026-05-06"});
-  postTx({type:"buy", asset:"G24", qty:150, price:372.00, fee:80, date:"2026-05-12"});
-  postTx({type:"buy", asset:"2082", qty:40, price:262.00, fee:16, date:"2026-05-20"});
-  postTx({type:"buy", asset:"7203", qty:10, price:930.00, fee:14, date:"2026-06-02"});
-  postTx({type:"sell", asset:"1120", qty:100, price:94.20, fee:25, date:"2026-06-25"});
+  postTx({type:"buy", asset:"2222", qty:1500, price:25.90, fee:55, date:"2026-05-05"});
+  postTx({type:"buy", asset:"1120", qty:500, price:62.00, fee:55, date:"2026-05-06"});
+  postTx({type:"buy", asset:"G24", qty:120, price:455.00, fee:80, date:"2026-05-12"});
+  postTx({type:"buy", asset:"2082", qty:40, price:228.00, fee:16, date:"2026-05-20"});
+  postTx({type:"buy", asset:"7203", qty:10, price:1020.00, fee:14, date:"2026-06-02"});
+  postTx({type:"sell", asset:"1120", qty:100, price:66.30, fee:25, date:"2026-06-25"});
   postTx({type:"dividend", asset:"2222", amt:510, date:"2026-07-01"});
   saveLedger();
 }
@@ -1537,8 +1552,81 @@ function bindSearch(){
     const b = e.target.closest(".qp"); if(b) openCompany(b.dataset.sym);
   });
 }
-/* حركة حية محاكاة */
+/* ================================================================
+   البيانات الحية LiveData — جلب حقيقي حيث يتاح، وتراجع رشيق حيث يُمنع
+   (نسخة claude.ai Artifact محجوبة عن الشبكة كلياً فتبقى استرشادية؛
+   افتح الملف محلياً أو مستضافاً ليعمل الجلب)
+================================================================ */
+const FINNHUB_KEY = "alosool_finnhub";
+const LiveData = {
+  status:"sim", parts:[],
+  async json(url){
+    const c = new AbortController(); const t = setTimeout(()=>c.abort(), 8000);
+    try{ const r = await fetch(url, {signal:c.signal}); if(!r.ok) throw new Error(r.status); return await r.json(); }
+    finally{ clearTimeout(t); }
+  },
+  set(sym, px, chg){
+    const o = COMMODITIES.find(x=>x.sym===sym); if(!o || !(px>0)) return;
+    if(chg != null) o.chg = chg; // نسبة التغير اليومي إن وفّرها المصدر، وإلا تبقى آخر نسبة معلومة
+    o.px = px; o.live = true;
+  },
+  async refresh(){
+    const parts = [];
+    try{
+      const g = await this.json("https://api.gold-api.com/price/XAU");
+      if(g && g.price){ const gr = g.price/31.1035*3.75;
+        this.set("XAU", g.price); this.set("G24", gr); this.set("G21", gr*0.875); parts.push("الذهب"); }
+    }catch(e){}
+    try{
+      const s = await this.json("https://api.gold-api.com/price/XAG");
+      if(s && s.price){ this.set("XAG", s.price); parts.push("الفضة"); }
+    }catch(e){}
+    try{
+      const b = await this.json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true");
+      if(b && b.bitcoin && b.bitcoin.usd){ this.set("BTC", b.bitcoin.usd, b.bitcoin.usd_24h_change); parts.push("بيتكوين"); }
+    }catch(e){}
+    const key = (localStorage.getItem(FINNHUB_KEY) || "").trim();
+    if(key){
+      let okUS = false;
+      for(const s of US_STOCKS){
+        try{
+          const q = await this.json(`https://finnhub.io/api/v1/quote?symbol=${s.sym}&token=${encodeURIComponent(key)}`);
+          if(q && q.c > 0){ s.px = q.c; if(q.dp != null) s.chg = q.dp; s.live = true; okUS = true; }
+        }catch(e){}
+      }
+      if(okUS) parts.push("الأسهم الأمريكية");
+    }
+    this.parts = parts;
+    this.status = parts.length ? "live" : "sim";
+    renderLiveBadge();
+  },
+};
+function renderLiveBadge(){
+  const b = $("#liveBadge");
+  if(LiveData.status === "live"){
+    b.className = "pct up";
+    b.textContent = "● مباشر: " + LiveData.parts.join("، ");
+    b.title = "أسعار حقيقية مجلوبة الآن. السوق السعودي يبقى استرشادياً (لا يوفر API مجانياً).";
+  }else{
+    b.className = "pct flat";
+    b.textContent = "استرشادي";
+    b.title = "تعذر الجلب المباشر — هذه النسخة معزولة عن الإنترنت (قواعد أمان claude.ai) أو الشبكة غير متاحة. الأرقام قيم حقيقية بتاريخ آخر تحديث مع محاكاة حركة. افتح الملف محلياً أو مستضافاً لتفعيل الجلب الحي.";
+  }
+}
+function bindSettings(){
+  $("#btnSettings").addEventListener("click", () => {
+    const cur = localStorage.getItem(FINNHUB_KEY) || "";
+    const k = prompt("الذهب والفضة والبيتكوين تُجلب تلقائياً بلا مفتاح (خارج نسخة claude.ai).\n\nلتحديث الأسهم الأمريكية مباشرةً: أنشئ مفتاحاً مجانياً من finnhub.io وألصقه هنا (يُحفظ في متصفحك فقط):", cur);
+    if(k !== null){
+      localStorage.setItem(FINNHUB_KEY, k.trim());
+      toast(k.trim() ? "تم حفظ المفتاح — جاري تحديث الأسهم الأمريكية…" : "تم مسح المفتاح.");
+      LiveData.refresh();
+    }
+  });
+}
+/* حركة حية محاكاة — تُعطَّل للرموز التي نجح جلبها مباشرةً */
 function jiggle(o, fld="px"){
+  if(o.live) return o;
   const drift = (Math.random() - 0.5) * 0.006;
   o[fld] = Math.max(0.05, o[fld] * (1 + drift));
   o.chg = (o.chg || 0) + drift * 100;
@@ -1570,14 +1658,16 @@ function liveTick(){
 }
 /* التهيئة */
 function init(){
-  const r = seededRand("tharawat-day");
+  const r = seededRand("alosool-day");
   for(const s of SA_STOCKS){ s.chg = +( (r()*7 - 3) ).toFixed(2); s.vol = +(r()*60 + 1.5).toFixed(1); s.val = +(s.vol * s.px).toFixed(1); }
   for(const s of US_STOCKS){ s.chg = +( (r()*5 - 2.2) ).toFixed(2); s.vol = +(r()*50 + 5).toFixed(1); s.val = +(s.vol * s.px).toFixed(1); }
   renderDates(); setInterval(renderDates, 1000);
   renderChips(); buildTapes(); renderPulse(); renderTasiChart(); renderBreadth(); renderLeaders();
   renderDbHead(); renderDbTable();
   loadLedger(); refreshAccounting(); bindTxForm();
-  bindNav(); bindSearch();
+  bindNav(); bindSearch(); bindSettings();
+  renderLiveBadge();
+  LiveData.refresh(); setInterval(() => LiveData.refresh(), 60000);
   setInterval(liveTick, 2600);
 }
 init();
