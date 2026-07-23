@@ -1,52 +1,43 @@
 # -*- coding: utf-8 -*-
-"""مولّد xlsx بالمكتبات الأساسية فقط: نظام محاسبي متكامل للاستثمارات."""
+"""النسخة 2: نظام محاسبي متكامل للاستثمارات — مولّد xlsx بالمكتبات الأساسية فقط."""
 import zipfile, re
 from xml.sax.saxutils import escape
 
 OUT = "/tmp/claude-0/-home-user--/e87e47d2-6f77-5265-b93e-3bb71be3b9ed/scratchpad/النظام_المحاسبي_للاستثمارات.xlsx"
 
-# ---------------- محرك xlsx مصغّر ----------------
-FONTS = []   # (name, size, bold, italic, color)
-FILLS = [None, "GRAY125"]  # fill 0/1 محجوزة
-BORDERS = [None, "thin"]
-NUMFMTS = {}  # code -> id (>=164)
-XFS = []      # (fontId, fillId, borderId, numFmtId, halign, wrap)
+# ---------------- محرك xlsx ----------------
+FONTS, FILLS, NUMFMTS, XFS = [], [None, "GRAY125"], {}, []
 _xf_cache = {}
 
 def font_id(name="Arial", size=10, bold=False, italic=False, color=None):
     key = (name, size, bold, italic, color)
-    for i, f in enumerate(FONTS):
-        if f == key:
-            return i
+    if key in FONTS:
+        return FONTS.index(key)
     FONTS.append(key)
     return len(FONTS) - 1
 
 def fill_id(rgb):
     if rgb is None:
         return 0
-    for i, f in enumerate(FILLS):
-        if f == rgb:
-            return i
-    FILLS.append(rgb)
-    return len(FILLS) - 1
+    if rgb not in FILLS:
+        FILLS.append(rgb)
+    return FILLS.index(rgb)
 
 def numfmt_id(code):
     if code is None:
         return 0
-    if code in NUMFMTS:
-        return NUMFMTS[code]
-    NUMFMTS[code] = 164 + len(NUMFMTS)
+    if code not in NUMFMTS:
+        NUMFMTS[code] = 164 + len(NUMFMTS)
     return NUMFMTS[code]
 
 def xf(font=0, fill=None, border=False, fmt=None, halign=None, wrap=False, valign=None):
     key = (font, fill_id(fill), 1 if border else 0, numfmt_id(fmt), halign, wrap, valign)
-    if key in _xf_cache:
-        return _xf_cache[key]
-    XFS.append(key)
-    _xf_cache[key] = len(XFS) - 1
+    if key not in _xf_cache:
+        XFS.append(key)
+        _xf_cache[key] = len(XFS) - 1
     return _xf_cache[key]
 
-def colletter(n):  # 1-based
+def colletter(n):
     s = ""
     while n:
         n, r = divmod(n - 1, 26)
@@ -54,19 +45,19 @@ def colletter(n):  # 1-based
     return s
 
 class Sheet:
-    def __init__(self, name):
+    def __init__(self, name, tab=None):
         self.name = name
-        self.cells = {}      # (row,col) -> (kind, value, style)
-        self.widths = []     # قائمة عروض الأعمدة
+        self.tab = tab
+        self.cells = {}
+        self.colspecs = []   # (min,max,width,hidden)
         self.merges = []
-        self.validations = []  # (sqref, formula1)
-        self.freeze = None   # "A4"
+        self.validations = []
+        self.freeze = None
         self.rowheights = {}
 
     def set(self, row, col, value, style=0):
         if isinstance(value, str) and value.startswith("="):
-            kind = "f"
-            value = value[1:]
+            kind, value = "f", value[1:]
         elif isinstance(value, (int, float)) and not isinstance(value, bool):
             kind = "n"
         elif value is None or value == "":
@@ -75,21 +66,28 @@ class Sheet:
             kind = "s"
         self.cells[(row, col)] = (kind, value, style)
 
+    def widthlist(self, ws):
+        for i, w in enumerate(ws, 1):
+            self.colspecs.append((i, i, w, False))
+
     def xml(self):
-        out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>']
-        out.append('<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">')
+        out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+               '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">']
+        if self.tab:
+            out.append(f'<sheetPr><tabColor rgb="FF{self.tab}"/></sheetPr>')
         pane = ""
         if self.freeze:
             m = re.fullmatch(r"([A-Z]+)([0-9]+)", self.freeze)
             x = sum((ord(c) - 64) * 26 ** i for i, c in enumerate(reversed(m.group(1)))) - 1
             y = int(m.group(2)) - 1
-            pane = f'<pane xSplit="{x}" ySplit="{y}" topLeftCell="{self.freeze}" state="frozen"/>' if x else \
-                   f'<pane ySplit="{y}" topLeftCell="{self.freeze}" state="frozen"/>'
-        out.append(f'<sheetViews><sheetView rightToLeft="1" workbookViewId="0">{pane}</sheetView></sheetViews>')
-        if self.widths:
+            pane = (f'<pane xSplit="{x}" ySplit="{y}" topLeftCell="{self.freeze}" state="frozen"/>'
+                    if x else f'<pane ySplit="{y}" topLeftCell="{self.freeze}" state="frozen"/>')
+        out.append(f'<sheetViews><sheetView rightToLeft="1" showGridLines="0" workbookViewId="0">{pane}</sheetView></sheetViews>')
+        if self.colspecs:
             out.append("<cols>")
-            for i, w in enumerate(self.widths, 1):
-                out.append(f'<col min="{i}" max="{i}" width="{w}" customWidth="1"/>')
+            for mn, mx, w, hid in self.colspecs:
+                h = ' hidden="1"' if hid else ""
+                out.append(f'<col min="{mn}" max="{mx}" width="{w}" customWidth="1"{h}/>')
             out.append("</cols>")
         out.append("<sheetData>")
         rows = {}
@@ -151,9 +149,9 @@ def styles_xml():
         else:
             out.append(f'<fill><patternFill patternType="solid"><fgColor rgb="FF{f}"/><bgColor indexed="64"/></patternFill></fill>')
     out.append("</fills>")
-    out.append(f'<borders count="{len(BORDERS)}">')
+    out.append('<borders count="2">')
     out.append("<border><left/><right/><top/><bottom/><diagonal/></border>")
-    e = '<color rgb="FF999999"/>'
+    e = '<color rgb="FFB8C4CE"/>'
     out.append(f'<border><left style="thin">{e}</left><right style="thin">{e}</right><top style="thin">{e}</top><bottom style="thin">{e}</bottom><diagonal/></border>')
     out.append("</borders>")
     out.append('<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>')
@@ -165,7 +163,6 @@ def styles_xml():
         if fo: flags.append('applyFont="1"')
         if fi: flags.append('applyFill="1"')
         if bo: flags.append('applyBorder="1"')
-        aln = ""
         if ha or wr or va:
             flags.append('applyAlignment="1"')
             a = "<alignment"
@@ -173,8 +170,7 @@ def styles_xml():
             if va: a += f' vertical="{va}"'
             if wr: a += ' wrapText="1"'
             a += "/>"
-            aln = a
-            out.append(f"<xf {attrs} {' '.join(flags)}>{aln}</xf>")
+            out.append(f"<xf {attrs} {' '.join(flags)}>{a}</xf>")
         else:
             out.append(f"<xf {attrs} {' '.join(flags)}/>")
     out.append("</cellXfs>")
@@ -222,50 +218,68 @@ def save(sheets, path):
 # ---------------- الأنماط ----------------
 F_NORM = font_id()
 F_BOLD = font_id(bold=True)
-F_TITLE = font_id(size=14, bold=True, color="FFFFFF")
-F_HDR = font_id(size=11, bold=True, color="FFFFFF")
+F_TITLE = font_id(size=15, bold=True, color="FFFFFF")
+F_SUBT = font_id(size=10, bold=True, color="D9E6F2")
+F_HDR = font_id(size=10, bold=True, color="FFFFFF")
 F_BLUE = font_id(color="0000FF")
 F_GREEN = font_id(color="008000")
 F_BGREEN = font_id(bold=True, color="008000")
-F_DARK = font_id(size=12, bold=True, color="1F4E5F")
-F_ITAL = font_id(size=9, italic=True)
+F_KPI = font_id(size=16, bold=True, color="1F4E5F")
+F_KPI_S = font_id(size=9, bold=True, color="5B7A8C")
+F_BAR = font_id(color="2E75B6")
+F_BAR2 = font_id(color="C55A11")
+F_ITAL = font_id(size=9, italic=True, color="666666")
 F_SMALL = font_id(size=9)
+F_SECT = font_id(size=11, bold=True, color="1F4E5F")
+F_INS = font_id(size=10, color="333333")
 
 NUM = '#,##0.00;(#,##0.00);"-"'
+NUM0 = '#,##0;(#,##0);"-"'
 PCT = "0.0%"
 DEC2 = "0.00"
+DATEF = "yyyy-mm-dd;@"
 
+BAND = "F4F7FA"
 S_TITLE = xf(F_TITLE, "1F4E5F", halign="center", valign="center")
+S_SUBT = xf(F_SUBT, "2E5F75", halign="center", valign="center")
 S_HDR = xf(F_HDR, "2E75B6", border=True, halign="center", valign="center", wrap=True)
 S_NORM = xf(F_NORM)
-S_NORMB = xf(F_NORM, border=True)
-S_NORMB_C = xf(F_NORM, border=True, halign="center")
 S_BOLD = xf(F_BOLD)
-S_NUMB = xf(F_NORM, border=True, fmt=NUM)
-S_NUM = xf(F_NORM, fmt=NUM)
-S_NUM_BOLD = xf(F_BOLD, fmt=NUM)
-S_PCTB = xf(F_NORM, border=True, fmt=PCT)
+S_SECT = xf(F_SECT, "DDEBF7", halign="right", valign="center")
+S_INS = xf(F_INS, "FBFCFE", border=True, valign="center", wrap=True)
+
+def rowpair(band):
+    fill = BAND if band else None
+    return (xf(F_NORM, fill, border=True),
+            xf(F_NORM, fill, border=True, halign="center"),
+            xf(F_NORM, fill, border=True, fmt=NUM))
+
 S_TOT = xf(F_BOLD, "BDD7EE", border=True, fmt=NUM)
 S_TOT_TXT = xf(F_BOLD, "BDD7EE", border=True)
 S_TOT_PCT = xf(F_BOLD, "BDD7EE", border=True, fmt=PCT)
-S_SUB = xf(F_BOLD, "DDEBF7")
-S_YEL_IN = xf(F_BLUE, "FFFF00", border=True, fmt=NUM)
-S_YEL_PCT = xf(F_BLUE, "FFFF00", border=True, fmt=PCT)
-S_YEL_TOT = xf(F_BOLD, "FFFF00", fmt=NUM)
+S_YEL_IN = xf(F_BLUE, "FFF2A8", border=True, fmt=NUM)
+S_YEL_PCT = xf(F_BLUE, "FFF2A8", border=True, fmt=PCT)
+S_YEL_TXT = xf(F_BLUE, "FFF2A8", border=True)
+S_NUMB = xf(F_NORM, border=True, fmt=NUM)
+S_NUM_BOLD = xf(F_BOLD, fmt=NUM)
+S_PCTB = xf(F_NORM, border=True, fmt=PCT)
 S_BLUEB = xf(F_BLUE, border=True)
 S_BLUEB_NUM = xf(F_BLUE, border=True, fmt=NUM)
+S_BLUEB_DATE = xf(F_BLUE, border=True, fmt=DATEF, halign="center")
 S_GREEN_NUM = xf(F_GREEN, fmt=NUM)
 S_GREEN_NUMB = xf(F_GREEN, border=True, fmt=NUM)
 S_ITAL = xf(F_ITAL)
 S_SMALL_W = xf(F_SMALL, border=True, wrap=True, valign="center")
-S_DARKV = xf(F_DARK, fmt=NUM)
-S_DARKV_PCT = xf(F_DARK, fmt=PCT)
-S_DARKV_TXT = xf(F_DARK)
-S_GRAYLBL = xf(F_BOLD, "F2F2F2", border=True)
-S_BOLD_C = xf(F_BOLD, halign="center")
+S_KPI_LBL = xf(F_KPI_S, "EDF2F7", border=True, halign="center", valign="center", wrap=True)
+S_KPI_VAL = xf(F_KPI, "EDF2F7", border=True, fmt=NUM0, halign="center", valign="center")
+S_KPI_PCT = xf(F_KPI, "EDF2F7", border=True, fmt=PCT, halign="center", valign="center")
+S_BAR = xf(F_BAR)
+S_BAR2 = xf(F_BAR2)
+S_STATUS = xf(F_BOLD, "E8F4E8", border=True, halign="center")
 
 # ---------------- البيانات ----------------
-JR_FIRST, JR_LAST = 4, 303
+JR_FIRST, JR_LAST = 4, 2003      # قيود بلا نهاية عمليًا
+KS_N = 200                        # صفوف عرض كشف الحساب
 COA = [
     (1100, "النقدية بالصندوق", "أصل"), (1200, "البنك", "أصل"), (1300, "مدينون", "أصل"),
     (2100, "دائنون", "خصم"), (2200, "قروض", "خصم"),
@@ -278,52 +292,153 @@ COA = [
 ]
 CODE_ROW = {c[0]: i + 3 for i, c in enumerate(COA)}
 coa_last = 2 + len(COA)
+ENG = "أرصدة الأستاذ"
 def bal(code):
-    return f"'دفتر الأستاذ'!$E${CODE_ROW[code]}"
+    return f"'{ENG}'!$E${CODE_ROW[code]}"
 
 sheets = []
-def title(sh, text, span):
+def title(sh, text, span, subtitle=True):
     sh.set(1, 1, text, S_TITLE)
     sh.merges.append(f"A1:{colletter(span)}1")
-    sh.rowheights[1] = 22
+    sh.rowheights[1] = 26
+    if subtitle:
+        sh.set(2, 1, "='لوحة التحكم'!$C$2&\"  —  \"&'لوحة التحكم'!$C$3", S_SUBT)
+        sh.merges.append(f"A2:{colletter(span)}2")
+        sh.rowheights[2] = 15
 
-def headers(sh, row, cols):
-    for j, h in enumerate(cols, 1):
-        sh.set(row, j, h, S_HDR)
+def headers(sh, row, cols, start=1):
+    for j, h in enumerate(cols):
+        sh.set(row, start + j, h, S_HDR)
 
-# ---- التعليمات ----
-sh = Sheet("التعليمات"); sheets.append(sh)
-title(sh, "نظام محاسبي متكامل - استثمارات الذهب والفضة والأسهم", 2)
-sh.widths = [4, 115]
+# ============ 1) التعليمات ============
+sh = Sheet("التعليمات", tab="808080"); sheets.append(sh)
+title(sh, "نظام محاسبي متكامل — استثمارات الذهب والفضة والأسهم", 2, subtitle=False)
+sh.widthlist([4, 115])
 lines = [
-    "أدخل عملياتك في ورقة (قيود اليومية) فقط — كل شيء بعدها يترحّل تلقائيًا.",
-    "اختر رمز الحساب من القائمة المنسدلة في عمود (رمز الحساب)، واسم الحساب يظهر تلقائيًا.",
-    "كل قيد لازم مجموع المدين = مجموع الدائن، ومؤشر التوازن أعلى ورقة القيود يتحقق من كامل القيود.",
-    "دفتر الأستاذ وميزان المراجعة والقوائم المالية والنسب: كلها صيغ تلقائية — لا تعدّل عليها.",
-    "في ورقة (محفظة الاستثمارات) حدّث: الكميات، تكاليف الشراء، الكميات المباعة، والسعر السوقي الحالي.",
-    "تكلفة المتبقي في المحفظة تُستخدم تلقائيًا كبضاعة آخر المدة في قائمة الدخل والمركز المالي.",
-    "في ورقة (توزيع الأرباح) عدّل نسبة الشريك الأول (الخلية الصفراء) والباقي يُحسب تلقائيًا.",
-    "الخلايا الصفراء ذات الخط الأزرق = مدخلات يدوية. بقية الخلايا = صيغ محسوبة تلقائيًا.",
-    "القيود والأرقام الموجودة حاليًا أمثلة توضيحية من إعداد المساعد — احذفها وأدخل بياناتك الفعلية.",
+    "اكتب اسم المنشأة والفترة في ورقة (لوحة التحكم) — تظهر تلقائيًا أعلى كل التقارير.",
+    "أدخل عملياتك في ورقة (قيود اليومية) فقط — تتسع لـ 2000 سطر، وكل شيء بعدها يترحّل تلقائيًا.",
+    "اختر رمز الحساب من القائمة المنسدلة، واسم الحساب يظهر تلقائيًا.",
+    "مؤشر التوازن أعلى ورقة القيود يتحقق أن مجموع المدين = مجموع الدائن في كامل الدفتر.",
+    "لعرض حركة حساب معيّن سطرًا سطرًا برصيد متحرك: افتح (كشف حساب الأستاذ) واختر الحساب من القائمة.",
+    "في (محفظة الاستثمارات) حدّث: الكميات، تكاليف الشراء، الكميات المباعة، والسعر السوقي الحالي.",
+    "تكلفة المتبقي في المحفظة تُستخدم تلقائيًا كبضاعة آخر المدة في القوائم المالية.",
+    "في (توزيع الأرباح) عدّل نسبة الشريك الأول (الخلية الصفراء) والباقي يُحسب تلقائيًا.",
+    "الخلايا الصفراء ذات الخط الأزرق = مدخلات يدوية. بقية الخلايا = صيغ تلقائية لا تعدّل عليها.",
+    "القيود والأرقام الحالية أمثلة توضيحية — احذفها وأدخل بياناتك الفعلية.",
+    "ألوان التبويبات: رمادي = تعليمات، أخضر = لوحة العرض والتقارير، أصفر = إدخال بيانات، أزرق = ترحيل تلقائي.",
 ]
 for i, t in enumerate(lines, 3):
     sh.set(i, 1, "•", S_BOLD)
     sh.set(i, 2, t, S_NORM)
-sh.set(len(lines) + 4, 2, "تسلسل الترحيل: قيود اليومية ← دفتر الأستاذ ← ميزان المراجعة ← قائمة الدخل والمركز المالي ← النسب المالية ← الملخص", S_BOLD)
+sh.set(len(lines) + 4, 2, "تسلسل الترحيل: قيود اليومية ← كشف حساب الأستاذ / أرصدة الأستاذ ← ميزان المراجعة ← القوائم المالية ← النسب المالية ← لوحة التحكم", S_BOLD)
 
-# ---- دليل الحسابات ----
-sh = Sheet("دليل الحسابات"); sheets.append(sh)
-title(sh, "دليل الحسابات", 3)
-headers(sh, 2, ["رمز الحساب", "اسم الحساب", "نوع الحساب"])
-for i, (code, name, typ) in enumerate(COA, 3):
-    sh.set(i, 1, code, S_NORMB_C)
-    sh.set(i, 2, name, S_NORMB)
-    sh.set(i, 3, typ, S_NORMB_C)
-sh.widths = [12, 34, 14]
+# ============ مواقع مرجعية تُعرَّف لاحقًا ============
+PF_TOT = 9
+END_INV = f"'محفظة الاستثمارات'!$H${PF_TOT}"
+MKT_VAL = f"'محفظة الاستثمارات'!$J${PF_TOT}"
+UNREAL = f"'محفظة الاستثمارات'!$K${PF_TOT}"
+FS = "'القوائم المالية'"
+# صفوف قائمة الدخل (العمود B) وقائمة المركز المالي (العمود E) — تُحسب أدناه ويجب أن تطابق البناء
+IS_SALES_R, IS_COGS_R, IS_GP_R, IS_OTH_R, IS_EXP_R, IS_NP_R = 8, 13, 15, 20, 26, 28
+BS_TA_R, BS_TL_R, BS_TE_R, BS_TLE_R = 9, 14, 22, 24
+IS_SALES = f"{FS}!$B${IS_SALES_R}"
+IS_COGS = f"{FS}!$B${IS_COGS_R}"
+IS_GP = f"{FS}!$B${IS_GP_R}"
+IS_NP = f"{FS}!$B${IS_NP_R}"
+BS_TA = f"{FS}!$E${BS_TA_R}"
+BS_TL = f"{FS}!$E${BS_TL_R}"
+BS_TE = f"{FS}!$E${BS_TE_R}"
+CAP_TOT = f"(-{bal(3100)}-{bal(3200)})"
+PS = "'توزيع الأرباح'"
+PS_RATIO, PS_SHARE = 6, 7
 
-# ---- قيود اليومية ----
-sh = Sheet("قيود اليومية"); sheets.append(sh)
-title(sh, "قيود اليومية", 7)
+# ============ 2) لوحة التحكم ============
+sh = Sheet("لوحة التحكم", tab="2E9E5B"); sheets.append(sh)
+title(sh, "لوحة التحكم — عرض الاستثمار", 8, subtitle=False)
+sh.widthlist([21, 15, 21, 15, 21, 15, 21, 15])
+sh.set(2, 1, "اسم المنشأة:", S_BOLD)
+sh.set(2, 3, "شراكة الاستثمار في الذهب والفضة والأسهم", S_YEL_TXT)
+sh.merges.append("C2:F2")
+sh.set(3, 1, "الفترة:", S_BOLD)
+sh.set(3, 3, "السنة المالية 2026", S_YEL_TXT)
+kpis = [
+    ("إجمالي رأس المال", f"={CAP_TOT}", S_KPI_VAL),
+    ("صافي الربح", f"={IS_NP}", S_KPI_VAL),
+    ("العائد على رأس المال", f"=IFERROR({IS_NP}/{CAP_TOT},0)", S_KPI_PCT),
+    ("إجمالي الأصول", f"={BS_TA}", S_KPI_VAL),
+    ("قيمة المحفظة السوقية", f"={MKT_VAL}", S_KPI_VAL),
+    ("الربح غير المحقق", f"={UNREAL}", S_KPI_VAL),
+    ("حصة الشريك الأول", f"={PS}!$B${PS_SHARE}", S_KPI_VAL),
+    ("حصة الشريك الثاني", f"={PS}!$C${PS_SHARE}", S_KPI_VAL),
+]
+for i, (lab, f_, st) in enumerate(kpis):
+    row = 5 if i < 4 else 8
+    col = 1 + (i % 4) * 2
+    sh.set(row, col, lab, S_KPI_LBL)
+    sh.merges.append(f"{colletter(col)}{row}:{colletter(col+1)}{row}")
+    sh.set(row + 1, col, f_, st)
+    sh.merges.append(f"{colletter(col)}{row+1}:{colletter(col+1)}{row+1}")
+    sh.rowheights[row + 1] = 24
+sh.rowheights[5] = 16
+sh.rowheights[8] = 16
+
+sh.set(11, 1, "تحليل ذكي تلقائي", S_SECT)
+sh.merges.append("A11:H11")
+ins = [
+    f'=IFERROR("أفضل أصل في المحفظة حاليًا: "&INDEX(\'محفظة الاستثمارات\'!$A$3:$A$8,MATCH(MAX(\'محفظة الاستثمارات\'!$K$3:$K$8),\'محفظة الاستثمارات\'!$K$3:$K$8,0))&" بربح غير محقق "&TEXT(MAX(\'محفظة الاستثمارات\'!$K$3:$K$8),"#,##0")&" وبنسبة "&TEXT(INDEX(\'محفظة الاستثمارات\'!$L$3:$L$8,MATCH(MAX(\'محفظة الاستثمارات\'!$K$3:$K$8),\'محفظة الاستثمارات\'!$K$3:$K$8,0)),"0.0%"),"أدخل بيانات المحفظة لعرض التحليل")',
+    f'=IF(IFERROR({IS_NP}/{CAP_TOT},0)>=0.2,"العائد على رأس المال "&TEXT(IFERROR({IS_NP}/{CAP_TOT},0),"0.0%")&" — أداء ممتاز، حجة قوية أمام المستثمر",IF(IFERROR({IS_NP}/{CAP_TOT},0)>=0.08,"العائد على رأس المال "&TEXT(IFERROR({IS_NP}/{CAP_TOT},0),"0.0%")&" — أداء جيد وقابل للنمو",IF(IFERROR({IS_NP}/{CAP_TOT},0)>0,"العائد على رأس المال "&TEXT(IFERROR({IS_NP}/{CAP_TOT},0),"0.0%")&" — إيجابي لكن يحتاج تحسين هوامش الربح","لا يوجد ربح بعد — راجع التكاليف والعمولات")))',
+    f'=IF(AND({IS_NP}>0,({bal(3300)}+{bal(3400)})>0.5*{IS_NP}),"تنبيه: المسحوبات الشخصية ("&TEXT({bal(3300)}+{bal(3400)},"#,##0")&") تجاوزت نصف صافي الربح — تقليلها يسرّع نمو رأس المال","المسحوبات الشخصية ضمن الحد الآمن ("&TEXT({bal(3300)}+{bal(3400)},"#,##0")&")")',
+    f'=IF({UNREAL}>0,"لو بيعت المحفظة بأسعار السوق اليوم يُضاف ربح إضافي قدره "&TEXT({UNREAL},"#,##0")&" فوق صافي الربح المحقق","القيمة السوقية للمحفظة حاليًا عند التكلفة أو أقل — لا أرباح غير محققة")',
+    f'="السيولة النقدية (صندوق + بنك) تمثل "&TEXT(IFERROR(({bal(1100)}+{bal(1200)})/{BS_TA},0),"0.0%")&" من إجمالي الأصول"',
+]
+for i, f_ in enumerate(ins):
+    r = 12 + i
+    sh.set(r, 1, f_, S_INS)
+    sh.merges.append(f"A{r}:H{r}")
+    sh.rowheights[r] = 18
+
+sh.set(18, 1, "توزيع المحفظة حسب القيمة السوقية", S_SECT)
+sh.merges.append("A18:D18")
+sh.set(18, 5, "الإيرادات مقابل المصروفات", S_SECT)
+sh.merges.append("E18:H18")
+for i in range(4):  # أصول المحفظة صفوف 3..6
+    pr = 3 + i
+    r = 19 + i
+    sh.set(r, 1, f"='محفظة الاستثمارات'!$A${pr}", S_NORM)
+    sh.set(r, 2, f"='محفظة الاستثمارات'!$J${pr}", S_NUM_BOLD)
+    sh.set(r, 3, f"=IFERROR(REPT(\"█\",ROUND(24*'محفظة الاستثمارات'!$J${pr}/MAX('محفظة الاستثمارات'!$J$3:$J$8),0)),\"\")", S_BAR)
+    sh.merges.append(f"C{r}:D{r}")
+rev_exp = [
+    ("إجمالي المبيعات", IS_SALES, S_BAR),
+    ("إيرادات أخرى وعوائد", f"{FS}!$B${IS_OTH_R}", S_BAR),
+    ("تكلفة المبيعات", IS_COGS, S_BAR2),
+    ("المصروفات التشغيلية", f"{FS}!$B${IS_EXP_R}", S_BAR2),
+]
+for i, (lab, ref, st) in enumerate(rev_exp):
+    r = 19 + i
+    sh.set(r, 5, lab, S_NORM)
+    sh.set(r, 6, f"={ref}", S_NUM_BOLD)
+    sh.set(r, 7, f"=IFERROR(REPT(\"█\",ROUND(24*{ref}/MAX({IS_SALES},{FS}!$B${IS_OTH_R},{IS_COGS},{FS}!$B${IS_EXP_R}),0)),\"\")", st)
+    sh.merges.append(f"G{r}:H{r}")
+
+sh.set(25, 1, "حالة النظام", S_SECT)
+sh.merges.append("A25:H25")
+sh.set(26, 1, "توازن القيود:", S_BOLD)
+sh.set(26, 2, "='قيود اليومية'!$E$2", S_STATUS)
+sh.merges.append("B26:C26")
+sh.set(26, 5, "ميزان المراجعة:", S_BOLD)
+sh.set(26, 6, "='ميزان المراجعة'!$C$25", S_STATUS)
+sh.merges.append("F26:G26")
+sh.set(27, 1, "المركز المالي:", S_BOLD)
+sh.set(27, 2, f"={FS}!$E${BS_TLE_R+1}", S_STATUS)
+sh.merges.append("B27:C27")
+sh.set(27, 5, "نسبة التوزيع:", S_BOLD)
+sh.set(27, 6, f'=TEXT({PS}!$B${PS_RATIO},"0%")&" / "&TEXT({PS}!$C${PS_RATIO},"0%")', S_STATUS)
+sh.merges.append("F27:G27")
+
+# ============ 3) قيود اليومية ============
+sh = Sheet("قيود اليومية", tab="F2C744"); sheets.append(sh)
+title(sh, "قيود اليومية", 7, subtitle=False)
 sh.set(2, 4, "حالة التوازن:", S_BOLD)
 sh.set(2, 5, f'=IF(ROUND(SUM(F{JR_FIRST}:F{JR_LAST}),2)=ROUND(SUM(G{JR_FIRST}:G{JR_LAST}),2),"القيود متوازنة ✓","القيود غير متوازنة ✗")', S_BOLD)
 sh.set(2, 6, f"=SUM(F{JR_FIRST}:F{JR_LAST})", S_NUM_BOLD)
@@ -351,60 +466,142 @@ for r in range(JR_FIRST, JR_LAST + 1):
     i = r - JR_FIRST
     row = sample[i] if i < len(sample) else None
     sh.set(r, 1, row[0] if row else "", S_BLUEB)
-    sh.set(r, 2, row[1] if row else "", S_BLUEB)
+    sh.set(r, 2, row[1] if row else "", S_BLUEB_DATE)
     sh.set(r, 3, row[2] if row else "", S_BLUEB)
-    sh.set(r, 4, f'=IFERROR(INDEX(\'دليل الحسابات\'!$B$3:$B${coa_last},MATCH(C{r},\'دليل الحسابات\'!$A$3:$A${coa_last},0)),"")', S_NORMB)
+    sh.set(r, 4, f'=IFERROR(INDEX(\'دليل الحسابات\'!$B$3:$B${coa_last},MATCH(C{r},\'دليل الحسابات\'!$A$3:$A${coa_last},0)),"")', xf(F_NORM, border=True))
     sh.set(r, 5, row[3] if row else "", S_BLUEB)
     sh.set(r, 6, row[4] if row and row[4] != "" else "", S_BLUEB_NUM)
     sh.set(r, 7, row[5] if row and row[5] != "" else "", S_BLUEB_NUM)
 sh.validations.append((f"C{JR_FIRST}:C{JR_LAST}", f"'دليل الحسابات'!$A$3:$A${coa_last}"))
-sh.widths = [10, 12, 12, 30, 34, 14, 14]
+sh.widthlist([10, 12, 12, 30, 34, 14, 14])
 sh.freeze = "A4"
 
-# ---- دفتر الأستاذ ----
-sh = Sheet("دفتر الأستاذ"); sheets.append(sh)
-title(sh, "دفتر الأستاذ العام (ترحيل تلقائي من قيود اليومية)", 6)
-headers(sh, 2, ["رمز الحساب", "اسم الحساب", "إجمالي مدين", "إجمالي دائن", "الرصيد (مدين + / دائن -)", "نوع الحساب"])
-JC = f"'قيود اليومية'!$C${JR_FIRST}:$C${JR_LAST}"
-JD = f"'قيود اليومية'!$F${JR_FIRST}:$F${JR_LAST}"
-JCr = f"'قيود اليومية'!$G${JR_FIRST}:$G${JR_LAST}"
-for i, (code, name, typ) in enumerate(COA, 3):
-    sh.set(i, 1, code, S_NORMB_C)
-    sh.set(i, 2, name, S_NORMB)
-    sh.set(i, 3, f"=SUMIFS({JD},{JC},A{i})", S_NUMB)
-    sh.set(i, 4, f"=SUMIFS({JCr},{JC},A{i})", S_NUMB)
-    sh.set(i, 5, f"=C{i}-D{i}", S_NUMB)
-    sh.set(i, 6, typ, S_NORMB_C)
-led_last = 2 + len(COA)
-tr = led_last + 1
-sh.set(tr, 2, "الإجمالي", S_TOT_TXT)
-sh.set(tr, 3, f"=SUM(C3:C{led_last})", S_TOT)
-sh.set(tr, 4, f"=SUM(D3:D{led_last})", S_TOT)
-sh.widths = [12, 34, 16, 16, 20, 14]
+# ============ 4) كشف حساب الأستاذ ============
+sh = Sheet("كشف حساب الأستاذ", tab="2E75B6"); sheets.append(sh)
+title(sh, "كشف حساب الأستاذ — حركة الحساب بالتفصيل وبرصيد متحرك", 7, subtitle=False)
+sh.set(2, 1, "اختر الحساب:", S_BOLD)
+sh.set(2, 2, 1200, S_YEL_TXT)
+sh.set(2, 3, f'=IFERROR(INDEX(\'دليل الحسابات\'!$B$3:$B${coa_last},MATCH($B$2,\'دليل الحسابات\'!$A$3:$A${coa_last},0)),"اختر رمز حساب")', xf(F_BOLD, "DDEBF7", border=True))
+sh.merges.append("C2:E2")
+sh.validations.append(("B2", f"'دليل الحسابات'!$A$3:$A${coa_last}"))
+sh.set(3, 1, "إجمالي مدين:", S_BOLD)
+sh.set(3, 2, f"=SUMIFS('قيود اليومية'!$F${JR_FIRST}:$F${JR_LAST},'قيود اليومية'!$C${JR_FIRST}:$C${JR_LAST},$B$2)", S_NUM_BOLD)
+sh.set(3, 3, "إجمالي دائن:", S_BOLD)
+sh.set(3, 4, f"=SUMIFS('قيود اليومية'!$G${JR_FIRST}:$G${JR_LAST},'قيود اليومية'!$C${JR_FIRST}:$C${JR_LAST},$B$2)", S_NUM_BOLD)
+sh.set(3, 5, "الرصيد النهائي:", S_BOLD)
+sh.set(3, 6, "=B3-D3", xf(F_BOLD, "BDD7EE", border=True, fmt=NUM))
+headers(sh, 5, ["م", "التاريخ", "رقم القيد", "البيان", "مدين", "دائن", "الرصيد المتحرك"])
+# أعمدة مساعدة: AA بمحاذاة صفوف القيود، AB أرقام الصفوف المطابقة بالترتيب
+for jr in range(JR_FIRST, JR_LAST + 1):
+    sh.set(jr, 27, f"=IF('قيود اليومية'!$C{jr}=$B$2,{jr},\"\")")
+KS_FIRST = 6
+for k in range(1, KS_N + 1):
+    r = KS_FIRST + k - 1
+    band = (k % 2 == 0)
+    sA, sC, sN = rowpair(band)
+    sh.set(r, 28, f"=IFERROR(SMALL($AA${JR_FIRST}:$AA${JR_LAST},{k}),\"\")")
+    sh.set(r, 1, f"=IF($AB{r}=\"\",\"\",{k})", sC)
+    sh.set(r, 2, f"=IF($AB{r}=\"\",\"\",INDEX('قيود اليومية'!$B$1:$B${JR_LAST},$AB{r}))", sC)
+    sh.set(r, 3, f"=IF($AB{r}=\"\",\"\",INDEX('قيود اليومية'!$A$1:$A${JR_LAST},$AB{r}))", sC)
+    sh.set(r, 4, f"=IF($AB{r}=\"\",\"\",INDEX('قيود اليومية'!$E$1:$E${JR_LAST},$AB{r}))", sA)
+    sh.set(r, 5, f"=IF($AB{r}=\"\",\"\",N(INDEX('قيود اليومية'!$F$1:$F${JR_LAST},$AB{r})))", sN)
+    sh.set(r, 6, f"=IF($AB{r}=\"\",\"\",N(INDEX('قيود اليومية'!$G$1:$G${JR_LAST},$AB{r})))", sN)
+    sh.set(r, 7, f"=IF($AB{r}=\"\",\"\",N(G{r-1})+N(E{r})-N(F{r}))", sN)
+sh.widthlist([6, 12, 10, 40, 14, 14, 16])
+sh.colspecs.append((27, 28, 4, True))  # إخفاء الأعمدة المساعدة
+sh.freeze = "A6"
 
-# ---- ميزان المراجعة ----
-sh = Sheet("ميزان المراجعة"); sheets.append(sh)
+# ============ 5) ميزان المراجعة ============
+sh = Sheet("ميزان المراجعة", tab="2E75B6"); sheets.append(sh)
 title(sh, "ميزان المراجعة بالأرصدة", 4)
-headers(sh, 2, ["رمز الحساب", "اسم الحساب", "رصيد مدين", "رصيد دائن"])
-for i, (code, name, typ) in enumerate(COA, 3):
+headers(sh, 3, ["رمز الحساب", "اسم الحساب", "رصيد مدين", "رصيد دائن"])
+for i, (code, name, typ) in enumerate(COA, 4):
     lr = CODE_ROW[code]
-    sh.set(i, 1, code, S_NORMB_C)
-    sh.set(i, 2, name, S_NORMB)
-    sh.set(i, 3, f"=IF('دفتر الأستاذ'!E{lr}>0,'دفتر الأستاذ'!E{lr},0)", S_NUMB)
-    sh.set(i, 4, f"=IF('دفتر الأستاذ'!E{lr}<0,-'دفتر الأستاذ'!E{lr},0)", S_NUMB)
-tb_last = 2 + len(COA)
+    sA, sC, sN = rowpair(i % 2 == 0)
+    sh.set(i, 1, code, sC)
+    sh.set(i, 2, name, sA)
+    sh.set(i, 3, f"=IF('{ENG}'!E{lr}>0,'{ENG}'!E{lr},0)", sN)
+    sh.set(i, 4, f"=IF('{ENG}'!E{lr}<0,-'{ENG}'!E{lr},0)", sN)
+tb_last = 3 + len(COA)   # 23
+tbr = tb_last + 1        # 24... مع صفي عنوان -> 25
 tbr = tb_last + 1
 sh.set(tbr, 2, "الإجمالي", S_TOT_TXT)
-sh.set(tbr, 3, f"=SUM(C3:C{tb_last})", S_TOT)
-sh.set(tbr, 4, f"=SUM(D3:D{tb_last})", S_TOT)
+sh.set(tbr, 3, f"=SUM(C4:C{tb_last})", S_TOT)
+sh.set(tbr, 4, f"=SUM(D4:D{tb_last})", S_TOT)
 sh.set(tbr + 1, 2, "حالة الميزان:", S_BOLD)
 sh.set(tbr + 1, 3, f'=IF(ROUND(C{tbr},2)=ROUND(D{tbr},2),"الميزان متوازن ✓","الميزان غير متوازن ✗")', S_BOLD)
-sh.widths = [12, 34, 16, 16]
-TB_STATUS = f"'ميزان المراجعة'!$C${tbr+1}"
+sh.widthlist([12, 34, 16, 16])
+TB_STATUS_ROW = tbr + 1  # يجب أن يطابق مرجع لوحة التحكم C26
 
-# ---- محفظة الاستثمارات ----
-sh = Sheet("محفظة الاستثمارات"); sheets.append(sh)
-title(sh, "محفظة الاستثمارات (ذهب - فضة - أسهم)", 12)
+# ============ 6) القوائم المالية (صفحة واحدة) ============
+sh = Sheet("القوائم المالية", tab="2E9E5B"); sheets.append(sh)
+title(sh, "القوائم المالية — قائمة الدخل وقائمة المركز المالي", 5)
+sh.widthlist([40, 16, 3, 40, 16])
+def srow(sh, r, label, formula, colL=1, tot=False, green=False, yel=False):
+    st_l = S_TOT_TXT if tot else S_NORM
+    st_v = S_TOT if tot else (xf(F_BOLD, "FFF2A8", fmt=NUM) if yel else (S_GREEN_NUM if green else xf(F_NORM, fmt=NUM)))
+    sh.set(r, colL, label, st_l)
+    sh.set(r, colL + 1, formula, st_v)
+# ---- قائمة الدخل (A:B) ----
+sh.set(3, 1, "قائمة الدخل", xf(F_SECT, "DDEBF7", halign="center")); sh.merges.append("A3:B3")
+sh.set(4, 1, "الإيرادات", S_SECT)
+r = 5
+srow(sh, r, "مبيعات ذهب", f"=-{bal(4110)}"); r += 1
+srow(sh, r, "مبيعات فضة", f"=-{bal(4120)}"); r += 1
+srow(sh, r, "مبيعات أسهم", f"=-{bal(4130)}"); r += 1
+assert r == IS_SALES_R
+srow(sh, r, "إجمالي المبيعات", f"=SUM(B5:B7)", tot=True); r += 2
+sh.set(r, 1, "تكلفة المبيعات", S_SECT); r += 1
+srow(sh, r, "إجمالي المشتريات", f"={bal(5110)}+{bal(5120)}+{bal(5130)}"); r += 1
+srow(sh, r, "يُطرح: بضاعة آخر المدة (من المحفظة)", f"=-{END_INV}", green=True); r += 1
+assert r == IS_COGS_R
+srow(sh, r, "تكلفة المبيعات", f"=B{r-2}+B{r-1}", tot=True); r += 2
+assert r == IS_GP_R
+srow(sh, r, "مجمل الربح", f"=B{IS_SALES_R}-B{IS_COGS_R}", tot=True); r += 2
+sh.set(r, 1, "إيرادات أخرى", S_SECT); r += 1
+srow(sh, r, "عوائد توزيعات أرباح الأسهم", f"=-{bal(4200)}"); r += 1
+srow(sh, r, "إيرادات أخرى", f"=-{bal(4300)}"); r += 1
+assert r == IS_OTH_R
+srow(sh, r, "إجمالي الإيرادات الأخرى", f"=SUM(B{r-2}:B{r-1})", tot=True); r += 2
+sh.set(r, 1, "المصروفات التشغيلية", S_SECT); r += 1
+srow(sh, r, "عمولات وساطة", f"={bal(5200)}"); r += 1
+srow(sh, r, "مصروفات بنكية", f"={bal(5300)}"); r += 1
+srow(sh, r, "مصروفات عمومية وإدارية", f"={bal(5400)}"); r += 1
+assert r == IS_EXP_R
+srow(sh, r, "إجمالي المصروفات", f"=SUM(B{r-3}:B{r-1})", tot=True); r += 2
+assert r == IS_NP_R
+srow(sh, r, "صافي الربح (الخسارة)", f"=B{IS_GP_R}+B{IS_OTH_R}-B{IS_EXP_R}", yel=True)
+# ---- قائمة المركز المالي (D:E) ----
+sh.set(3, 4, "قائمة المركز المالي", xf(F_SECT, "DDEBF7", halign="center")); sh.merges.append("D3:E3")
+sh.set(4, 4, "الأصول", S_SECT)
+r = 5
+srow(sh, r, "النقدية بالصندوق", f"={bal(1100)}", colL=4); r += 1
+srow(sh, r, "البنك", f"={bal(1200)}", colL=4); r += 1
+srow(sh, r, "مدينون", f"={bal(1300)}", colL=4); r += 1
+srow(sh, r, "الاستثمارات بالتكلفة (من المحفظة)", f"={END_INV}", colL=4, green=True); r += 1
+assert r == BS_TA_R
+srow(sh, r, "إجمالي الأصول", f"=SUM(E5:E8)", colL=4, tot=True); r += 2
+sh.set(r, 4, "الخصوم", S_SECT); r += 1
+srow(sh, r, "دائنون", f"=-{bal(2100)}", colL=4); r += 1
+srow(sh, r, "قروض", f"=-{bal(2200)}", colL=4); r += 1
+assert r == BS_TL_R
+srow(sh, r, "إجمالي الخصوم", f"=SUM(E{r-2}:E{r-1})", colL=4, tot=True); r += 2
+sh.set(r, 4, "حقوق الملكية", S_SECT); r += 1
+srow(sh, r, "رأس المال - الشريك الأول", f"=-{bal(3100)}", colL=4); r += 1
+srow(sh, r, "رأس المال - الشريك الثاني", f"=-{bal(3200)}", colL=4); r += 1
+srow(sh, r, "يُطرح: مسحوبات الشريك الأول", f"=-{bal(3300)}", colL=4); r += 1
+srow(sh, r, "يُطرح: مسحوبات الشريك الثاني", f"=-{bal(3400)}", colL=4); r += 1
+srow(sh, r, "صافي ربح الفترة (من قائمة الدخل)", f"=B{IS_NP_R}", colL=4, green=True); r += 1
+assert r == BS_TE_R
+srow(sh, r, "إجمالي حقوق الملكية", f"=SUM(E{r-5}:E{r-1})", colL=4, tot=True); r += 2
+assert r == BS_TLE_R
+srow(sh, r, "إجمالي الخصوم وحقوق الملكية", f"=E{BS_TL_R}+E{BS_TE_R}", colL=4, tot=True); r += 1
+sh.set(r, 4, "التحقق (الأصول = الخصوم + الحقوق):", S_BOLD)
+sh.set(r, 5, f'=IF(ROUND(E{BS_TA_R},2)=ROUND(E{BS_TLE_R},2),"متوازنة ✓","غير متوازنة ✗")', S_BOLD)
+
+# ============ 7) محفظة الاستثمارات ============
+sh = Sheet("محفظة الاستثمارات", tab="F2C744"); sheets.append(sh)
+title(sh, "محفظة الاستثمارات (ذهب - فضة - أسهم)", 12, subtitle=False)
 headers(sh, 2, ["الأصل", "الوحدة", "الكمية المشتراة", "تكلفة الوحدة", "إجمالي التكلفة",
                 "الكمية المباعة", "الكمية المتبقية", "تكلفة المتبقي", "السعر السوقي الحالي",
                 "القيمة السوقية", "الربح/الخسارة غير المحققة", "نسبة العائد غير المحقق"])
@@ -429,108 +626,45 @@ for i, (asset, unit, qty, cost, sold, price) in enumerate(pf):
     sh.set(r, 11, f"=J{r}-H{r}", S_NUMB)
     sh.set(r, 12, f"=IFERROR(K{r}/H{r},0)", S_PCTB)
 PF_LAST = PF_FIRST + len(pf) - 1
-PF_TOT = PF_LAST + 1
+assert PF_TOT == PF_LAST + 1
 sh.set(PF_TOT, 1, "الإجمالي", S_TOT_TXT)
 for col in (5, 8, 10, 11):
     L = colletter(col)
     sh.set(PF_TOT, col, f"=SUM({L}{PF_FIRST}:{L}{PF_LAST})", S_TOT)
 sh.set(PF_TOT, 12, f"=IFERROR(K{PF_TOT}/H{PF_TOT},0)", S_TOT_PCT)
-sh.set(PF_TOT + 2, 1, "ملاحظة: تكلفة المتبقي (الإجمالي) تُرحَّل تلقائيًا كبضاعة آخر المدة إلى قائمة الدخل والمركز المالي. الخلايا الصفراء مدخلات يدوية، والكميات والأسعار الحالية أمثلة توضيحية.", S_ITAL)
-sh.widths = [16, 8, 14, 12, 14, 13, 13, 14, 16, 14, 20, 18]
-END_INV = f"'محفظة الاستثمارات'!$H${PF_TOT}"
-MKT_VAL = f"'محفظة الاستثمارات'!$J${PF_TOT}"
-UNREAL = f"'محفظة الاستثمارات'!$K${PF_TOT}"
+sh.set(PF_TOT + 2, 1, "ملاحظة: تكلفة المتبقي (الإجمالي) تُرحَّل تلقائيًا كبضاعة آخر المدة إلى القوائم المالية. الخلايا الصفراء مدخلات يدوية، والأرقام الحالية أمثلة توضيحية.", S_ITAL)
+sh.widthlist([16, 8, 14, 12, 14, 13, 13, 14, 16, 14, 20, 18])
 
-# ---- قائمة الدخل ----
-sh = Sheet("قائمة الدخل"); sheets.append(sh)
-title(sh, "قائمة الدخل عن الفترة", 2)
-sh.widths = [42, 18]
-r = 3
-def srow(sh, r, label, formula, tot=False, green=False, yel=False):
-    sh.set(r, 1, label, S_TOT_TXT if tot else (S_YEL_TOT if yel else S_NORM))
-    sh.set(r, 2, formula, S_TOT if tot else (S_YEL_TOT if yel else (S_GREEN_NUM if green else S_NUM)))
-sh.set(3, 1, "الإيرادات", S_SUB); r = 4
-srow(sh, r, "مبيعات ذهب", f"=-{bal(4110)}"); r += 1
-srow(sh, r, "مبيعات فضة", f"=-{bal(4120)}"); r += 1
-srow(sh, r, "مبيعات أسهم", f"=-{bal(4130)}"); r += 1
-SALES = r; srow(sh, r, "إجمالي المبيعات", f"=SUM(B{r-3}:B{r-1})", tot=True); r += 2
-sh.set(r, 1, "تكلفة المبيعات", S_SUB); r += 1
-srow(sh, r, "إجمالي المشتريات (ذهب + فضة + أسهم)", f"={bal(5110)}+{bal(5120)}+{bal(5130)}"); r += 1
-srow(sh, r, "يُطرح: بضاعة آخر المدة (من المحفظة)", f"=-{END_INV}", green=True); r += 1
-COGS = r; srow(sh, r, "تكلفة المبيعات", f"=B{r-2}+B{r-1}", tot=True); r += 2
-GP = r; srow(sh, r, "مجمل الربح", f"=B{SALES}-B{COGS}", tot=True); r += 2
-sh.set(r, 1, "إيرادات أخرى", S_SUB); r += 1
-srow(sh, r, "عوائد توزيعات أرباح الأسهم", f"=-{bal(4200)}"); r += 1
-srow(sh, r, "إيرادات أخرى", f"=-{bal(4300)}"); r += 1
-OTH = r; srow(sh, r, "إجمالي الإيرادات الأخرى", f"=SUM(B{r-2}:B{r-1})", tot=True); r += 2
-sh.set(r, 1, "المصروفات التشغيلية", S_SUB); r += 1
-srow(sh, r, "عمولات وساطة", f"={bal(5200)}"); r += 1
-srow(sh, r, "مصروفات بنكية", f"={bal(5300)}"); r += 1
-srow(sh, r, "مصروفات عمومية وإدارية", f"={bal(5400)}"); r += 1
-EXP = r; srow(sh, r, "إجمالي المصروفات", f"=SUM(B{r-3}:B{r-1})", tot=True); r += 2
-NP = r; srow(sh, r, "صافي الربح (الخسارة)", f"=B{GP}+B{OTH}-B{EXP}", yel=True)
-IS = "'قائمة الدخل'"
-IS_SALES, IS_COGS, IS_GP, IS_NP = (f"{IS}!$B${x}" for x in (SALES, COGS, GP, NP))
-
-# ---- قائمة المركز المالي ----
-sh = Sheet("قائمة المركز المالي"); sheets.append(sh)
-title(sh, "قائمة المركز المالي", 2)
-sh.widths = [44, 18]
-sh.set(3, 1, "الأصول", S_SUB); r = 4
-srow(sh, r, "النقدية بالصندوق", f"={bal(1100)}"); r += 1
-srow(sh, r, "البنك", f"={bal(1200)}"); r += 1
-srow(sh, r, "مدينون", f"={bal(1300)}"); r += 1
-srow(sh, r, "الاستثمارات بالتكلفة (من المحفظة)", f"={END_INV}", green=True); r += 1
-TA = r; srow(sh, r, "إجمالي الأصول", f"=SUM(B{r-4}:B{r-1})", tot=True); r += 2
-sh.set(r, 1, "الخصوم", S_SUB); r += 1
-srow(sh, r, "دائنون", f"=-{bal(2100)}"); r += 1
-srow(sh, r, "قروض", f"=-{bal(2200)}"); r += 1
-TL = r; srow(sh, r, "إجمالي الخصوم", f"=SUM(B{r-2}:B{r-1})", tot=True); r += 2
-sh.set(r, 1, "حقوق الملكية", S_SUB); r += 1
-srow(sh, r, "رأس المال - الشريك الأول", f"=-{bal(3100)}"); r += 1
-srow(sh, r, "رأس المال - الشريك الثاني", f"=-{bal(3200)}"); r += 1
-srow(sh, r, "يُطرح: مسحوبات الشريك الأول", f"=-{bal(3300)}"); r += 1
-srow(sh, r, "يُطرح: مسحوبات الشريك الثاني", f"=-{bal(3400)}"); r += 1
-srow(sh, r, "صافي ربح الفترة (من قائمة الدخل)", f"={IS_NP}", green=True); r += 1
-TE = r; srow(sh, r, "إجمالي حقوق الملكية", f"=SUM(B{r-5}:B{r-1})", tot=True); r += 2
-TLE = r; srow(sh, r, "إجمالي الخصوم وحقوق الملكية", f"=B{TL}+B{TE}", tot=True); r += 1
-sh.set(r, 1, "التحقق (الأصول = الخصوم + حقوق الملكية):", S_BOLD)
-sh.set(r, 2, f'=IF(ROUND(B{TA},2)=ROUND(B{TLE},2),"متوازنة ✓","غير متوازنة ✗")', S_BOLD)
-BS = "'قائمة المركز المالي'"
-BS_TA, BS_TL, BS_TE = f"{BS}!$B${TA}", f"{BS}!$B${TL}", f"{BS}!$B${TE}"
-CAP_TOT = f"(-{bal(3100)}-{bal(3200)})"
-
-# ---- توزيع الأرباح ----
-sh = Sheet("توزيع الأرباح"); sheets.append(sh)
+# ============ 8) توزيع الأرباح ============
+sh = Sheet("توزيع الأرباح", tab="2E9E5B"); sheets.append(sh)
 title(sh, "توزيع الأرباح بين الشركاء", 4)
-sh.widths = [34, 20, 20, 20]
-sh.set(3, 1, "صافي ربح الفترة (من قائمة الدخل)", S_BOLD)
+sh.widthlist([34, 20, 20, 20])
+sh.set(3, 1, "صافي ربح الفترة (من القوائم المالية)", S_BOLD)
 sh.set(3, 2, f"={IS_NP}", xf(F_BGREEN, fmt=NUM))
 headers(sh, 5, ["البند", "الشريك الأول", "الشريك الثاني", "الإجمالي"])
-RATIO, SHARE, DRW, DUE = 6, 7, 8, 9
-sh.set(RATIO, 1, "نسبة المشاركة في الربح", S_NORMB)
+RATIO, SHARE, DRW, DUE = PS_RATIO, PS_SHARE, 8, 9
+sh.set(RATIO, 1, "نسبة المشاركة في الربح", rowpair(False)[0])
 sh.set(RATIO, 2, 0.5, S_YEL_PCT)
 sh.set(RATIO, 3, f"=1-B{RATIO}", S_PCTB)
 sh.set(RATIO, 4, f"=B{RATIO}+C{RATIO}", S_PCTB)
-sh.set(SHARE, 1, "حصة الشريك من صافي الربح", S_NORMB)
+sh.set(SHARE, 1, "حصة الشريك من صافي الربح", rowpair(True)[0])
 sh.set(SHARE, 2, f"=$B$3*B{RATIO}", S_NUMB)
 sh.set(SHARE, 3, f"=$B$3*C{RATIO}", S_NUMB)
 sh.set(SHARE, 4, f"=B{SHARE}+C{SHARE}", S_NUMB)
-sh.set(DRW, 1, "يُطرح: المسحوبات الشخصية", S_NORMB)
+sh.set(DRW, 1, "يُطرح: المسحوبات الشخصية", rowpair(False)[0])
 sh.set(DRW, 2, f"={bal(3300)}", S_GREEN_NUMB)
 sh.set(DRW, 3, f"={bal(3400)}", S_GREEN_NUMB)
 sh.set(DRW, 4, f"=B{DRW}+C{DRW}", S_NUMB)
 sh.set(DUE, 1, "صافي المستحق للشريك", S_TOT_TXT)
 for col in ("B", "C", "D"):
     sh.set(DUE, ord(col) - 64, f"={col}{SHARE}-{col}{DRW}", S_TOT)
-sh.set(11, 1, "عدّل نسبة الشريك الأول في الخلية الصفراء، ونسبة الشريك الثاني والحصص تُحسب تلقائيًا (الاتفاق الحالي: مناصفة 50/50 حسب طلبك).", S_ITAL)
-PS = "'توزيع الأرباح'"
+sh.set(11, 1, "عدّل نسبة الشريك الأول في الخلية الصفراء، ونسبة الشريك الثاني والحصص تُحسب تلقائيًا (الاتفاق الحالي: مناصفة 50/50).", S_ITAL)
 
-# ---- النسب المالية ----
-sh = Sheet("النسب المالية"); sheets.append(sh)
+# ============ 9) النسب المالية ============
+sh = Sheet("النسب المالية", tab="2E9E5B"); sheets.append(sh)
 title(sh, "تحليل النسب المالية", 3)
-sh.widths = [36, 14, 64]
-headers(sh, 2, ["النسبة", "القيمة", "الدلالة"])
+sh.widthlist([36, 14, 64])
+headers(sh, 3, ["النسبة", "القيمة", "الدلالة"])
 S_RVAL_PCT = xf(F_BOLD, border=True, fmt=PCT, halign="center")
 S_RVAL_DEC = xf(F_BOLD, border=True, fmt=DEC2, halign="center")
 ratios = [
@@ -544,50 +678,54 @@ ratios = [
     ("نسبة المسحوبات إلى صافي الربح", f"=IFERROR(({bal(3300)}+{bal(3400)})/{IS_NP},0)", S_RVAL_PCT, "كم يُسحب من الربح: كلما قلّت زاد نمو رأس المال"),
     ("نسبة حقوق الملكية إلى الأصول", f"=IFERROR({BS_TE}/{BS_TA},0)", S_RVAL_PCT, "متانة التمويل الذاتي: حقوق الملكية ÷ إجمالي الأصول"),
 ]
-for i, (name, f_, st, note) in enumerate(ratios, 3):
-    sh.set(i, 1, name, S_NORMB)
+for i, (name, f_, st, note) in enumerate(ratios, 4):
+    sA, _, _ = rowpair(i % 2 == 0)
+    sh.set(i, 1, name, sA)
     sh.set(i, 2, f_, st)
     sh.set(i, 3, note, S_SMALL_W)
 
-# ---- الملخص ----
-sh = Sheet("الملخص"); sheets.append(sh)
-title(sh, "لوحة الملخص - عرض الاستثمار على الشريك", 4)
-sh.widths = [36, 20, 36, 20]
-items_l = [
-    ("إجمالي رأس المال المستثمر", f"={CAP_TOT}", S_DARKV),
-    ("إجمالي الأصول", f"={BS_TA}", S_DARKV),
-    ("إجمالي المبيعات", f"={IS_SALES}", S_DARKV),
-    ("مجمل الربح", f"={IS_GP}", S_DARKV),
-    ("صافي الربح", f"={IS_NP}", S_DARKV),
-    ("العائد على رأس المال", f"=IFERROR({IS_NP}/{CAP_TOT},0)", S_DARKV_PCT),
-]
-items_r = [
-    ("قيمة المحفظة السوقية الحالية", f"={MKT_VAL}", S_DARKV),
-    ("تكلفة الاستثمارات المتبقية", f"={END_INV}", S_DARKV),
-    ("الربح غير المحقق (فرق السوق)", f"={UNREAL}", S_DARKV),
-    ("حصة الشريك الأول من الربح", f"={PS}!$B${SHARE}", S_DARKV),
-    ("حصة الشريك الثاني من الربح", f"={PS}!$C${SHARE}", S_DARKV),
-    ("نسبة التوزيع", f'=TEXT({PS}!$B${RATIO},"0%")&" / "&TEXT({PS}!$C${RATIO},"0%")', S_DARKV_TXT),
-]
-for i, (lab, f_, st) in enumerate(items_l):
-    rr = 3 + i * 2
-    sh.set(rr, 1, lab, S_GRAYLBL)
-    sh.set(rr, 2, f_, st)
-for i, (lab, f_, st) in enumerate(items_r):
-    rr = 3 + i * 2
-    sh.set(rr, 3, lab, S_GRAYLBL)
-    sh.set(rr, 4, f_, st)
-sh.set(15, 1, "حالة القيود:", S_BOLD)
-sh.set(15, 2, "='قيود اليومية'!$E$2", S_BOLD)
-sh.set(16, 1, "حالة ميزان المراجعة:", S_BOLD)
-sh.set(16, 2, f"={TB_STATUS}", S_BOLD)
+# ============ 10) دليل الحسابات ============
+sh = Sheet("دليل الحسابات", tab="F2C744"); sheets.append(sh)
+title(sh, "دليل الحسابات", 3, subtitle=False)
+headers(sh, 2, ["رمز الحساب", "اسم الحساب", "نوع الحساب"])
+for i, (code, name, typ) in enumerate(COA, 3):
+    sA, sC, _ = rowpair(i % 2 == 0)
+    sh.set(i, 1, code, sC)
+    sh.set(i, 2, name, sA)
+    sh.set(i, 3, typ, sC)
+sh.widthlist([12, 34, 14])
+
+# ============ 11) أرصدة الأستاذ (المحرك) ============
+sh = Sheet(ENG, tab="8FAADC"); sheets.append(sh)
+title(sh, "أرصدة الأستاذ (المحرك الحسابي — لا تعدّل عليه)", 6, subtitle=False)
+headers(sh, 2, ["رمز الحساب", "اسم الحساب", "إجمالي مدين", "إجمالي دائن", "الرصيد (مدين + / دائن -)", "نوع الحساب"])
+JC = f"'قيود اليومية'!$C${JR_FIRST}:$C${JR_LAST}"
+JD = f"'قيود اليومية'!$F${JR_FIRST}:$F${JR_LAST}"
+JCr = f"'قيود اليومية'!$G${JR_FIRST}:$G${JR_LAST}"
+for i, (code, name, typ) in enumerate(COA, 3):
+    sA, sC, sN = rowpair(i % 2 == 0)
+    sh.set(i, 1, code, sC)
+    sh.set(i, 2, name, sA)
+    sh.set(i, 3, f"=SUMIFS({JD},{JC},A{i})", sN)
+    sh.set(i, 4, f"=SUMIFS({JCr},{JC},A{i})", sN)
+    sh.set(i, 5, f"=C{i}-D{i}", sN)
+    sh.set(i, 6, typ, sC)
+led_last = 2 + len(COA)
+tr = led_last + 1
+sh.set(tr, 2, "الإجمالي", S_TOT_TXT)
+sh.set(tr, 3, f"=SUM(C3:C{led_last})", S_TOT)
+sh.set(tr, 4, f"=SUM(D3:D{led_last})", S_TOT)
+sh.widthlist([12, 34, 16, 16, 20, 14])
 
 save(sheets, OUT)
 print("saved", OUT)
-
-# فحص سلامة XML
 import xml.dom.minidom, zipfile as zf
 with zf.ZipFile(OUT) as z:
     for n in z.namelist():
-        xml.dom.minidom.parseString(z.read(n))
+        try:
+            xml.dom.minidom.parseString(z.read(n))
+        except Exception as ex:
+            print("XML ERROR in", n, ex)
+            raise
 print("xml ok:", len(sheets), "sheets")
+assert TB_STATUS_ROW == 25, TB_STATUS_ROW
