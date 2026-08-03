@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>دفتري — منصة المحاسبة الاستثمارية</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="منصة محاسبة استثمارية شخصية بالقيد المزدوج: سجّل عملياتك فتتولد القيود والقوائم المالية والنسب تلقائياً.">
+<!-- تشغيل كتطبيق من الشاشة الرئيسية على آيفون وأندرويد -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دفتري">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0c0906" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
 <style>
 /* ============ دفتري | DAFTARI — Design tokens ============
    هوية «الأصول» نفسها: أسود بدفء خشبي، البني الخشبي هو البطل،
@@ -40,6 +50,10 @@
 }
 *{box-sizing:border-box; margin:0; padding:0}
 html,body{max-width:100%; overflow-x:hidden}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+button,a,select,input,.tab{touch-action:manipulation}          /* يمنع تكبير النقر المزدوج على iOS */
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:4px}
 body{
   direction:rtl;
   font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Geeza Pro",system-ui,sans-serif;
@@ -213,16 +227,106 @@ svg text{font-family:var(--num)}
 #toast{position:fixed; bottom:1.2rem; left:50%; transform:translateX(-50%) translateY(140%); z-index:99;
   background:color-mix(in srgb,var(--bg2) 94%,transparent); border:1px solid var(--gold-deep); color:var(--ink);
   padding:.6rem 1rem; border-radius:99px; font-size:.8rem; font-weight:700; box-shadow:var(--shadow);
-  transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
-#toast.on{transform:translateX(-50%) translateY(0)}
+  opacity:0; visibility:hidden;
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.2), opacity .2s, visibility .2s}
+#toast.on{transform:translateX(-50%) translateY(0); opacity:1; visibility:visible}
 
-@media (max-width:640px){
-  .hd-in{padding:.6rem .8rem} .brand h1{font-size:.92rem}
-  main{padding:1rem .7rem 3rem} .card{padding:.85rem .8rem}
-  nav.tabs{top:56px}
+/* ============ الجوال — آيفون وأندرويد ============ */
+.fab{display:none}
+
+@media (max-width:720px){
+  /* الحواف الآمنة: النتوء العلوي وشريط الإيماءات السفلي في آيفون */
+  header.hd{padding-top:env(safe-area-inset-top)}
+  .hd-in{padding:.5rem max(.8rem,env(safe-area-inset-right)) .5rem max(.8rem,env(safe-area-inset-left)); gap:.5rem}
+  .brand .mark{width:32px; height:32px; border-radius:9px; font-size:.95rem}
+  .brand h1{font-size:.9rem} .brand .sub{display:none}
+  .hd-stat{padding:.22rem .5rem; font-size:.68rem; order:3}
+  #btnAdd{display:none}                                  /* يستبدله زر عائم في متناول الإبهام */
+  #btnTheme{min-width:44px; min-height:36px; justify-content:center}
+
+  nav.tabs{top:calc(52px + env(safe-area-inset-top))}
+  .tabs-in{padding:0 max(.7rem,env(safe-area-inset-right)) 0 max(.7rem,env(safe-area-inset-left));
+    scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch}
+  .tab{padding:.75rem .7rem; font-size:.8rem; scroll-snap-align:center}
+
+  main{padding:.9rem max(.7rem,env(safe-area-inset-right)) calc(5.5rem + env(safe-area-inset-bottom))
+        max(.7rem,env(safe-area-inset-left))}
+  .card{padding:.85rem .75rem; border-radius:var(--r-md)}
   .kpis{grid-template-columns:repeat(2,1fr); gap:.5rem}
-  .kpi{padding:.6rem .55rem} .kpi .v{font-size:1rem} .kpi .k{font-size:.66rem}
-  .charts{gap:.7rem}
+  .kpi{padding:.6rem .55rem} .kpi .v{font-size:1.02rem} .kpi .k{font-size:.66rem} .kpi .n{font-size:.62rem}
+  .charts{grid-template-columns:1fr; gap:.7rem}
+  .two{grid-template-columns:1fr}
+  .card-h{gap:.4rem} .card-h h2{font-size:.9rem} .card-h .hint{font-size:.68rem; width:100%; order:9}
+  .sec-title{margin:1rem 0 .6rem}
+  .toolbar .btn,.seg button{min-height:38px}
+  .seg{max-width:100%; overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{white-space:nowrap; flex:0 0 auto}
+  #addHere{display:none}                                 /* الزر العائم يغني عنه */
+  .tbl-wrap{-webkit-overflow-scrolling:touch}
+
+  /* الجداول الطويلة تتحول إلى بطاقات — لا تمرير أفقي على الجوال */
+  table.mtbl{min-width:0}
+  table.mtbl thead,table.mtbl td.hide-m{display:none}
+  table.mtbl,table.mtbl tbody,table.mtbl tfoot,table.mtbl tr,table.mtbl td{display:block; width:100%}
+  table.mtbl tr{background:var(--glass); border:1px solid var(--line); border-radius:var(--r-md);
+    padding:.55rem .7rem; margin-bottom:.5rem}
+  table.mtbl tr:hover{background:var(--glass)}
+  table.mtbl td{border:none; padding:.2rem 0; display:flex; align-items:center;
+    justify-content:space-between; gap:.8rem; text-align:left}
+  table.mtbl td::before{content:attr(data-l); color:var(--ink3); font-size:.71rem; font-weight:700;
+    white-space:nowrap; text-align:right}
+  /* خلايا الأرقام اتجاهها LTR، فنعكس ترتيب الصف ليبقى العنوان يميناً كبقية الصفوف */
+  table.mtbl td.n{flex-direction:row-reverse}
+  table.mtbl td[data-empty]{display:none}          /* لا نعرض حقولاً لا تخص نوع العملية */
+  table.mtbl td.lead{border-bottom:1px solid var(--line-soft); padding-bottom:.4rem; margin-bottom:.3rem}
+  table.mtbl td.lead::before{content:none}
+  table.mtbl td.lead b{font-size:.92rem}
+  table.mtbl td.acts{justify-content:flex-start; gap:.5rem; padding-top:.5rem}
+  table.mtbl td.acts .btn{flex:1; justify-content:center; min-height:38px}
+  table.mtbl tfoot tr{background:var(--glass-strong); border-color:var(--gold-deep)}
+
+  /* النموذج يصبح ورقة سفلية بأزرار كبيرة */
+  .ov{align-items:flex-end; padding:0}
+  .modal{width:100%; max-height:92dvh; border-radius:var(--r-lg) var(--r-lg) 0 0; overscroll-behavior:contain}
+  .modal-h{position:sticky; top:0; background:var(--bg2); z-index:2}
+  .modal-h::before{content:""; position:absolute; top:.3rem; left:50%; transform:translateX(-50%);
+    width:36px; height:4px; border-radius:99px; background:var(--line)}
+  .modal-b{padding:.9rem}
+  .modal-f{position:sticky; bottom:0; background:var(--bg2);
+    padding:.8rem .9rem calc(.8rem + env(safe-area-inset-bottom))}
+  .modal-f .btn{flex:1; justify-content:center; min-height:46px; font-size:.86rem}
+  /* 16px يمنع تكبير Safari التلقائي عند التركيز على الحقل */
+  .fld input,.fld select{font-size:16px; padding:.55rem .6rem; min-height:44px}
+
+  .fab{display:inline-flex; position:fixed; z-index:60;
+    left:max(1rem,env(safe-area-inset-left)); bottom:calc(1rem + env(safe-area-inset-bottom));
+    width:58px; height:58px; border-radius:50%; align-items:center; justify-content:center;
+    font-size:1.6rem; font-weight:300; color:#1a1006; background:var(--gold-grad);
+    box-shadow:0 10px 28px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.12) inset}
+  .fab:active{transform:scale(.94)}
+  #toast{bottom:calc(5.6rem + env(safe-area-inset-bottom))}
+  .stmt .row{padding:.5rem .2rem} .stmt{font-size:.82rem}
+}
+@media (max-width:380px){
+  .kpis{grid-template-columns:1fr}
+  .brand h1{font-size:.85rem}
+}
+
+/* أي جهاز لمس مهما كان عرضه — يشمل آيفون في الوضع الأفقي والآيباد */
+@media (pointer:coarse){
+  *{-webkit-tap-highlight-color:rgba(200,155,106,.18)}
+  .fld input,.fld select{font-size:16px; min-height:44px}   /* دون 16px يكبّر Safari الصفحة تلقائياً */
+  .btn{min-height:38px} .btn.sm{min-height:36px; padding:.35rem .7rem}
+  .tab{padding:.75rem .8rem}
+  .seg button{min-height:36px}
+  input.price{min-height:38px; font-size:16px}
+}
+@media (pointer:coarse) and (max-height:560px){
+  .modal{max-height:94dvh}
+  .modal-h{position:sticky; top:0; background:var(--bg2); z-index:2}
+  .modal-f{position:sticky; bottom:0; background:var(--bg2)}
 }
 @media print{
   header.hd,nav.tabs,.no-print{display:none !important}
@@ -281,6 +385,8 @@ svg text{font-family:var(--num)}
     </div>
   </div>
 </div>
+
+<button class="fab" id="fabAdd" aria-label="تسجيل عملية جديدة" title="عملية جديدة">＋</button>
 
 <div id="toast"></div>
 
@@ -695,7 +801,7 @@ function vTx(m){
       </div>
       <button class="btn primary no-print" id="addHere">＋ عملية</button>
     </div>
-    ${rows.length ? `<div class="tbl-wrap"><table class="tbl">
+    ${rows.length ? `<div class="tbl-wrap"><table class="tbl mtbl">
       <thead><tr>
         <th class="n">#</th><th class="n">التاريخ</th><th>النوع</th><th>الأصل</th>
         <th class="n">الكمية</th><th class="n">السعر</th><th class="n">قيمة العملية</th>
@@ -704,18 +810,21 @@ function vTx(m){
       ${rows.map(t => {
         const e = m.entries.find(x => x.tx.id === t.id);
         const cash = e ? e.lines.filter(l=>l.code===ACC.CASH).reduce((s,l)=>s+l.dr-l.cr,0) : 0;
+        // على الجوال تُخفى الحقول التي لا تخص نوع العملية بدل عرضها فارغة
+        const cell = (label, val, cls="") =>
+          `<td class="${cls}" data-l="${label}"${val === "—" ? ' data-empty="1"' : ""}>${val}</td>`;
         return `<tr>
-          <td class="n muted">${t.id}</td>
-          <td class="n">${t.date}</td>
-          <td><span class="pill ${pill(t.type)}">${t.type}</span></td>
-          <td>${esc(t.asset)||"—"}</td>
-          <td class="n">${TRADE.includes(t.type)? qty(t.qty) : "—"}</td>
-          <td class="n">${TRADE.includes(t.type)? nf.format(t.price) : "—"}</td>
-          <td class="n">${nf.format(txValue(t))}</td>
-          <td class="n muted">${t.comm? nf.format(t.comm) : "—"}</td>
-          <td class="n ${sign(cash)}">${nf.format(cash)}</td>
-          <td class="muted">${esc(t.note)}</td>
-          <td class="n no-print">
+          <td class="n muted hide-m">${t.id}</td>
+          <td class="lead"><b>${t.date}</b> <span class="pill ${pill(t.type)}">${t.type}</span></td>
+          <td class="hide-m"><span class="pill ${pill(t.type)}">${t.type}</span></td>
+          ${cell("الأصل", esc(t.asset) || "—")}
+          ${cell("الكمية", TRADE.includes(t.type) ? qty(t.qty) : "—", "n")}
+          ${cell("السعر", TRADE.includes(t.type) ? nf.format(t.price) : "—", "n")}
+          ${cell("قيمة العملية", nf.format(txValue(t)), "n")}
+          ${cell("العمولة", t.comm ? nf.format(t.comm) : "—", "n muted")}
+          ${cell("الأثر النقدي", nf.format(cash), "n " + sign(cash))}
+          ${cell("البيان", esc(t.note) || "—", "muted")}
+          <td class="n no-print acts">
             <button class="btn sm" data-edit="${t.id}">تعديل</button>
             <button class="btn sm danger" data-del="${t.id}">حذف</button></td>
         </tr>`;
@@ -731,7 +840,7 @@ function pfTable(list, full){
   const tot = list.reduce((a,p) => ({cost:a.cost+p.cost, mv:a.mv+p.mv, unreal:a.unreal+p.unreal,
                                      divs:a.divs+p.divs, realized:a.realized+p.realized}),
                                     {cost:0,mv:0,unreal:0,divs:0,realized:0});
-  return `<div class="tbl-wrap"><table class="tbl">
+  return `<div class="tbl-wrap"><table class="tbl mtbl">
     <thead><tr>
       <th>الأصل</th><th>الفئة</th><th class="n">الكمية</th><th class="n">متوسط التكلفة</th>
       <th class="n">التكلفة</th><th class="n">سعر السوق</th><th class="n">القيمة السوقية</th>
@@ -739,20 +848,22 @@ function pfTable(list, full){
       ${full?`<th class="n">التوزيعات</th><th class="n">المحقق</th>`:""}<th class="n">الوزن</th>
     </tr></thead><tbody>
     ${list.map(p => `<tr>
-      <td><b>${esc(p.asset)}</b></td>
-      <td><span class="pill" style="background:color-mix(in srgb,${CAT_COLOR[p.cat]||"var(--flat)"} 18%,transparent);color:${CAT_COLOR[p.cat]||"var(--flat)"}">${esc(p.cat)||"—"}</span></td>
-      <td class="n">${qty(p.qty)}</td>
-      <td class="n">${nf.format(p.avg)}</td>
-      <td class="n">${nf.format(p.cost)}</td>
-      <td class="n">${full
+      <td class="lead"><b>${esc(p.asset)}</b>
+        <span class="pill" style="background:color-mix(in srgb,${CAT_COLOR[p.cat]||"var(--flat)"} 18%,transparent);color:${CAT_COLOR[p.cat]||"var(--flat)"}">${esc(p.cat)||"—"}</span></td>
+      <td class="hide-m"><span class="pill" style="background:color-mix(in srgb,${CAT_COLOR[p.cat]||"var(--flat)"} 18%,transparent);color:${CAT_COLOR[p.cat]||"var(--flat)"}">${esc(p.cat)||"—"}</span></td>
+      <td class="n" data-l="الكمية">${qty(p.qty)}</td>
+      <td class="n" data-l="متوسط التكلفة">${nf.format(p.avg)}</td>
+      <td class="n" data-l="التكلفة">${nf.format(p.cost)}</td>
+      <td class="n" data-l="سعر السوق">${full
         ? `<input class="price" data-asset="${esc(p.asset)}" type="number" step="0.01" value="${p.price}"
              style="width:92px;text-align:center;background:var(--glass-strong);border:1px solid var(--line);border-radius:6px;padding:.2rem">`
         : nf.format(p.price)}</td>
-      <td class="n"><b>${nf.format(p.mv)}</b></td>
-      <td class="n ${sign(p.unreal)}">${nf.format(p.unreal)}</td>
-      <td class="n ${sign(p.unreal)}">${pct(p.ret)}</td>
-      ${full?`<td class="n">${nf.format(p.divs)}</td><td class="n ${sign(p.realized)}">${nf.format(p.realized)}</td>`:""}
-      <td class="n">
+      <td class="n" data-l="القيمة السوقية"><b>${nf.format(p.mv)}</b></td>
+      <td class="n ${sign(p.unreal)}" data-l="غير محقق">${nf.format(p.unreal)}</td>
+      <td class="n ${sign(p.unreal)}" data-l="العائد">${pct(p.ret)}</td>
+      ${full?`<td class="n" data-l="التوزيعات">${nf.format(p.divs)}</td>
+        <td class="n ${sign(p.realized)}" data-l="المحقق">${nf.format(p.realized)}</td>`:""}
+      <td class="n" data-l="الوزن">
         <div style="display:flex;align-items:center;gap:.35rem;justify-content:center">
           <span style="width:46px">${pct(p.weight)}</span>
           <span style="flex:1;min-width:54px;max-width:88px;height:6px;border-radius:3px;background:var(--line-soft);overflow:hidden">
@@ -761,13 +872,14 @@ function pfTable(list, full){
     </tr>`).join("")}
     </tbody>
     <tfoot><tr>
-      <td colspan="4">الإجمالي</td>
-      <td class="n">${nf.format(tot.cost)}</td><td></td>
-      <td class="n">${nf.format(tot.mv)}</td>
-      <td class="n ${sign(tot.unreal)}">${nf.format(tot.unreal)}</td>
-      <td class="n ${sign(tot.unreal)}">${pct(tot.cost? tot.unreal/tot.cost : 0)}</td>
-      ${full?`<td class="n">${nf.format(tot.divs)}</td><td class="n">${nf.format(tot.realized)}</td>`:""}
-      <td class="n">100.0%</td>
+      <td colspan="4" class="lead"><b>إجمالي المحفظة</b></td>
+      <td class="n" data-l="التكلفة">${nf.format(tot.cost)}</td><td class="hide-m"></td>
+      <td class="n" data-l="القيمة السوقية">${nf.format(tot.mv)}</td>
+      <td class="n ${sign(tot.unreal)}" data-l="غير محقق">${nf.format(tot.unreal)}</td>
+      <td class="n ${sign(tot.unreal)}" data-l="العائد">${pct(tot.cost? tot.unreal/tot.cost : 0)}</td>
+      ${full?`<td class="n" data-l="التوزيعات">${nf.format(tot.divs)}</td>
+        <td class="n" data-l="المحقق">${nf.format(tot.realized)}</td>`:""}
+      <td class="n" data-l="الوزن">100.0%</td>
     </tr></tfoot></table></div>`;
 }
 
@@ -1054,6 +1166,7 @@ function openModal(id){
     <div id="mWarn"></div>`;
   syncModal();
   document.getElementById("ov").classList.add("on");
+  document.body.style.overflow = "hidden";   // يمنع تمرير الخلفية خلف الورقة السفلية
 }
 
 function modalData(){
@@ -1063,8 +1176,18 @@ function modalData(){
            amount:+g("fAmount").value||0, comm:+g("fComm").value||0, note:g("fNote").value.trim() };
 }
 
+/** الفئة المسجّلة سابقاً لهذا الأصل — حتى يُرحَّل القيد إلى حساب الاستثمار الصحيح */
+function knownCat(asset){
+  if(!asset) return null;
+  const prev = [...state.txs].reverse().find(t => t.asset === asset && t.cat);
+  return prev ? prev.cat : null;
+}
+
 function syncModal(){
   const d = modalData();
+  const known = knownCat(d.asset);
+  const catEl = document.getElementById("fCat");
+  if(known && known !== d.cat && !catEl.dataset.touched) catEl.value = known;   // تعبئة تلقائية
   const needAsset = TRADE.includes(d.type) || d.type === T.DIV;
   const needQty = TRADE.includes(d.type);
   document.querySelectorAll("[data-need]").forEach(f => {
@@ -1108,6 +1231,8 @@ function syncModal(){
   const w = [];
   if(!v) w.push("أدخل قيمة العملية.");
   if(TRADE.includes(d2.type) && !d2.asset) w.push("اسم الأصل مطلوب لعمليات الشراء والبيع.");
+  if(known && TRADE.includes(d2.type) && d2.cat !== known)
+    w.push(`«${d2.asset}» مسجَّل ضمن فئة «${known}» — إبقاؤه على «${d2.cat}» سيرحّل العملية إلى حساب استثمار مختلف.`);
   if(d2.type === T.SELL){
     const own = editing ? p.qty + (editing.type===T.SELL && editing.asset===d2.asset ? +editing.qty : 0) : p.qty;
     if(d2.qty > own + 1e-9) w.push(`الكمية المتاحة للبيع من «${d2.asset||"—"}» هي ${qty(own)} فقط.`);
@@ -1129,7 +1254,11 @@ function saveModal(){
   if(d.asset && !(d.asset in state.prices) && TRADE.includes(d.type)) state.prices[d.asset] = d.price;
   save(); closeModal(); render();
 }
-function closeModal(){ document.getElementById("ov").classList.remove("on"); editing = null; }
+function closeModal(){
+  document.getElementById("ov").classList.remove("on");
+  document.body.style.overflow = "";
+  editing = null;
+}
 
 /* ==========================================================================
    الربط والتفاعل
@@ -1204,17 +1333,23 @@ function wire(m){
 }
 
 document.getElementById("btnAdd").onclick = () => openModal(null);
+document.getElementById("fabAdd").onclick = () => openModal(null);
 document.getElementById("mClose").onclick = closeModal;
 document.getElementById("mCancel").onclick = closeModal;
 document.getElementById("mSave").onclick = saveModal;
 document.getElementById("ov").onclick = e => { if(e.target.id === "ov") closeModal(); };
 document.addEventListener("input", e => {
   if(e.target.closest(".modal-b")){
-    if(e.target.id === "fComm") e.target.dataset.touched = "1";
+    // القائمة تُطلق input قبل change، فنسجّل اللمس هنا وإلا أعادت التعبئة التلقائية الاختيار اليدوي
+    if(e.target.id === "fComm" || e.target.id === "fCat") e.target.dataset.touched = "1";
+    if(e.target.id === "fAsset") document.getElementById("fCat").dataset.touched = "";
     syncModal();
   }
 });
-document.addEventListener("change", e => { if(e.target.id === "fType") syncModal(); });
+document.addEventListener("change", e => {
+  if(e.target.id === "fCat") e.target.dataset.touched = "1";   // اختيار يدوي يعطّل التعبئة التلقائية
+  if(e.target.id === "fType" || e.target.id === "fCat") syncModal();
+});
 document.addEventListener("keydown", e => {
   if(e.key === "Escape") closeModal();
   if(e.key === "n" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); openModal(null); }
