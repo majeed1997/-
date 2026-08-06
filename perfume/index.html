@@ -1,31 +1,33 @@
-<title>سِحْر — بوتيك العطور الفاخرة</title>
+<title>سِحْر — عطور تنبض بالحياة</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="سِحْر — بوتيك عطور فاخرة. عود، مسك، وعطور نيش. ادفع بـ Apple Pay، تابي، تمارا، مدى و STC Pay.">
+<meta name="description" content="سِحْر — بوتيك عطور فاخرة بتجربة متحركة كاملة. عود، عنبر، وعطور نيش. ادفع بـ Apple Pay، تابي، تمارا، مدى و STC Pay.">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    سِحْر | SIHR — Design tokens
-   الهوية: أسود ليليّ عميق، السماويّ هو الضوء، والموفيّ هو السحر.
-   يلتقيان في تدرّج واحد يوقّع كل عنصر مهم في الصفحة.
+   الهوية: ليل العنبر — أسود بدفء القهوة، ذهب عنبري يتوهّج كسائل
+   العطر، وشمبين للنصوص. كل حركة في الصفحة تحاكي العطر نفسه:
+   ضباب يصعد، سائل يتموّج، وبخّة تتناثر ذهباً.
    ═══════════════════════════════════════════════════════════════ */
 :root{
-  --bg0:#06060c; --bg1:#0b0b15; --bg2:#12121f; --bg3:#181828;
-  --glass:rgba(190,200,255,.045); --glass-hi:rgba(190,200,255,.08);
-  --line:rgba(170,190,255,.13); --line-soft:rgba(170,190,255,.06);
-  --ink:#f1eff9; --ink2:#a8a4c4; --ink3:#665f86;
+  --bg0:#0a0603; --bg1:#120b05; --bg2:#1a1108; --bg3:#241708;
+  --glass:rgba(247,212,137,.045); --glass-hi:rgba(247,212,137,.09);
+  --line:rgba(232,163,60,.18); --line-soft:rgba(232,163,60,.08);
+  --ink:#f6ecdc; --ink2:#c9b394; --ink3:#8a7460;
 
-  --sky:#7dd3fc; --sky-hi:#c3ecff; --sky-deep:#2fa8e8;
-  --mauve:#c09aef; --mauve-hi:#e2ccfa; --mauve-deep:#9057ce;
+  --gold:#e8a33c; --gold-hi:#f7d489; --champ:#f3dcae; --copper:#b4622d;
+  --rose:#d9788f;
 
-  --grad:linear-gradient(120deg,#7dd3fc 0%,#a88ff0 55%,#c09aef 100%);
-  --grad-soft:linear-gradient(120deg,rgba(125,211,252,.16),rgba(192,154,239,.16));
-  --grad-btn:linear-gradient(120deg,#4cb8f2 0%,#8f6ae0 100%);
+  --grad:linear-gradient(120deg,#f7d489 0%,#e8a33c 45%,#b4622d 100%);
+  --grad-soft:linear-gradient(120deg,rgba(247,212,137,.14),rgba(180,98,45,.14));
+  --grad-btn:linear-gradient(120deg,#f2c063 0%,#c97a2e 100%);
 
-  --ok:#3ddca0; --warn:#f2b34c; --bad:#f2557a;
+  --ok:#8fce77; --warn:#f2b34c; --bad:#e0596f;
   --r-xl:26px; --r-lg:18px; --r-md:13px; --r-sm:9px;
-  --shadow:0 24px 70px rgba(3,3,10,.65);
-  --shadow-glow:0 10px 44px rgba(125,150,240,.22);
+  --shadow:0 26px 70px rgba(4,2,0,.7);
+  --shadow-glow:0 10px 46px rgba(232,163,60,.22);
   --ease:cubic-bezier(.22,.9,.3,1);
+  --spring:cubic-bezier(.34,1.5,.5,1);
   --num:"SF Pro Display","Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -36,107 +38,155 @@ body{
   font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Geeza Pro",system-ui,sans-serif;
   color:var(--ink); background:var(--bg0); min-height:100vh; line-height:1.6;
 }
-::selection{background:rgba(144,120,230,.4)}
+::selection{background:rgba(232,163,60,.35)}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit}
 img,svg{max-width:100%}
-a{color:var(--sky);text-decoration:none}
+a{color:var(--gold-hi);text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* خلفية سماوية-موفية حيّة */
-.aurora{position:fixed;inset:0;z-index:-2;background:
-  radial-gradient(900px 560px at 88% -8%, rgba(125,211,252,.13), transparent 62%),
-  radial-gradient(820px 560px at 4% 18%, rgba(144,87,206,.16), transparent 60%),
-  radial-gradient(700px 700px at 55% 118%, rgba(47,168,232,.10), transparent 65%),
+/* خلفية العنبر */
+.bgfx{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(950px 600px at 85% -10%, rgba(232,163,60,.14), transparent 60%),
+  radial-gradient(800px 560px at 5% 20%, rgba(180,98,45,.12), transparent 58%),
+  radial-gradient(760px 700px at 50% 118%, rgba(247,212,137,.07), transparent 65%),
   linear-gradient(172deg,var(--bg0),var(--bg1) 48%,var(--bg0));}
-.aurora::after{content:"";position:absolute;inset:0;opacity:.5;
-  background:radial-gradient(2px 2px at 12% 22%,rgba(195,236,255,.6),transparent 60%),
-             radial-gradient(1.6px 1.6px at 78% 12%,rgba(226,204,250,.55),transparent 60%),
-             radial-gradient(1.4px 1.4px at 32% 64%,rgba(195,236,255,.4),transparent 60%),
-             radial-gradient(2px 2px at 64% 82%,rgba(226,204,250,.45),transparent 60%),
-             radial-gradient(1.5px 1.5px at 90% 55%,rgba(195,236,255,.5),transparent 60%),
-             radial-gradient(1.3px 1.3px at 45% 35%,rgba(226,204,250,.35),transparent 60%);
-  animation:twinkle 7s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.28}to{opacity:.6}}
-.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;
-  animation:drift 22s ease-in-out infinite alternate}
-.orb.a{width:420px;height:420px;top:-140px;left:-90px;background:radial-gradient(circle,#2fa8e8,transparent 70%)}
-.orb.b{width:480px;height:480px;bottom:-180px;right:-120px;background:radial-gradient(circle,#9057ce,transparent 70%);animation-delay:-11s}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,36px) scale(1.12)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#mist{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.orb{position:fixed;z-index:-2;border-radius:50%;filter:blur(95px);opacity:.32;pointer-events:none;
+  animation:drift 24s ease-in-out infinite alternate}
+.orb.a{width:440px;height:440px;top:-150px;left:-100px;background:radial-gradient(circle,#c97a2e,transparent 70%)}
+.orb.b{width:500px;height:500px;bottom:-190px;right:-130px;background:radial-gradient(circle,#7a4515,transparent 70%);animation-delay:-12s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(55px,40px) scale(1.13)}}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #mist,#intro{display:none!important}
+}
+
+/* ═══════════ ستارة الافتتاح ═══════════ */
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg0);
+  transition:opacity 1s var(--ease),visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-in{text-align:center}
+.intro-name{font-size:clamp(3rem,10vw,5.5rem);font-weight:800;letter-spacing:.04em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:introName 1.6s var(--ease) both;position:relative}
+@keyframes introName{0%{opacity:0;letter-spacing:.5em;filter:blur(14px)}60%{filter:blur(0)}100%{opacity:1}}
+.intro-sub{margin-top:.4rem;font-size:.72rem;letter-spacing:.6em;color:var(--ink3);font-weight:700;
+  animation:introSub 1.4s .5s var(--ease) both}
+@keyframes introSub{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.intro-line{width:0;height:1px;margin:1.3rem auto 0;background:var(--grad);
+  animation:introLine 1s .8s var(--ease) forwards}
+@keyframes introLine{to{width:min(230px,60vw)}}
 
 /* ═══════════ شريط الإعلان ═══════════ */
-.promo{position:relative;z-index:60;overflow:hidden;background:var(--grad);color:#0a0a14;
-  font-size:.74rem;font-weight:700}
-.promo-track{display:flex;width:max-content;gap:0;animation:promoMove 30s linear infinite;direction:ltr}
+.promo{position:relative;z-index:60;overflow:hidden;background:var(--grad);color:#241204;
+  font-size:.74rem;font-weight:800}
+.promo-track{display:flex;width:max-content;animation:promoMove 30s linear infinite;direction:ltr}
 @keyframes promoMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.promo span{direction:rtl;display:inline-flex;align-items:center;gap:.45rem;padding:.4rem 1.6rem;white-space:nowrap}
-.promo b{opacity:.55}
+.promo span{direction:rtl;display:inline-flex;align-items:center;gap:.45rem;padding:.42rem 1.6rem;white-space:nowrap}
 
 /* ═══════════ الهيدر ═══════════ */
 header.hd{position:sticky;top:0;z-index:55;display:flex;align-items:center;gap:1.2rem;
   padding:.85rem clamp(1rem,4vw,2.6rem);border-bottom:1px solid var(--line-soft);
-  background:rgba(8,8,16,.68);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+  background:rgba(12,7,3,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .brand{display:flex;align-items:center;gap:.75rem}
 .brand-mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
-  background:linear-gradient(140deg,#0f2233,#241738);border:1px solid var(--line);
-  box-shadow:inset 0 0 18px rgba(125,211,252,.14),var(--shadow-glow)}
-.brand-name{font-size:1.4rem;font-weight:800;letter-spacing:.02em;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  background:linear-gradient(140deg,#2a1808,#160c04);border:1px solid var(--line);
+  box-shadow:inset 0 0 20px rgba(232,163,60,.18),var(--shadow-glow);overflow:hidden}
+.brand-mark svg{animation:flame 3.2s ease-in-out infinite alternate}
+@keyframes flame{from{transform:scale(.94) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}
+.brand-name{font-size:1.4rem;font-weight:800;letter-spacing:.02em;position:relative;
+  background:linear-gradient(110deg,#f7d489 20%,#fff8e8 40%,#e8a33c 60%,#b4622d 90%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 4.5s linear infinite}
+@keyframes shimmer{from{background-position:220% 0}to{background-position:-40% 0}}
 .brand-sub{display:block;font-size:.58rem;color:var(--ink3);letter-spacing:.34em;font-weight:600}
 nav.main{display:flex;gap:.2rem;margin-inline-start:.6rem}
 nav.main a{color:var(--ink2);font-size:.86rem;font-weight:600;padding:.5rem .9rem;border-radius:999px;
   transition:all .25s var(--ease)}
-nav.main a:hover{color:var(--ink);background:var(--glass-hi)}
+nav.main a:hover{color:var(--gold-hi);background:var(--glass-hi)}
 .hd-actions{margin-inline-start:auto;display:flex;align-items:center;gap:.6rem}
 .cart-btn{position:relative;display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);
   background:var(--glass);color:var(--ink);font-size:.85rem;font-weight:700;padding:.55rem 1.05rem;
   border-radius:999px;transition:all .25s var(--ease)}
-.cart-btn:hover{border-color:rgba(150,170,255,.4);background:var(--glass-hi);box-shadow:var(--shadow-glow)}
+.cart-btn:hover{border-color:rgba(232,163,60,.5);background:var(--glass-hi);box-shadow:var(--shadow-glow)}
 .cart-count{min-width:21px;height:21px;padding:0 .3rem;border-radius:999px;display:grid;place-items:center;
-  background:var(--grad-btn);color:#fff;font-family:var(--num);font-size:.7rem;font-weight:800}
-.cart-count.pop{animation:pop .4s var(--ease)}
-@keyframes pop{40%{transform:scale(1.45)}}
+  background:var(--grad-btn);color:#241204;font-family:var(--num);font-size:.7rem;font-weight:800}
+.cart-count.pop{animation:pop .45s var(--spring)}
+@keyframes pop{40%{transform:scale(1.5)}}
 @media (max-width:760px){nav.main{display:none}}
 
 /* ═══════════ الهيرو ═══════════ */
-.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;
-  gap:2rem;padding:clamp(2.4rem,6vw,5rem) clamp(1rem,4vw,2.6rem) clamp(2rem,5vw,4rem);
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+  gap:2rem;padding:clamp(2.2rem,6vw,4.6rem) clamp(1rem,4vw,2.6rem) clamp(2rem,5vw,4rem);
   max-width:1240px;margin:0 auto}
 .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;
-  letter-spacing:.14em;color:var(--sky-hi);border:1px solid rgba(125,211,252,.3);
-  background:rgba(125,211,252,.07);padding:.35rem .95rem;border-radius:999px;margin-bottom:1.1rem}
-.hero-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky);
-  box-shadow:0 0 10px var(--sky)}
-.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;line-height:1.22;letter-spacing:-.01em}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  color:transparent;position:relative;white-space:nowrap}
-.hero p.lead{margin-top:1rem;color:var(--ink2);font-size:clamp(.92rem,1.6vw,1.05rem);max-width:34rem}
-.hero-cta{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap}
+  letter-spacing:.14em;color:var(--gold-hi);border:1px solid rgba(232,163,60,.35);
+  background:rgba(232,163,60,.08);padding:.35rem .95rem;border-radius:999px;margin-bottom:1.1rem}
+.hero-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 10px var(--gold);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 18px var(--gold);transform:scale(1.3)}}
+.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;line-height:1.24;letter-spacing:-.01em}
+.hero h1 .l{display:inline-block;animation:lineUp .9s var(--ease) both}
+.hero h1 .l:nth-child(2){animation-delay:.18s}
+@keyframes lineUp{from{opacity:0;transform:translateY(34px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hero h1 em{font-style:normal;background:linear-gradient(110deg,#f7d489 20%,#fff3da 42%,#e8a33c 58%,#b4622d 90%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 5s linear infinite;white-space:nowrap}
+.hero p.lead{margin-top:1rem;color:var(--ink2);font-size:clamp(.92rem,1.6vw,1.05rem);max-width:34rem;
+  animation:lineUp 1s .35s var(--ease) both}
+.hero-cta{margin-top:1.8rem;display:flex;gap:.8rem;flex-wrap:wrap;animation:lineUp 1s .5s var(--ease) both}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:999px;
-  font-weight:700;font-size:.92rem;padding:.78rem 1.7rem;border:1px solid transparent;
-  transition:all .28s var(--ease)}
-.btn-grad{background:var(--grad-btn);color:#fff;box-shadow:0 8px 30px rgba(100,130,235,.4)}
-.btn-grad:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(100,130,235,.55)}
+  font-weight:800;font-size:.92rem;padding:.78rem 1.7rem;border:1px solid transparent;
+  transition:all .28s var(--ease);position:relative;overflow:hidden}
+.btn-grad{background:var(--grad-btn);color:#241204;box-shadow:0 8px 30px rgba(201,122,46,.4)}
+.btn-grad::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,248,224,.55) 50%,transparent 70%);
+  background-size:250% 100%;background-position:200% 0;transition:background-position .7s}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 14px 42px rgba(201,122,46,.55)}
+.btn-grad:hover::after{background-position:-60% 0}
 .btn-ghost{border-color:var(--line);color:var(--ink);background:var(--glass)}
-.btn-ghost:hover{border-color:rgba(150,170,255,.45);background:var(--glass-hi)}
-.hero-pay{margin-top:1.6rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;color:var(--ink3);font-size:.72rem}
+.btn-ghost:hover{border-color:rgba(232,163,60,.5);background:var(--glass-hi)}
+.hero-pay{margin-top:1.6rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;color:var(--ink3);
+  font-size:.72rem;animation:lineUp 1s .65s var(--ease) both}
 .paychip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line-soft);
   background:var(--glass);border-radius:8px;padding:.28rem .6rem;font-size:.7rem;font-weight:700;color:var(--ink2)}
-.hero-visual{position:relative;display:grid;place-items:center;min-height:340px}
-.hero-halo{position:absolute;width:min(76%,360px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,rgba(125,211,252,.16),rgba(144,87,206,.14) 55%,transparent 72%);
-  filter:blur(6px);animation:halo 6s ease-in-out infinite alternate}
-@keyframes halo{from{transform:scale(.96)}to{transform:scale(1.06)}}
-.hero-bottle{width:min(66%,260px);filter:drop-shadow(0 26px 50px rgba(90,110,220,.35));
-  animation:floaty 7s ease-in-out infinite alternate}
-@keyframes floaty{from{transform:translateY(-8px) rotate(-1.4deg)}to{transform:translateY(10px) rotate(1.6deg)}}
-.hero-ring{position:absolute;width:min(94%,430px);aspect-ratio:1;border-radius:50%;
-  border:1px dashed rgba(170,190,255,.22);animation:spin 40s linear infinite}
+
+/* زجاجة الهيرو + البخّة */
+.hero-visual{position:relative;display:grid;place-items:center;min-height:380px;perspective:900px}
+.hero-halo{position:absolute;width:min(78%,370px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,60,.2),rgba(180,98,45,.12) 55%,transparent 72%);
+  filter:blur(8px);animation:halo 5.5s ease-in-out infinite alternate}
+@keyframes halo{from{transform:scale(.94);opacity:.75}to{transform:scale(1.08);opacity:1}}
+.hero-ring{position:absolute;width:min(96%,440px);aspect-ratio:1;border-radius:50%;
+  border:1px dashed rgba(232,163,60,.25);animation:spin 44s linear infinite}
 .hero-ring i{position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;
-  background:var(--grad);box-shadow:0 0 14px rgba(160,140,245,.8)}
+  background:var(--grad);box-shadow:0 0 16px rgba(232,163,60,.9)}
+.hero-ring i:nth-child(2){top:auto;bottom:-5px;width:7px;height:7px;opacity:.7}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (max-width:860px){.hero{grid-template-columns:1fr}.hero-visual{order:-1;min-height:250px}
-  .hero-bottle{width:min(48%,190px)}}
+#heroBottleWrap{position:relative;width:min(64%,250px);transition:transform .3s var(--ease);
+  transform-style:preserve-3d;animation:floaty 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes floaty{from{transform:translateY(-10px)}to{transform:translateY(12px)}}
+#heroBottleWrap svg{filter:drop-shadow(0 30px 55px rgba(120,70,10,.5))}
+.spray-btn{position:absolute;bottom:-8px;right:50%;transform:translateX(50%);z-index:3;
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.76rem;font-weight:800;color:#241204;
+  background:var(--grad-btn);border:none;border-radius:999px;padding:.5rem 1.25rem;
+  box-shadow:0 8px 26px rgba(201,122,46,.45);transition:all .25s var(--spring)}
+.spray-btn:hover{transform:translateX(50%) scale(1.07)}
+.spray-btn:active{transform:translateX(50%) scale(.94)}
+#sprayLayer{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
+.mist-p{position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(247,212,137,.9),rgba(232,163,60,.25) 60%,transparent 75%)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.hero-visual{order:-1;min-height:290px}
+  #heroBottleWrap{width:min(46%,190px)}}
+
+/* ═══════════ شريط المكونات المتحرك ═══════════ */
+.notes-strip{border-block:1px solid var(--line-soft);overflow:hidden;
+  background:linear-gradient(90deg,rgba(232,163,60,.05),rgba(180,98,45,.08))}
+.notes-track{display:flex;width:max-content;animation:promoMove 46s linear infinite;direction:ltr;padding:.9rem 0}
+.notes-strip:hover .notes-track{animation-play-state:paused}
+.note-i{direction:rtl;display:inline-flex;align-items:center;gap:.55rem;padding:0 1.9rem;white-space:nowrap;
+  font-size:.85rem;color:var(--ink2);font-weight:600}
+.note-i b{font-size:1.15rem}
 
 /* ═══════════ عناوين الأقسام ═══════════ */
 .section{max-width:1240px;margin:0 auto;padding:clamp(1.6rem,4vw,3rem) clamp(1rem,4vw,2.6rem)}
@@ -144,122 +194,142 @@ nav.main a:hover{color:var(--ink);background:var(--glass-hi)}
 .sec-head h2{font-size:clamp(1.3rem,2.6vw,1.85rem);font-weight:800}
 .sec-head h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sec-head p{color:var(--ink3);font-size:.82rem;margin-top:.2rem}
-.sec-kicker{font-size:.66rem;letter-spacing:.22em;font-weight:700;color:var(--mauve);margin-bottom:.4rem}
+.sec-kicker{font-size:.66rem;letter-spacing:.22em;font-weight:700;color:var(--gold);margin-bottom:.4rem}
 
 /* ═══════════ الفلاتر ═══════════ */
 .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
 .f-btn{border:1px solid var(--line);background:var(--glass);color:var(--ink2);font-size:.8rem;
-  font-weight:700;padding:.45rem 1.15rem;border-radius:999px;transition:all .25s var(--ease)}
-.f-btn:hover{color:var(--ink);border-color:rgba(150,170,255,.4)}
-.f-btn.on{background:var(--grad-btn);border-color:transparent;color:#fff;box-shadow:0 6px 22px rgba(100,130,235,.4)}
+  font-weight:700;padding:.45rem 1.15rem;border-radius:999px;transition:all .25s var(--spring)}
+.f-btn:hover{color:var(--ink);border-color:rgba(232,163,60,.5);transform:translateY(-2px)}
+.f-btn.on{background:var(--grad-btn);border-color:transparent;color:#241204;
+  box-shadow:0 6px 22px rgba(201,122,46,.4)}
 
 /* ═══════════ بطاقات المنتجات ═══════════ */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:1.15rem;perspective:1400px}
 .card{position:relative;display:flex;flex-direction:column;border-radius:var(--r-xl);overflow:hidden;
-  border:1px solid var(--line-soft);background:linear-gradient(165deg,var(--glass-hi),rgba(190,200,255,.02));
-  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
-  animation:cardIn .6s var(--ease) backwards}
-@keyframes cardIn{from{opacity:0;transform:translateY(18px)}}
-.card:hover{transform:translateY(-7px);border-color:rgba(150,170,255,.32);box-shadow:var(--shadow)}
+  border:1px solid var(--line-soft);background:linear-gradient(165deg,var(--glass-hi),rgba(247,212,137,.02));
+  transition:border-color .35s,box-shadow .35s;transform-style:preserve-3d;will-change:transform;
+  animation:cardIn .7s var(--ease) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.card:hover{border-color:rgba(232,163,60,.4);box-shadow:var(--shadow),var(--shadow-glow)}
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 35%,rgba(247,222,160,.14) 50%,transparent 65%);
+  transition:opacity .4s}
+.card:hover::before{opacity:1;animation:sheen 1.1s var(--ease)}
+@keyframes sheen{from{transform:translateX(110%)}to{transform:translateX(-110%)}}
 .card-stage{position:relative;display:grid;place-items:center;padding:1.9rem 1rem 1.1rem;min-height:215px;
-  background:radial-gradient(340px 200px at 50% 108%,var(--tintA,rgba(125,211,252,.16)),transparent 72%)}
-.card-stage svg{width:96px;filter:drop-shadow(0 16px 26px rgba(20,20,50,.55));transition:transform .4s var(--ease)}
-.card:hover .card-stage svg{transform:translateY(-6px) scale(1.05) rotate(-1.5deg)}
+  background:radial-gradient(340px 200px at 50% 108%,var(--tintA,rgba(232,163,60,.16)),transparent 72%)}
+.card-stage svg{width:96px;filter:drop-shadow(0 16px 26px rgba(30,15,2,.6));
+  transition:transform .45s var(--spring)}
+.card:hover .card-stage svg{transform:translateY(-8px) scale(1.07) rotate(-2deg)}
+.card-stage .liq{animation:slosh 4.5s ease-in-out infinite}
+@keyframes slosh{0%,100%{transform:skewX(0) translateY(0)}30%{transform:skewX(1.8deg) translateY(-1.5px)}70%{transform:skewX(-1.8deg) translateY(1px)}}
 .badge{position:absolute;top:.9rem;right:.9rem;font-size:.62rem;font-weight:800;letter-spacing:.05em;
-  padding:.24rem .7rem;border-radius:999px;color:#0a0a14;background:var(--grad)}
-.badge.dark{background:rgba(10,10,20,.7);color:var(--sky-hi);border:1px solid rgba(125,211,252,.35)}
+  padding:.24rem .7rem;border-radius:999px;color:#241204;background:var(--grad);z-index:3}
+.badge.dark{background:rgba(18,10,3,.75);color:var(--gold-hi);border:1px solid rgba(232,163,60,.4)}
 .card-body{display:flex;flex-direction:column;gap:.45rem;padding:1.05rem 1.2rem 1.25rem;flex:1}
 .card-cat{font-size:.62rem;letter-spacing:.16em;font-weight:700;color:var(--ink3)}
 .card-name{font-size:1.04rem;font-weight:800}
 .card-notes{font-size:.74rem;color:var(--ink2);line-height:1.5;min-height:2.2em}
 .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.7rem}
 .price{display:flex;align-items:baseline;gap:.35rem;font-family:var(--num)}
-.price b{font-size:1.18rem;font-weight:800}
+.price b{font-size:1.18rem;font-weight:800;color:var(--champ)}
 .price .cur{font-size:.68rem;color:var(--ink3);font-weight:700}
 .price .old{font-size:.74rem;color:var(--ink3);text-decoration:line-through}
-.add-btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid rgba(150,170,255,.32);
+.add-btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid rgba(232,163,60,.4);
   background:var(--grad-soft);color:var(--ink);font-size:.78rem;font-weight:800;padding:.5rem 1rem;
-  border-radius:999px;transition:all .25s var(--ease)}
-.add-btn:hover{background:var(--grad-btn);border-color:transparent;color:#fff;
-  box-shadow:0 6px 22px rgba(100,130,235,.45)}
+  border-radius:999px;transition:all .25s var(--spring)}
+.add-btn:hover{background:var(--grad-btn);border-color:transparent;color:#241204;
+  box-shadow:0 6px 22px rgba(201,122,46,.5);transform:scale(1.06)}
+.add-btn:active{transform:scale(.92)}
 .split-hint{font-size:.64rem;color:var(--ink3);display:flex;align-items:center;gap:.35rem}
-.split-hint b{color:var(--mauve-hi);font-family:var(--num)}
+.split-hint b{color:var(--gold-hi);font-family:var(--num)}
+.fly-bottle{position:fixed;z-index:150;width:40px;pointer-events:none;
+  filter:drop-shadow(0 8px 16px rgba(30,15,2,.6))}
 
 /* ═══════════ لماذا سِحْر ═══════════ */
 .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem}
 .feat{border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.35rem 1.25rem;
-  background:linear-gradient(160deg,var(--glass-hi),transparent);transition:all .3s var(--ease)}
-.feat:hover{border-color:rgba(150,170,255,.3);transform:translateY(-4px)}
+  background:linear-gradient(160deg,var(--glass-hi),transparent);transition:all .3s var(--spring)}
+.feat:hover{border-color:rgba(232,163,60,.38);transform:translateY(-5px) rotate(.4deg)}
 .feat .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:.85rem;
-  background:var(--grad-soft);border:1px solid var(--line);font-size:1.25rem}
+  background:var(--grad-soft);border:1px solid var(--line);font-size:1.25rem;
+  transition:transform .35s var(--spring)}
+.feat:hover .ic{transform:rotate(-8deg) scale(1.12)}
 .feat h3{font-size:.98rem;font-weight:800;margin-bottom:.3rem}
 .feat p{font-size:.78rem;color:var(--ink2)}
 
 /* ═══════════ شريط الدفع ═══════════ */
-.paystrip{border-block:1px solid var(--line-soft);background:linear-gradient(90deg,rgba(125,211,252,.05),rgba(144,87,206,.07))}
+.paystrip{border-block:1px solid var(--line-soft);
+  background:linear-gradient(90deg,rgba(232,163,60,.05),rgba(180,98,45,.09))}
 .paystrip-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:center;
   gap:clamp(.8rem,3vw,2.2rem);flex-wrap:wrap;padding:1.15rem clamp(1rem,4vw,2.6rem)}
 .paystrip-in .t{font-size:.78rem;font-weight:800;color:var(--ink2)}
 .paylogo{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.86rem;color:var(--ink);
-  border:1px solid var(--line);background:rgba(10,10,20,.5);border-radius:10px;padding:.45rem .95rem}
+  border:1px solid var(--line);background:rgba(14,8,3,.55);border-radius:10px;padding:.45rem .95rem;
+  transition:transform .3s var(--spring)}
+.paylogo:hover{transform:translateY(-3px)}
 .paylogo small{font-weight:600;color:var(--ink3);font-size:.66rem}
 .paylogo.applepay{font-family:var(--num);letter-spacing:-.01em}
 .apple-mark{flex:0 0 auto;margin-inline-end:.12em;transform:translateY(-1px)}
 .paylogo .dot{width:7px;height:7px;border-radius:50%}
 .paylogo.tabby .dot{background:#3ddca0}.paylogo.tamara .dot{background:#f2b34c}
-.paylogo.mada .dot{background:#7dd3fc}.paylogo.stc .dot{background:#c09aef}
+.paylogo.mada .dot{background:#e8a33c}.paylogo.stc .dot{background:#d9788f}
 
 /* ═══════════ آراء العملاء ═══════════ */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
 .quote{border:1px solid var(--line-soft);border-radius:var(--r-lg);padding:1.3rem 1.25rem;
-  background:linear-gradient(160deg,var(--glass-hi),transparent);position:relative}
-.quote::before{content:"❝";position:absolute;top:.6rem;left:1rem;font-size:1.8rem;opacity:.25;
+  background:linear-gradient(160deg,var(--glass-hi),transparent);position:relative;
+  transition:transform .3s var(--spring)}
+.quote:hover{transform:translateY(-4px)}
+.quote::before{content:"❝";position:absolute;top:.6rem;left:1rem;font-size:1.8rem;opacity:.3;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .quote p{font-size:.82rem;color:var(--ink2);line-height:1.7}
 .quote .who{margin-top:.9rem;display:flex;align-items:center;gap:.6rem}
 .quote .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;
-  font-size:.8rem;color:#0a0a14;background:var(--grad)}
+  font-size:.8rem;color:#241204;background:var(--grad)}
 .quote .nm{font-size:.78rem;font-weight:800}
 .quote .st{font-size:.66rem;color:var(--warn);letter-spacing:.1em}
 
 /* ═══════════ الفوتر ═══════════ */
-footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-top:2rem}
+footer{border-top:1px solid var(--line-soft);background:rgba(9,5,2,.75);margin-top:2rem}
 .foot-in{max-width:1240px;margin:0 auto;padding:2.4rem clamp(1rem,4vw,2.6rem) 1.4rem;
   display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
-.foot-in h4{font-size:.85rem;font-weight:800;margin-bottom:.7rem;color:var(--sky-hi)}
+.foot-in h4{font-size:.85rem;font-weight:800;margin-bottom:.7rem;color:var(--gold-hi)}
 .foot-in p,.foot-in a{display:block;font-size:.78rem;color:var(--ink2);margin-bottom:.35rem}
-.foot-in a:hover{color:var(--ink)}
+.foot-in a:hover{color:var(--gold-hi)}
 .foot-base{border-top:1px solid var(--line-soft);padding:1rem;display:flex;justify-content:center;gap:.5rem;
   font-size:.7rem;color:var(--ink3)}
 @media (max-width:720px){.foot-in{grid-template-columns:1fr 1fr}}
 
 /* ═══════════ السلة (درج جانبي) ═══════════ */
-.overlay{position:fixed;inset:0;z-index:90;background:rgba(4,4,10,.6);backdrop-filter:blur(4px);
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(6,3,1,.65);backdrop-filter:blur(4px);
   opacity:0;pointer-events:none;transition:opacity .3s}
 .overlay.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;left:0;z-index:95;width:min(420px,94vw);display:flex;flex-direction:column;
-  background:linear-gradient(165deg,#0d0d1a,#0a0a14);border-right:1px solid var(--line);
-  box-shadow:-30px 0 80px rgba(0,0,0,.6);transform:translateX(-105%);transition:transform .38s var(--ease)}
+  background:linear-gradient(165deg,#170e05,#0e0803);border-right:1px solid var(--line);
+  box-shadow:-30px 0 80px rgba(0,0,0,.65);transform:translateX(-105%);transition:transform .42s var(--spring)}
 .drawer.show{transform:none}
 .drawer-hd{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem;
   border-bottom:1px solid var(--line-soft)}
 .drawer-hd h3{font-size:1.05rem;font-weight:800}
 .x-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
-  color:var(--ink2);font-size:1rem;display:grid;place-items:center;transition:all .2s}
-.x-btn:hover{color:var(--ink);border-color:rgba(150,170,255,.4)}
+  color:var(--ink2);font-size:1rem;display:grid;place-items:center;transition:all .25s var(--spring)}
+.x-btn:hover{color:var(--ink);border-color:rgba(232,163,60,.5);transform:rotate(90deg)}
 .drawer-body{flex:1;overflow-y:auto;padding:1rem 1.3rem;display:flex;flex-direction:column;gap:.8rem}
 .cart-empty{text-align:center;color:var(--ink3);padding:3rem 1rem;font-size:.86rem}
-.cart-empty .big{font-size:2.4rem;margin-bottom:.6rem;opacity:.5}
+.cart-empty .big{font-size:2.4rem;margin-bottom:.6rem;opacity:.5;display:inline-block;
+  animation:floaty 3s ease-in-out infinite alternate}
 .ci{display:flex;gap:.85rem;border:1px solid var(--line-soft);border-radius:var(--r-md);padding:.7rem;
-  background:var(--glass);animation:cardIn .35s var(--ease)}
+  background:var(--glass);animation:cardIn .4s var(--ease)}
 .ci-thumb{width:56px;height:72px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;
-  background:radial-gradient(80px 60px at 50% 100%,var(--tintA,rgba(125,211,252,.18)),transparent 75%)}
+  background:radial-gradient(80px 60px at 50% 100%,var(--tintA,rgba(232,163,60,.2)),transparent 75%)}
 .ci-thumb svg{width:34px}
 .ci-mid{flex:1;min-width:0}
 .ci-name{font-size:.84rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ci-price{font-family:var(--num);font-size:.78rem;color:var(--sky-hi);font-weight:700;margin-top:.15rem}
+.ci-price{font-family:var(--num);font-size:.78rem;color:var(--gold-hi);font-weight:700;margin-top:.15rem}
 .qty{display:inline-flex;align-items:center;gap:.55rem;margin-top:.45rem;border:1px solid var(--line);
-  border-radius:999px;padding:.12rem .3rem;background:rgba(10,10,20,.5)}
+  border-radius:999px;padding:.12rem .3rem;background:rgba(14,8,3,.55)}
 .qty button{width:24px;height:24px;border:none;background:transparent;color:var(--ink2);font-size:.95rem;
   font-weight:800;border-radius:50%;transition:all .2s}
 .qty button:hover{color:var(--ink);background:var(--glass-hi)}
@@ -279,28 +349,29 @@ footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-t
   opacity:0;pointer-events:none;transition:opacity .3s}
 .modal.show{opacity:1;pointer-events:auto}
 .modal-card{width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:var(--r-xl);
-  border:1px solid var(--line);background:linear-gradient(170deg,#101020,#0a0a14);
-  box-shadow:var(--shadow);transform:translateY(24px) scale(.97);transition:transform .35s var(--ease)}
+  border:1px solid var(--line);background:linear-gradient(170deg,#1b1106,#0e0803);
+  box-shadow:var(--shadow);transform:translateY(30px) scale(.96);transition:transform .4s var(--spring)}
 .modal.show .modal-card{transform:none}
 .modal-hd{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;
-  border-bottom:1px solid var(--line-soft);position:sticky;top:0;background:rgba(14,14,26,.92);
+  border-bottom:1px solid var(--line-soft);position:sticky;top:0;background:rgba(24,15,6,.94);
   backdrop-filter:blur(10px);z-index:2;border-radius:var(--r-xl) var(--r-xl) 0 0}
 .modal-hd h3{font-size:1.05rem;font-weight:800}
 .modal-body{padding:1.3rem 1.5rem 1.6rem}
 .steps{display:flex;gap:.5rem;margin-bottom:1.3rem}
 .step{flex:1;text-align:center;font-size:.68rem;font-weight:700;color:var(--ink3);padding-bottom:.55rem;
   border-bottom:2px solid var(--line-soft);transition:all .3s}
-.step.on{color:var(--sky-hi);border-color:var(--sky)}
+.step.on{color:var(--gold-hi);border-color:var(--gold)}
 .step.done{color:var(--ok);border-color:var(--ok)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .fgrid .full{grid-column:1/-1}
 .field label{display:block;font-size:.7rem;font-weight:700;color:var(--ink2);margin-bottom:.35rem}
 .field input,.field select{width:100%;border:1px solid var(--line);border-radius:var(--r-md);
-  background:rgba(8,8,16,.6);color:var(--ink);font-size:.88rem;padding:.68rem .9rem;outline:none;
+  background:rgba(12,7,3,.6);color:var(--ink);font-size:.88rem;padding:.68rem .9rem;outline:none;
   transition:border-color .25s,box-shadow .25s}
-.field input:focus,.field select:focus{border-color:rgba(125,211,252,.55);
-  box-shadow:0 0 0 3px rgba(125,211,252,.12)}
-.field input.err{border-color:var(--bad)}
+.field input:focus,.field select:focus{border-color:rgba(232,163,60,.6);
+  box-shadow:0 0 0 3px rgba(232,163,60,.13)}
+.field input.err{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(4px)}50%{transform:translateX(-4px)}75%{transform:translateX(3px)}}
 .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink3) 50%),
   linear-gradient(135deg,var(--ink3) 50%,transparent 50%);
   background-position:calc(0% + 16px) 50%,calc(0% + 21px) 50%;background-size:5px 5px;background-repeat:no-repeat}
@@ -308,60 +379,66 @@ footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-t
 /* طرق الدفع */
 .paymethods{display:flex;flex-direction:column;gap:.65rem}
 .pm{display:flex;align-items:center;gap:.9rem;border:1px solid var(--line);border-radius:var(--r-md);
-  padding:.9rem 1.05rem;background:var(--glass);cursor:pointer;transition:all .25s var(--ease)}
-.pm:hover{border-color:rgba(150,170,255,.4)}
-.pm.on{border-color:rgba(125,211,252,.65);background:var(--grad-soft);
-  box-shadow:0 0 0 3px rgba(125,211,252,.1)}
-.pm input{accent-color:#8f6ae0;width:16px;height:16px;flex:0 0 auto}
+  padding:.9rem 1.05rem;background:var(--glass);cursor:pointer;transition:all .28s var(--spring)}
+.pm:hover{border-color:rgba(232,163,60,.5);transform:translateX(-3px)}
+.pm.on{border-color:rgba(232,163,60,.7);background:var(--grad-soft);
+  box-shadow:0 0 0 3px rgba(232,163,60,.12)}
+.pm input{accent-color:#c97a2e;width:16px;height:16px;flex:0 0 auto}
 .pm .pm-ic{width:46px;height:30px;flex:0 0 auto;display:grid;place-items:center;border-radius:7px;
   font-weight:800;font-size:.68rem;letter-spacing:.02em}
-.pm .pm-ic.apple{background:#fff;color:#000;font-family:var(--num);font-size:.72rem}
-.pm .pm-ic.card{background:linear-gradient(120deg,#2fa8e8,#7dd3fc);color:#06232f}
+.pm .pm-ic.apple{background:#fff;color:#000;font-family:var(--num);font-size:.72rem;display:inline-flex;align-items:center;justify-content:center}
+.pm .pm-ic.card{background:linear-gradient(120deg,#c97a2e,#f2c063);color:#241204}
 .pm .pm-ic.tabby{background:#3ddca0;color:#04241a}
 .pm .pm-ic.tamara{background:#f2b34c;color:#2a1c04}
-.pm .pm-ic.stc{background:linear-gradient(120deg,#9057ce,#c09aef);color:#fff}
+.pm .pm-ic.stc{background:linear-gradient(120deg,#a34a63,#d9788f);color:#fff}
 .pm .pm-t{flex:1}
 .pm .pm-t b{display:block;font-size:.88rem}
 .pm .pm-t small{font-size:.68rem;color:var(--ink3)}
-.pm .pm-split{font-family:var(--num);font-size:.72rem;font-weight:800;color:var(--mauve-hi);white-space:nowrap}
+.pm .pm-split{font-family:var(--num);font-size:.72rem;font-weight:800;color:var(--gold-hi);white-space:nowrap}
 
 .card-form{margin-top:.9rem;display:none;flex-direction:column;gap:.8rem;border:1px dashed var(--line);
-  border-radius:var(--r-md);padding:1rem;background:rgba(8,8,16,.4)}
-.card-form.show{display:flex}
+  border-radius:var(--r-md);padding:1rem;background:rgba(12,7,3,.45)}
+.card-form.show{display:flex;animation:cardIn .35s var(--ease)}
 .pay-note{margin-top:1rem;font-size:.7rem;color:var(--ink3);line-height:1.6;border-radius:var(--r-sm);
-  border:1px solid var(--line-soft);background:rgba(125,211,252,.04);padding:.7rem .9rem}
-.pay-note b{color:var(--sky-hi)}
+  border:1px solid var(--line-soft);background:rgba(232,163,60,.05);padding:.7rem .9rem}
+.pay-note b{color:var(--gold-hi)}
 .modal-actions{display:flex;gap:.7rem;margin-top:1.4rem}
 .modal-actions .btn{flex:1;padding:.85rem}
 .applepay-btn{background:#fff;color:#000;font-family:var(--num);font-weight:700;font-size:1rem}
 .applepay-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,255,255,.18)}
 .summary-mini{display:flex;flex-direction:column;gap:.4rem;border:1px solid var(--line-soft);
   border-radius:var(--r-md);background:var(--glass);padding:.9rem 1.05rem;margin-bottom:1.2rem}
-.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;
+.spin{width:18px;height:18px;border:2.5px solid rgba(36,18,4,.35);border-top-color:#241204;
   border-radius:50%;animation:spin .7s linear infinite}
+.applepay-btn .spin{border-color:rgba(0,0,0,.25);border-top-color:#000}
 
-/* نجاح الطلب */
-.success-wrap{text-align:center;padding:1.6rem .6rem .6rem}
+/* نجاح الطلب + كونفيتي */
+.success-wrap{text-align:center;padding:1.6rem .6rem .6rem;position:relative;overflow:hidden}
 .success-ic{width:84px;height:84px;margin:0 auto 1.1rem;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle,rgba(61,220,160,.2),transparent 70%);position:relative}
+  background:radial-gradient(circle,rgba(143,206,119,.22),transparent 70%);position:relative}
 .success-ic svg{width:52px}
 .success-ic::after{content:"";position:absolute;inset:0;border-radius:50%;
-  border:1px solid rgba(61,220,160,.5);animation:halo 1.6s ease-in-out infinite alternate}
+  border:1px solid rgba(143,206,119,.55);animation:halo 1.6s ease-in-out infinite alternate}
 .success-wrap h3{font-size:1.3rem;font-weight:800}
-.success-wrap .ord{font-family:var(--num);color:var(--sky-hi);font-weight:800;letter-spacing:.06em}
+.success-wrap .ord{font-family:var(--num);color:var(--gold-hi);font-weight:800;letter-spacing:.06em}
 .success-wrap p{color:var(--ink2);font-size:.84rem;margin-top:.5rem}
+.confetti{position:absolute;top:16%;width:9px;height:9px;pointer-events:none;
+  animation:confettiFall 1.6s var(--ease) forwards}
+@keyframes confettiFall{
+  from{opacity:1;transform:translate(0,0) rotate(0)}
+  to{opacity:0;transform:translate(var(--cx),var(--cy)) rotate(var(--cr))}}
 
 /* توست */
-.toast{position:fixed;bottom:1.4rem;right:50%;transform:translate(50%,20px);z-index:120;
-  display:flex;align-items:center;gap:.6rem;border-radius:999px;border:1px solid rgba(125,211,252,.4);
-  background:rgba(12,12,24,.92);backdrop-filter:blur(14px);color:var(--ink);font-size:.82rem;font-weight:700;
-  padding:.65rem 1.35rem;opacity:0;pointer-events:none;transition:all .35s var(--ease);
+.toast{position:fixed;bottom:1.4rem;right:50%;transform:translate(50%,24px);z-index:120;
+  display:flex;align-items:center;gap:.6rem;border-radius:999px;border:1px solid rgba(232,163,60,.5);
+  background:rgba(20,12,4,.94);backdrop-filter:blur(14px);color:var(--ink);font-size:.82rem;font-weight:700;
+  padding:.65rem 1.35rem;opacity:0;pointer-events:none;transition:all .4s var(--spring);
   box-shadow:var(--shadow-glow)}
 .toast.show{opacity:1;transform:translate(50%,0)}
 .toast .tick{color:var(--ok)}
 
 /* عام */
-.reveal{opacity:0;transform:translateY(26px);transition:all .7s var(--ease)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 </style>
 
@@ -370,8 +447,18 @@ footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-t
     <path fill="currentColor" d="M19.9 15.3c0-3.6 3-5.4 3.1-5.5-1.7-2.5-4.3-2.8-5.2-2.8-2.2-.2-4.3 1.3-5.5 1.3-1.1 0-2.9-1.3-4.7-1.2C5.2 7.1 3 8.5 1.8 10.7c-2.5 4.3-.6 10.7 1.7 14.2 1.2 1.7 2.6 3.6 4.4 3.6 1.8-.1 2.5-1.2 4.6-1.2s2.8 1.2 4.7 1.1c1.9 0 3.2-1.7 4.3-3.5 1.4-2 1.9-3.9 2-4-.1 0-3.6-1.4-3.6-5.6zM16.3 4.6c1-1.2 1.6-2.8 1.5-4.5-1.4.1-3.1 1-4.1 2.1-.9 1-1.7 2.7-1.5 4.3 1.6.1 3.1-.7 4.1-1.9z"/>
   </symbol>
 </svg>
-<div class="aurora"></div>
+<div class="bgfx"></div>
 <div class="orb a"></div><div class="orb b"></div>
+<canvas id="mist"></canvas>
+
+<!-- ستارة الافتتاح -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <div class="intro-name">سِحْر</div>
+    <div class="intro-sub">SIHR PARFUMS</div>
+    <div class="intro-line"></div>
+  </div>
+</div>
 
 <!-- شريط الإعلان -->
 <div class="promo" aria-hidden="true"><div class="promo-track" id="promoTrack"></div></div>
@@ -381,10 +468,10 @@ footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-t
   <div class="brand">
     <span class="brand-mark">
       <svg viewBox="0 0 40 40" width="26" fill="none">
-        <path d="M20 4c5 7 10 9 10 16a10 10 0 0 1-20 0c0-7 5-9 10-16Z" fill="url(#lg)" opacity=".9"/>
-        <circle cx="20" cy="21" r="3.4" fill="#fff" opacity=".85"/>
+        <path d="M20 4c5 7 10 9 10 16a10 10 0 0 1-20 0c0-7 5-9 10-16Z" fill="url(#lg)" opacity=".95"/>
+        <circle cx="20" cy="21" r="3.4" fill="#fff8e8" opacity=".9"/>
         <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40">
-          <stop stop-color="#7dd3fc"/><stop offset="1" stop-color="#c09aef"/>
+          <stop stop-color="#f7d489"/><stop offset="1" stop-color="#b4622d"/>
         </linearGradient></defs>
       </svg>
     </span>
@@ -405,10 +492,10 @@ footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-t
 
 <!-- الهيرو -->
 <section class="hero">
-  <div class="reveal in">
+  <div>
     <span class="hero-eyebrow">تشكيلة ٢٠٢٦ وصلت</span>
-    <h1>عطرٌ يشبهك…<br>بين <em>السماء</em> و<em>السحر</em></h1>
-    <p class="lead">عطور نيش مركّبة بأجود الزيوت الفرنسية والعود الطبيعي. اختر توقيعك العطري، وادفع كما يحلو لك — كاملاً أو على أربع دفعات بدون فوائد.</p>
+    <h1><span class="l">عطرٌ يتحرّك…</span><br><span class="l">ويترك <em>أثراً من ذهب</em></span></h1>
+    <p class="lead">عطور نيش مركّبة بأجود الزيوت الفرنسية والعود الطبيعي. جرّب البخّة، قلّب الزجاجات، واختر توقيعك — وادفع كاملاً أو على أربع دفعات بدون فوائد.</p>
     <div class="hero-cta">
       <a class="btn btn-grad" href="#shop">تسوّق التشكيلة
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -424,38 +511,47 @@ footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-t
       <span class="paychip">STC Pay</span>
     </div>
   </div>
-  <div class="hero-visual">
+  <div class="hero-visual" id="heroVisual">
     <div class="hero-halo"></div>
-    <div class="hero-ring"><i></i></div>
-    <svg class="hero-bottle" viewBox="0 0 200 300" fill="none" role="img" aria-label="زجاجة عطر">
-      <defs>
-        <linearGradient id="hb-liq" x1="0" y1="0" x2="200" y2="300">
-          <stop stop-color="#7dd3fc"/><stop offset=".55" stop-color="#8f6ae0"/><stop offset="1" stop-color="#5a2f96"/>
-        </linearGradient>
-        <linearGradient id="hb-glass" x1="0" y1="0" x2="0" y2="300">
-          <stop stop-color="#e6f6ff" stop-opacity=".33"/><stop offset="1" stop-color="#c09aef" stop-opacity=".08"/>
-        </linearGradient>
-        <linearGradient id="hb-cap" x1="0" y1="0" x2="0" y2="70">
-          <stop stop-color="#2a2a3e"/><stop offset="1" stop-color="#0c0c16"/>
-        </linearGradient>
-      </defs>
-      <rect x="82" y="14" width="36" height="52" rx="8" fill="url(#hb-cap)" stroke="rgba(190,200,255,.35)"/>
-      <rect x="88" y="66" width="24" height="18" rx="3" fill="#1a1a2c" stroke="rgba(190,200,255,.25)"/>
-      <path d="M60 96c0-8 8-14 18-14h44c10 0 18 6 18 14v154c0 22-16 36-40 36s-40-14-40-36V96Z"
-        fill="url(#hb-glass)" stroke="rgba(200,215,255,.4)" stroke-width="1.6"/>
-      <path d="M66 150v98c0 18 13 30 34 30s34-12 34-30v-98c-10 8-22 12-34 12s-24-4-34-12Z" fill="url(#hb-liq)" opacity=".92">
-        <animate attributeName="d" dur="5s" repeatCount="indefinite"
-          values="M66 150v98c0 18 13 30 34 30s34-12 34-30v-98c-10 8-22 12-34 12s-24-4-34-12Z;
-                  M66 156v92c0 18 13 30 34 30s34-12 34-30v-102c-10 12-22 8-34 14s-24 0-34-4Z;
-                  M66 150v98c0 18 13 30 34 30s34-12 34-30v-98c-10 8-22 12-34 12s-24-4-34-12Z"/>
-      </path>
-      <ellipse cx="100" cy="140" rx="34" ry="7" fill="#c3ecff" opacity=".35"/>
-      <rect x="72" y="104" width="10" height="120" rx="5" fill="#fff" opacity=".14"/>
-      <circle cx="100" cy="205" r="26" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
-      <text x="100" y="211" text-anchor="middle" fill="#fff" opacity=".9" font-size="15" font-weight="700" font-family="Segoe UI">سِحْر</text>
-    </svg>
+    <div class="hero-ring"><i></i><i></i></div>
+    <div id="heroBottleWrap">
+      <svg viewBox="0 0 200 300" fill="none" role="img" aria-label="زجاجة عطر سِحْر">
+        <defs>
+          <linearGradient id="hb-liq" x1="0" y1="0" x2="200" y2="300">
+            <stop stop-color="#f7d489"/><stop offset=".55" stop-color="#e8a33c"/><stop offset="1" stop-color="#8a4a1a"/>
+          </linearGradient>
+          <linearGradient id="hb-glass" x1="0" y1="0" x2="0" y2="300">
+            <stop stop-color="#fff3da" stop-opacity=".33"/><stop offset="1" stop-color="#e8a33c" stop-opacity=".08"/>
+          </linearGradient>
+          <linearGradient id="hb-cap" x1="0" y1="0" x2="0" y2="70">
+            <stop stop-color="#3d2610"/><stop offset="1" stop-color="#140b03"/>
+          </linearGradient>
+        </defs>
+        <rect x="82" y="14" width="36" height="52" rx="8" fill="url(#hb-cap)" stroke="rgba(247,212,137,.4)"/>
+        <rect x="88" y="66" width="24" height="18" rx="3" fill="#241708" stroke="rgba(247,212,137,.3)"/>
+        <circle id="nozzle" cx="76" cy="72" r="4" fill="#3d2610" stroke="rgba(247,212,137,.45)"/>
+        <rect x="76" y="70" width="14" height="5" rx="2.5" fill="#3d2610"/>
+        <path d="M60 96c0-8 8-14 18-14h44c10 0 18 6 18 14v154c0 22-16 36-40 36s-40-14-40-36V96Z"
+          fill="url(#hb-glass)" stroke="rgba(247,222,170,.45)" stroke-width="1.6"/>
+        <path d="M66 150v98c0 18 13 30 34 30s34-12 34-30v-98c-10 8-22 12-34 12s-24-4-34-12Z" fill="url(#hb-liq)" opacity=".94">
+          <animate attributeName="d" dur="5s" repeatCount="indefinite"
+            values="M66 150v98c0 18 13 30 34 30s34-12 34-30v-98c-10 8-22 12-34 12s-24-4-34-12Z;
+                    M66 156v92c0 18 13 30 34 30s34-12 34-30v-102c-10 12-22 8-34 14s-24 0-34-4Z;
+                    M66 150v98c0 18 13 30 34 30s34-12 34-30v-98c-10 8-22 12-34 12s-24-4-34-12Z"/>
+        </path>
+        <ellipse cx="100" cy="140" rx="34" ry="7" fill="#fff3da" opacity=".35"/>
+        <rect x="72" y="104" width="10" height="120" rx="5" fill="#fff" opacity=".16"/>
+        <circle cx="100" cy="205" r="26" fill="none" stroke="rgba(255,243,218,.45)" stroke-width="1"/>
+        <text x="100" y="211" text-anchor="middle" fill="#fff8e8" opacity=".92" font-size="15" font-weight="700" font-family="Segoe UI">سِحْر</text>
+      </svg>
+      <div id="sprayLayer"></div>
+    </div>
+    <button class="spray-btn" id="sprayBtn">✨ جرّب البخّة</button>
   </div>
 </section>
+
+<!-- شريط المكونات -->
+<div class="notes-strip" aria-hidden="true"><div class="notes-track" id="notesTrack"></div></div>
 
 <!-- شريط طرق الدفع -->
 <div class="paystrip">
@@ -475,7 +571,7 @@ footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-t
     <div>
       <div class="sec-kicker">THE COLLECTION</div>
       <h2>تشكيلة <span>سِحْر</span> العطرية</h2>
-      <p>كل عطر حكاية — اختر حكايتك.</p>
+      <p>مرّر فوق أي زجاجة — ستميل نحوك، وسائلها يتموّج.</p>
     </div>
   </div>
   <div class="filters reveal" id="filters"></div>
@@ -507,11 +603,11 @@ footer{border-top:1px solid var(--line-soft);background:rgba(6,6,13,.7);margin-t
     </div>
   </div>
   <div class="quotes reveal">
-    <div class="quote"><p>«ليل السماوي» صار توقيعي اليومي… ثباته خرافي والفوحان أول ساعة يلفت كل من حولك. والتغليف يستاهل يكون هدية بحد ذاته.</p>
+    <div class="quote"><p>«وهج العنبر» صار توقيعي اليومي… ثباته خرافي والفوحان أول ساعة يلفت كل من حولك. والتغليف يستاهل يكون هدية بحد ذاته.</p>
       <div class="who"><span class="av">م</span><div><div class="nm">محمد العتيبي</div><div class="st">★★★★★</div></div></div></div>
-    <div class="quote"><p>طلبت «موڤة» بخاصية تابي على ٤ دفعات، وصلني ثاني يوم! ريحة الموف مع المسك شيء ما جربت مثله، صرت أطلب منهم كل مناسبة.</p>
+    <div class="quote"><p>طلبت «وردة الذهب» بخاصية تابي على ٤ دفعات، وصلني ثاني يوم! ريحة الورد مع العنبر شيء ما جربت مثله، صرت أطلب منهم كل مناسبة.</p>
       <div class="who"><span class="av">ن</span><div><div class="nm">نورة القحطاني</div><div class="st">★★★★★</div></div></div></div>
-    <div class="quote"><p>جربت عطور نيش كثير، لكن «أسود ملكي» مستواه عالمي بسعر منطقي. الدفع بأبل باي سهّل الطلب — ثواني وخلص.</p>
+    <div class="quote"><p>جربت عطور نيش كثير، لكن «عود ملكي» مستواه عالمي بسعر منطقي. الدفع بأبل باي سهّل الطلب — ثواني وخلص.</p>
       <div class="who"><span class="av">س</span><div><div class="nm">سلطان الدوسري</div><div class="st">★★★★★</div></div></div></div>
   </div>
 </section>
@@ -587,29 +683,30 @@ const PAYMENT_CONFIG = {
   moyasar:{ publishableKey: "" },              // بوابة البطاقات (مدى/فيزا/ماستركارد) moyasar.com
 };
 const DEMO_MODE = !PAYMENT_CONFIG.moyasar.publishableKey;
+const REDUCED = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 /* ───────── المنتجات ───────── */
 const SR = "ر.س";
 const fmt = n => n.toLocaleString("en-US");
 const PRODUCTS = [
-  {id:"layl-samawi", name:"ليل سماوي",  cat:"رجالي", price:329, old:420, badge:"الأكثر مبيعاً",
-   notes:"برغموت مثلّج، لافندر، عنبر أسود وخشب الأرز", tint:"#7dd3fc", tintB:"#2fa8e8", shape:"tall"},
-  {id:"mauva",       name:"موڤة",       cat:"نسائي", price:299, old:0,   badge:"جديد",
-   notes:"موف بنفسجي، فانيلا مدخّنة، مسك أبيض وپرالين", tint:"#c09aef", tintB:"#9057ce", shape:"round"},
-  {id:"aswad-malaki",name:"أسود ملكي",  cat:"عود",   price:449, old:560, badge:"",
-   notes:"عود كمبودي معتّق، زعفران، جلد وفانيلا داكنة", tint:"#8fa3c8", tintB:"#39415e", shape:"cube"},
-  {id:"ghaim",       name:"غيم",        cat:"مشترك", price:259, old:0,   badge:"",
-   notes:"نسيم بحري، نيرولي، شاي أبيض ومسك سحابي", tint:"#a5e3ff", tintB:"#5bb8ea", shape:"slim"},
-  {id:"wahj",        name:"وهج البنفسج",cat:"نسائي", price:315, old:380, badge:"خصم",
-   notes:"بنفسج مكثّف، توت أسود، عنبر رمادي وفانيلا", tint:"#d4b3f7", tintB:"#a06be0", shape:"round"},
-  {id:"sarab",       name:"سراب",       cat:"رجالي", price:289, old:0,   badge:"",
-   notes:"جريب فروت، فلفل وردي، ڤيتيڤر وخشب الصندل", tint:"#9fd8f2", tintB:"#4a90c4", shape:"cube"},
-  {id:"teef",        name:"طيف",        cat:"مشترك", price:275, old:0,   badge:"جديد",
-   notes:"إجاص، فريزيا، مسك قطني وأخشاب بيضاء ناعمة", tint:"#c8b6ef", tintB:"#8d76cc", shape:"slim"},
-  {id:"oud-sihr",    name:"عود السِحْر", cat:"عود",   price:520, old:640, badge:"نادر",
-   notes:"عود هندي ملكي، ورد طائفي، عنبر وباتشولي", tint:"#b596d9", tintB:"#5e3a8c", shape:"tall"},
-  {id:"nawras",      name:"نورس",       cat:"رجالي", price:249, old:0,   badge:"",
-   notes:"ليمون صقلي، نعناع بارد، ملح بحري ومسك", tint:"#8fd9f7", tintB:"#3aa4d6", shape:"slim"},
+  {id:"wahj-anbar",  name:"وهج العنبر",  cat:"رجالي", price:329, old:420, badge:"الأكثر مبيعاً",
+   notes:"عنبر ذهبي، برغموت مثلّج، خشب الأرز وفانيلا داكنة", tint:"#e8a33c", tintB:"#b4622d", shape:"tall"},
+  {id:"wardat-thahab",name:"وردة الذهب", cat:"نسائي", price:299, old:0,   badge:"جديد",
+   notes:"ورد طائفي، پرالين، مسك أبيض وعنبر شهدي", tint:"#d9788f", tintB:"#a34a63", shape:"round"},
+  {id:"oud-malaki",  name:"عود ملكي",    cat:"عود",   price:449, old:560, badge:"",
+   notes:"عود كمبودي معتّق، زعفران، جلد وفانيلا داكنة", tint:"#a8825a", tintB:"#4a3320", shape:"cube"},
+  {id:"nadiy",       name:"نديّ",        cat:"مشترك", price:259, old:0,   badge:"",
+   notes:"نسيم بحري، نيرولي، شاي أبيض ومسك قطني", tint:"#9fd0c4", tintB:"#4f8f7e", shape:"slim"},
+  {id:"lahab",       name:"لهب الغروب",  cat:"نسائي", price:315, old:380, badge:"خصم",
+   notes:"توت أسود، قرفة دافئة، عنبر رمادي وفانيلا", tint:"#e08a5a", tintB:"#a3502a", shape:"round"},
+  {id:"sarab",       name:"سراب",        cat:"رجالي", price:289, old:0,   badge:"",
+   notes:"جريب فروت، فلفل وردي، ڤيتيڤر وخشب الصندل", tint:"#c9b56a", tintB:"#84702e", shape:"cube"},
+  {id:"teef",        name:"طيف",         cat:"مشترك", price:275, old:0,   badge:"جديد",
+   notes:"إجاص، فريزيا، مسك قطني وأخشاب بيضاء ناعمة", tint:"#e6c9a0", tintB:"#a3835a", shape:"slim"},
+  {id:"oud-sihr",    name:"عود السِحْر",  cat:"عود",   price:520, old:640, badge:"نادر",
+   notes:"عود هندي ملكي، ورد طائفي، عنبر وباتشولي", tint:"#b06a3a", tintB:"#5e3416", shape:"tall"},
+  {id:"nawras",      name:"نورس",        cat:"رجالي", price:249, old:0,   badge:"",
+   notes:"ليمون صقلي، نعناع بارد، ملح بحري ومسك", tint:"#a9cfe0", tintB:"#4f88a3", shape:"slim"},
 ];
 
 /* رسم زجاجة العطر SVG حسب الشكل واللون */
@@ -620,28 +717,28 @@ function bottleSVG(p, idSuffix=""){
       <stop stop-color="${p.tint}"/><stop offset="1" stop-color="${p.tintB}"/>
     </linearGradient>
     <linearGradient id="gl-${uid}" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#e8f6ff" stop-opacity=".3"/><stop offset="1" stop-color="${p.tint}" stop-opacity=".07"/>
+      <stop stop-color="#fff3da" stop-opacity=".3"/><stop offset="1" stop-color="${p.tint}" stop-opacity=".07"/>
     </linearGradient>
   </defs>`;
-  const cap = (x,w)=>`<rect x="${x}" y="6" width="${w}" height="26" rx="5" fill="#16162a" stroke="rgba(190,200,255,.3)"/>
-    <rect x="${x+w/2-6}" y="32" width="12" height="9" rx="2" fill="#101020" stroke="rgba(190,200,255,.2)"/>`;
+  const cap = (x,w)=>`<rect x="${x}" y="6" width="${w}" height="26" rx="5" fill="#241708" stroke="rgba(247,212,137,.35)"/>
+    <rect x="${x+w/2-6}" y="32" width="12" height="9" rx="2" fill="#160e05" stroke="rgba(247,212,137,.22)"/>`;
   let body="";
   if(p.shape==="tall") body = `${cap(52,26)}
-    <path d="M42 52c0-6 6-11 13-11h20c7 0 13 5 13 11v96c0 13-10 22-23 22s-23-9-23-22V52Z" fill="url(#gl-${uid})" stroke="rgba(200,215,255,.4)"/>
-    <path d="M46 84v62c0 11 8 18 19 18s19-7 19-18V84c-6 5-12 7-19 7s-13-2-19-7Z" fill="url(#lq-${uid})" opacity=".92"/>
+    <path d="M42 52c0-6 6-11 13-11h20c7 0 13 5 13 11v96c0 13-10 22-23 22s-23-9-23-22V52Z" fill="url(#gl-${uid})" stroke="rgba(247,222,170,.42)"/>
+    <path class="liq" d="M46 84v62c0 11 8 18 19 18s19-7 19-18V84c-6 5-12 7-19 7s-13-2-19-7Z" fill="url(#lq-${uid})" opacity=".93"/>
     <rect x="48" y="56" width="6" height="76" rx="3" fill="#fff" opacity=".16"/>`;
   else if(p.shape==="round") body = `${cap(52,26)}
-    <path d="M56 40h18v20c8 2 14 5 18 9l-54 0c4-4 10-7 18-9V40Z" fill="url(#gl-${uid})" stroke="rgba(200,215,255,.35)"/>
-    <circle cx="65" cy="112" r="46" fill="url(#gl-${uid})" stroke="rgba(200,215,255,.4)"/>
-    <path d="M25 122a40 40 0 0 0 80 0c-12 7-26 10-40 10s-28-3-40-10Z" fill="url(#lq-${uid})" opacity=".92"/>
+    <path d="M56 40h18v20c8 2 14 5 18 9l-54 0c4-4 10-7 18-9V40Z" fill="url(#gl-${uid})" stroke="rgba(247,222,170,.35)"/>
+    <circle cx="65" cy="112" r="46" fill="url(#gl-${uid})" stroke="rgba(247,222,170,.42)"/>
+    <path class="liq" d="M25 122a40 40 0 0 0 80 0c-12 7-26 10-40 10s-28-3-40-10Z" fill="url(#lq-${uid})" opacity=".93"/>
     <circle cx="47" cy="94" r="9" fill="#fff" opacity=".16"/>`;
   else if(p.shape==="cube") body = `${cap(52,26)}
-    <rect x="26" y="46" width="78" height="118" rx="14" fill="url(#gl-${uid})" stroke="rgba(200,215,255,.4)"/>
-    <path d="M30 98v52c0 8 5 10 10 10h50c5 0 10-2 10-10V98c-10 7-22 10-35 10s-25-3-35-10Z" fill="url(#lq-${uid})" opacity=".92"/>
+    <rect x="26" y="46" width="78" height="118" rx="14" fill="url(#gl-${uid})" stroke="rgba(247,222,170,.42)"/>
+    <path class="liq" d="M30 98v52c0 8 5 10 10 10h50c5 0 10-2 10-10V98c-10 7-22 10-35 10s-25-3-35-10Z" fill="url(#lq-${uid})" opacity=".93"/>
     <rect x="32" y="52" width="8" height="100" rx="4" fill="#fff" opacity=".14"/>`;
   else body = `${cap(56,18)}
-    <path d="M50 46h30c4 26 8 34 8 62 0 34-8 56-23 56s-23-22-23-56c0-28 4-36 8-62Z" fill="url(#gl-${uid})" stroke="rgba(200,215,255,.4)"/>
-    <path d="M44 108c0 32 7 50 21 50s21-18 21-50c0-6-1-12-2-18-6 4-12 6-19 6s-13-2-19-6c-1 6-2 12-2 18Z" fill="url(#lq-${uid})" opacity=".92"/>
+    <path d="M50 46h30c4 26 8 34 8 62 0 34-8 56-23 56s-23-22-23-56c0-28 4-36 8-62Z" fill="url(#gl-${uid})" stroke="rgba(247,222,170,.42)"/>
+    <path class="liq" d="M44 108c0 32 7 50 21 50s21-18 21-50c0-6-1-12-2-18-6 4-12 6-19 6s-13-2-19-6c-1 6-2 12-2 18Z" fill="url(#lq-${uid})" opacity=".93"/>
     <rect x="52" y="56" width="5" height="80" rx="2.5" fill="#fff" opacity=".16"/>`;
   return `<svg viewBox="0 0 130 178" fill="none" role="img" aria-label="${p.name}">${defs}${body}</svg>`;
 }
@@ -650,8 +747,16 @@ function bottleSVG(p, idSuffix=""){
 const $ = s => document.querySelector(s);
 document.getElementById("yy").textContent = new Date().getFullYear();
 
+/* ستارة الافتتاح */
+window.addEventListener("load", ()=> setTimeout(()=>$("#intro").classList.add("gone"), REDUCED?0:1900));
+$("#intro").addEventListener("click", ()=>$("#intro").classList.add("gone"));
+setTimeout(()=>$("#intro").classList.add("gone"), 3200); // ضمانة
+
 const promoMsgs = ["شحن مجاني للطلبات فوق ٣٠٠ ر.س","قسّم فاتورتك على ٤ دفعات مع تابي وتمارا","ادفع بلمسة واحدة عبر Apple Pay","هدية عيّنات مجانية مع كل طلب","منتجات أصلية ١٠٠٪ بضمان سِحْر"];
 $("#promoTrack").innerHTML = [...promoMsgs,...promoMsgs].map(m=>`<span>✦ ${m}</span>`).join("");
+
+const NOTES = [["🌹","ورد طائفي"],["🪵","عود كمبودي"],["✨","عنبر ذهبي"],["🍯","فانيلا شهدية"],["🌿","ڤيتيڤر"],["🍋","برغموت مثلّج"],["🤍","مسك أبيض"],["🔥","زعفران"],["🌊","ملح بحري"],["🪷","نيرولي"]];
+$("#notesTrack").innerHTML = [...NOTES,...NOTES].map(([e,t])=>`<span class="note-i"><b>${e}</b>${t}</span>`).join("");
 
 const CATS = ["الكل","رجالي","نسائي","مشترك","عود"];
 let activeCat = "الكل";
@@ -666,7 +771,7 @@ $("#filters").addEventListener("click", e=>{
 function renderGrid(){
   const list = PRODUCTS.filter(p=>activeCat==="الكل"||p.cat===activeCat);
   $("#grid").innerHTML = list.map((p,i)=>`
-    <article class="card" style="animation-delay:${i*70}ms;--tintA:${hexA(p.tint,.18)}">
+    <article class="card" data-tilt style="animation-delay:${i*70}ms;--tintA:${hexA(p.tint,.18)}">
       ${p.badge?`<span class="badge ${p.badge==="نادر"?"dark":""}">${p.badge}</span>`:""}
       <div class="card-stage">${bottleSVG(p)}</div>
       <div class="card-body">
@@ -681,9 +786,75 @@ function renderGrid(){
         </div>
       </div>
     </article>`).join("");
+  bindTilt();
 }
 function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
 renderGrid();
+
+/* ميلان ثلاثي الأبعاد للبطاقات */
+function bindTilt(){
+  if(REDUCED || !matchMedia("(hover:hover)").matches) return;
+  document.querySelectorAll("[data-tilt]").forEach(card=>{
+    card.addEventListener("mousemove", e=>{
+      const r = card.getBoundingClientRect();
+      const rx = ((e.clientY-r.top)/r.height-.5)*-9;
+      const ry = ((e.clientX-r.left)/r.width-.5)*9;
+      card.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", ()=>{ card.style.transform=""; });
+  });
+}
+
+/* ───────── الضباب الذهبي (Canvas) ───────── */
+const mistC = document.getElementById("mist");
+if(!REDUCED){
+  const ctx = mistC.getContext("2d");
+  let W,H,parts=[],mouse={x:-999,y:-999};
+  const resize=()=>{W=mistC.width=innerWidth;H=mistC.height=innerHeight;};
+  resize(); addEventListener("resize",resize);
+  addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+  const N = innerWidth<700?36:64;
+  for(let i=0;i<N;i++) parts.push({
+    x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+    r:1+Math.random()*2.6, s:.14+Math.random()*.4,
+    sw:Math.random()*Math.PI*2, o:.25+Math.random()*.5});
+  (function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of parts){
+      p.y -= p.s; p.sw += .012; p.x += Math.sin(p.sw)*.3;
+      const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy);
+      if(d<110){ p.x += dx/d*1.4; p.y += dy/d*1.4; }
+      if(p.y<-10){ p.y=H+10; p.x=Math.random()*W; }
+      const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3.2);
+      g.addColorStop(0,`rgba(247,212,137,${p.o})`);
+      g.addColorStop(1,"rgba(232,163,60,0)");
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*3.2,0,7); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+}
+
+/* ───────── بخّة الهيرو ───────── */
+$("#sprayBtn").addEventListener("click", ()=>{
+  const layer = $("#sprayLayer");
+  const noz = document.getElementById("nozzle").getBoundingClientRect();
+  const base = layer.getBoundingClientRect();
+  const ox = noz.left-base.left+noz.width/2, oy = noz.top-base.top+noz.height/2;
+  for(let i=0;i<42;i++){
+    const s = document.createElement("i");
+    s.className="mist-p";
+    const sz = 3+Math.random()*9;
+    s.style.cssText=`left:${ox}px;top:${oy}px;width:${sz}px;height:${sz}px`;
+    layer.appendChild(s);
+    const ang = Math.PI + (-.45+Math.random()*.9);       // نحو اليسار بمخروط
+    const dist = 60+Math.random()*160;
+    s.animate([
+      {transform:"translate(0,0) scale(.5)",opacity:.95},
+      {transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist-24}px) scale(${1.4+Math.random()})`,opacity:0}
+    ],{duration:700+Math.random()*600,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>s.remove();
+  }
+  toast("فاح العطر ✨");
+});
 
 /* ───────── السلة ───────── */
 const CART_KEY = "sihr-cart-v1";
@@ -725,7 +896,7 @@ function renderCart(){
   const sub = subtotal(), sh = shipping(), rest = Math.max(0, FREE_SHIP-sub);
   $("#cartFoot").innerHTML = `
     ${rest>0
-      ? `<div class="sumline" style="font-size:.7rem;color:var(--ink3)">أضف <b style="color:var(--sky-hi)">${fmt(rest)} ${SR}</b> للشحن المجاني 🚚</div>`
+      ? `<div class="sumline" style="font-size:.7rem;color:var(--ink3)">أضف <b style="color:var(--gold-hi)">${fmt(rest)} ${SR}</b> للشحن المجاني 🚚</div>`
       : `<div class="free-ship">✓ مبروك! شحنك مجاني</div>`}
     <div class="ship-bar"><i style="width:${Math.min(100,sub/FREE_SHIP*100)}%"></i></div>
     <div class="sumline"><span>المجموع الفرعي</span><span class="v">${fmt(sub)} ${SR}</span></div>
@@ -736,9 +907,29 @@ function renderCart(){
   $("#goCheckout").onclick = openCheckout;
 }
 
+/* زجاجة تطير إلى السلة عند الإضافة */
+function flyToCart(fromEl, p){
+  if(REDUCED) return;
+  const from = fromEl.closest(".card")?.querySelector(".card-stage svg");
+  if(!from) return;
+  const a = from.getBoundingClientRect(), b = $("#cartOpen").getBoundingClientRect();
+  const ghost = document.createElement("div");
+  ghost.className="fly-bottle"; ghost.innerHTML = bottleSVG(p,"-fly");
+  ghost.style.left=a.left+a.width/2-20+"px"; ghost.style.top=a.top+"px";
+  document.body.appendChild(ghost);
+  ghost.animate([
+    {transform:"translate(0,0) scale(1) rotate(0)",opacity:1},
+    {transform:`translate(${b.left+b.width/2-(a.left+a.width/2)}px,${b.top+b.height/2-a.top-30}px) scale(.18) rotate(-25deg)`,opacity:.4}
+  ],{duration:750,easing:"cubic-bezier(.3,.7,.3,1)"}).onfinish=()=>ghost.remove();
+}
+
 document.addEventListener("click", e=>{
   const add = e.target.closest("[data-add]");
-  if(add){ setQty(add.dataset.add,(cart[add.dataset.add]||0)+1); toast("أُضيف إلى سلتك"); return; }
+  if(add){
+    const p = PRODUCTS.find(x=>x.id===add.dataset.add);
+    flyToCart(add, p);
+    setQty(p.id,(cart[p.id]||0)+1); toast("أُضيف إلى سلتك"); return;
+  }
   const q = e.target.closest("[data-q]");
   if(q){ const [id,d]=q.dataset.q.split(":"); setQty(id,(cart[id]||0)+ +d); return; }
   const del = e.target.closest("[data-del]");
@@ -986,20 +1177,35 @@ function orderSuccess(method){
   coStep=3;
   $("#coTitle").textContent = "تم استلام طلبك";
   $("#coBody").innerHTML = `${stepsHTML()}
-    <div class="success-wrap">
+    <div class="success-wrap" id="successWrap">
       <div class="success-ic">
-        <svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#3ddca0" stroke-width="2.5" opacity=".5"/>
-          <path d="M15 27l8 8 15-17" stroke="#3ddca0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="24" stroke="#8fce77" stroke-width="2.5" opacity=".5"/>
+          <path d="M15 27l8 8 15-17" stroke="#8fce77" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
             <animate attributeName="stroke-dasharray" from="0 60" to="60 60" dur=".6s" fill="freeze"/></path></svg>
       </div>
       <h3>شكراً ${shippingInfo.name ? shippingInfo.name.split(" ")[0] : "لك"}! 🌸</h3>
       <p>رقم طلبك <span class="ord">${ordNo}</span></p>
-      <p>تم الدفع بواسطة <b style="color:var(--sky-hi)">${methodName}</b> — ${fmt(paid)} ${SR}${DEMO_MODE?" (تجريبي)":""}</p>
+      <p>تم الدفع بواسطة <b style="color:var(--gold-hi)">${methodName}</b> — ${fmt(paid)} ${SR}${DEMO_MODE?" (تجريبي)":""}</p>
       <p>سيصلك عطرك خلال ١–٣ أيام عمل إلى ${shippingInfo.city||"عنوانك"} 🚚</p>
       <div class="modal-actions"><button class="btn btn-grad" id="doneBtn">متابعة التسوّق</button></div>
     </div>`;
   cart = {}; saveCart(); renderCart();
   $("#doneBtn").onclick = ()=>{ closeCheckout(); };
+  // كونفيتي ذهبي
+  if(!REDUCED){
+    const wrap = $("#successWrap");
+    const colors=["#f7d489","#e8a33c","#b4622d","#fff3da","#d9788f"];
+    for(let i=0;i<34;i++){
+      const c=document.createElement("i");
+      c.className="confetti";
+      c.style.cssText=`right:${20+Math.random()*60}%;background:${colors[i%colors.length]};
+        border-radius:${Math.random()>.5?"50%":"2px"};
+        --cx:${(-90+Math.random()*180).toFixed(0)}px;--cy:${(70+Math.random()*150).toFixed(0)}px;
+        --cr:${(Math.random()*540-270).toFixed(0)}deg;animation-delay:${(Math.random()*.5).toFixed(2)}s`;
+      wrap.appendChild(c);
+      setTimeout(()=>c.remove(),2400);
+    }
+  }
 }
 
 /* ───────── ظهور العناصر عند التمرير ───────── */
